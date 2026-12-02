@@ -1,13 +1,13 @@
 """Fetch recent reels of every source in state.json via Apify and rank them by
 views relative to each account's own median. Writes hunt/latest.json."""
 import json, os, statistics, urllib.request, datetime
-token = os.environ["APIFY_TOKEN"]; limit = int(os.environ.get("LIMIT", "24"))
+token = os.environ["APIFY_TOKEN"].strip(); limit = int(os.environ.get("LIMIT", "24"))
 state = json.load(open("state.json"))
 used = {r["shortcode"] for r in state.get("used_reels", [])}
 url = ("https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items"
-       f"?token={token}&timeout=280")
+       "?timeout=280")
 body = json.dumps({"username": state["sources"], "resultsLimit": limit}).encode()
-req = urllib.request.Request(url, body, {"Content-Type": "application/json"})
+req = urllib.request.Request(url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
 items = json.load(urllib.request.urlopen(req, timeout=300))
 by = {}
 for it in items:
