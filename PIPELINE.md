@@ -13,14 +13,13 @@ Fonts: Estedad (display, engine/EstedadVF.ttf), Vazirmatn (text).
 - Caption: hook line(s) + max 5 Persian hashtags, no CTA, no link.
 - Do not DM creators. Browse Instagram slowly.
 
-## Steps
-1. Hunt: open each source in `state.json` in the logged-in browser (built-in Claude browser has @mitic.ai) at /<user>/reels/, read view counts, rank by multiple over the account median. Skip anything in `used_reels`. Pick the best one that fits the rules.
-2. Read the source caption/idea (og:description of /reel/<sc>/); do not download unless needed for understanding (ask the owner before downloading).
-3. Write a Persian script with the same beats in our own words. Run it through the ig-reel / ig-human skills if installed.
-4. Voice: ElevenLabs creative_generate_speech, voice and model from state.json, ONE take (generations_count 1). Download: open the signed URL in a browser tab so it lands in ~/Downloads on the Mac, then device_stage_files. Speed up with ffmpeg atempo 1.08.
-5. Timing: ffmpeg silencedetect (noise=-35dB, d=0.16) → engine/align.py → engine/mktl.py (edit TL scene list + gold words).
-6. Scenes: write a new scene.js using engine/reel01/scene.js as the reference (person(), street(), shop(), phoneFrame(), card(), bubble(), jar() helpers, whip-in transitions, RTL post-processing).
-7. SFX: engine/sfx.py (edit cue times), mix under the voice at volume 0.32, loudnorm I=-14.
-8. Stills check with engine/still.js, then render in the background: `node render.js <DUR> out.mp4` (~3.3 fps, ~10 min), wait with a python sleep loop.
-9. Send the video + caption to the owner (SendUserMessage + SendUserFile, also commit to ~/Downloads on the Mac) and WAIT for approval. Never publish without the owner's "تأییده".
-10. After approval: push the mp4 to this repo under reels/, schedule with Metricool createScheduledPost (REEL, videoCoverMilliseconds on a good frame, raw.githubusercontent URL) at the next slot from state.json, then delete the mp4 from the repo (Metricool keeps its own copy), advance next_slot_index, append to used_reels, commit state.json.
+## Steps (cloud only — the owner's Mac is NOT needed)
+1. Hunt: read hunt/latest.json (written weekly by the `hunt` GitHub Action through Apify; reels ranked by views ÷ account median). If it is older than 8 days or empty, dispatch it: `gh api -X POST repos/abbasepic/mitic-media/actions/workflows/hunt.yml/dispatches -f ref=main`, wait ~3–5 min, `git pull`. Skip used reels; pick the best one that fits the content rules. Use its caption to understand the idea.
+2. Write a Persian script with the same beats in our own words. Run it through the ig-reel / ig-human skills if installed.
+3. Voice: ElevenLabs creative_generate_speech, voice and model from state.json, ONE take (generations_count 1). Get the audio file URL (creative_get_generations / flow run status). The cloud container cannot reach ElevenLabs directly, so fetch it through GitHub: `gh api -X POST repos/abbasepic/mitic-media/actions/workflows/fetch.yml/dispatches -f ref=main -f "inputs[url]=<audio url>" -f "inputs[path]=tmp/vo_<date>.mp3"`, wait ~40 s, `git pull`. Speed up with ffmpeg atempo 1.08. (The same fetch workflow can download any public file, e.g. a source reel's video URL from hunt/latest.json if you really need to watch it.)
+4. Timing: ffmpeg silencedetect (noise=-35dB, d=0.16) → engine/align.py → engine/mktl.py (edit TL scene list + gold words).
+5. Scenes: write a new scene.js using engine/reel01/scene.js as the reference (person(), street(), shop(), phoneFrame(), card(), bubble(), jar() helpers, whip-in transitions, RTL post-processing). Keep each reel's files under engine/reelNN/.
+6. SFX: engine/sfx.py (edit cue times), mix under the voice at volume 0.32, loudnorm I=-14 → mixn.wav.
+7. Stills check with engine/still.js, then render in the background: `node render.js <DUR> out.mp4` (~3.3 fps, ~10 min), wait with a python sleep loop.
+8. Send the video + caption to the owner (SendUserMessage + SendUserFile) and WAIT for approval. Never publish without the owner's "تأییده".
+9. After approval: push the mp4 to reels/, schedule with Metricool createScheduledPost (REEL, videoCoverMilliseconds on a good frame, https://raw.githubusercontent.com/abbasepic/mitic-media/main/reels/<file>) at the next slot from state.json, then delete the mp4 and tmp/ audio from the repo (Metricool keeps its own copy), advance next_slot_index, append to used_reels, commit state.json.
