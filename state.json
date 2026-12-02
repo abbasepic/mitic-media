@@ -62,5 +62,8 @@
     "blogId": "7646602",
     "timezone": "Asia/Tehran"
   },
-  "telegram": {}
+  "telegram": {
+    "offset": 669348882,
+    "chat_id": 1299733783
+  }
 }
