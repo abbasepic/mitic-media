@@ -4,7 +4,7 @@
     "13:00",
     "18:00"
   ],
-  "next_slot_index": 1,
+  "next_slot_index": 2,
   "sources": [
     "ramzi_buildz",
     "neqatiapp",
@@ -26,6 +26,20 @@
       "shortcode": "Df-3xglsZ0b",
       "mitic_reel": null,
       "title": "rejected: card-tap payments idea not relevant in Iran"
+    },
+    {
+      "account": "torna.club",
+      "shortcode": "DgRg6hQPbdY",
+      "mitic_reel": "02",
+      "title": "rejected by owner: old stick-figure engine, not close enough to source"
+    },
+    {
+      "account": "arahumkm",
+      "shortcode": "DfygGhyjImr",
+      "mitic_reel": "03",
+      "title": "فرمول قیمت اسنپ‌فود (3D shot-for-shot)",
+      "scheduled": "2026-12-03T13:00+03:30",
+      "metricool_uuid": "2488664371867960613"
     }
   ],
   "candidates_from_first_hunt": [
@@ -66,17 +80,5 @@
     "offset": 669348882,
     "chat_id": 1299733783
   },
-  "pending": {
-    "file": "reels/mitic_02_2026-12-03.mp4",
-    "mitic_reel": "02",
-    "title": "سارا (چهار هفته دیگه)",
-    "caption": "«مرسی عزیزم، چهار هفته دیگه می‌بینمت!»… و دیگه هیچ‌وقت نیومد.\nاین ماه چند تا سارا از دستت رفته؟ 👀\n\n#آرایشگاه #آرایشگاه_زنانه #سالن_زیبایی #رنگ_مو #آرایشگر",
-    "cover_ms": 34500,
-    "slot": "2026-12-03T13:00+03:30",
-    "source": {
-      "account": "torna.club",
-      "shortcode": "DgRg6hQPbdY"
-    },
-    "sent_at": 1796235574
-  }
+  "pending": null
 }
