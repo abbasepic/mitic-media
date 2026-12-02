@@ -1,18 +1,66 @@
 {
-  "slots": ["21:30", "13:00", "18:00"],
+  "slots": [
+    "21:30",
+    "13:00",
+    "18:00"
+  ],
   "next_slot_index": 1,
-  "sources": ["ramzi_buildz", "neqatiapp", "ehleqli", "torna.club", "crft_studios"],
+  "sources": [
+    "ramzi_buildz",
+    "neqatiapp",
+    "ehleqli",
+    "torna.club",
+    "crft_studios"
+  ],
   "rejected_sources": [],
   "used_reels": [
-    {"account": "neqatiapp", "shortcode": "DgW1Z7xRSnt", "mitic_reel": "01", "title": "دو تا آرایشگاه", "published": "2026-12-02T20:25+03:30"},
-    {"account": "crft_studios", "shortcode": "Df-3xglsZ0b", "mitic_reel": null, "title": "rejected: card-tap payments idea not relevant in Iran"}
+    {
+      "account": "neqatiapp",
+      "shortcode": "DgW1Z7xRSnt",
+      "mitic_reel": "01",
+      "title": "دو تا آرایشگاه",
+      "published": "2026-12-02T20:25+03:30"
+    },
+    {
+      "account": "crft_studios",
+      "shortcode": "Df-3xglsZ0b",
+      "mitic_reel": null,
+      "title": "rejected: card-tap payments idea not relevant in Iran"
+    }
   ],
   "candidates_from_first_hunt": [
-    {"account": "torna.club", "shortcode": "DgRg6hQPbdY", "views": "546K", "multiple": 99},
-    {"account": "torna.club", "shortcode": "DgSpAwgC23X", "views": "481K"},
-    {"account": "ehleqli", "shortcode": "DfeodnuifGC", "views": "5.4M"},
-    {"account": "ramzi_buildz", "shortcode": "DgIrtOeOVYp", "views": "2.2M"}
+    {
+      "account": "torna.club",
+      "shortcode": "DgRg6hQPbdY",
+      "views": "546K",
+      "multiple": 99
+    },
+    {
+      "account": "torna.club",
+      "shortcode": "DgSpAwgC23X",
+      "views": "481K"
+    },
+    {
+      "account": "ehleqli",
+      "shortcode": "DfeodnuifGC",
+      "views": "5.4M"
+    },
+    {
+      "account": "ramzi_buildz",
+      "shortcode": "DgIrtOeOVYp",
+      "views": "2.2M"
+    }
   ],
-  "elevenlabs": {"voice_id": "zfBanOXcD2coG8ktbXsn", "voice_name": "Irani - Farsi & Tehrani", "model_id": "eleven_v4", "takes": 1, "atempo": 1.08},
-  "metricool": {"blogId": "7646602", "timezone": "Asia/Tehran"}
+  "elevenlabs": {
+    "voice_id": "zfBanOXcD2coG8ktbXsn",
+    "voice_name": "Irani - Farsi & Tehrani",
+    "model_id": "eleven_v4",
+    "takes": 1,
+    "atempo": 1.08
+  },
+  "metricool": {
+    "blogId": "7646602",
+    "timezone": "Asia/Tehran"
+  },
+  "telegram": {}
 }
