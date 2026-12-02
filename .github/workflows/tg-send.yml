@@ -1,0 +1,23 @@
+name: tg-send
+on:
+  workflow_dispatch:
+    inputs:
+      path: {description: "Repo file to send (mp4/jpg) or empty for text only", required: false, default: ""}
+      text: {description: "Message / caption text", required: true}
+permissions:
+  contents: write
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send
+        env:
+          TG: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FILE: ${{ inputs.path }}
+          TEXT: ${{ inputs.text }}
+        run: python3 tools/tg.py send
+      - name: Commit state
+        run: |
+          git config user.name "mitic-bot"; git config user.email "mitic-bot@users.noreply.github.com"
+          git add state.json tg/ 2>/dev/null; git commit -m "tg send" || exit 0; git push
