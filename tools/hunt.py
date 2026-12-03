@@ -16,7 +16,7 @@ for it in items:
     by.setdefault(acc, []).append({"shortcode": it.get("shortCode"), "views": v,
         "likes": it.get("likesCount"), "comments": it.get("commentsCount"),
         "date": it.get("timestamp"), "caption": (it.get("caption") or "")[:600],
-        "url": it.get("url"), "duration": it.get("videoDuration")})
+        "url": it.get("url"), "duration": it.get("videoDuration"), "videoUrl": it.get("videoUrl")})
 ranked = []
 for acc, rs in by.items():
     med = statistics.median([r["views"] for r in rs if r["views"]] or [1]) or 1
