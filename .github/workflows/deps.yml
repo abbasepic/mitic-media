@@ -1,0 +1,22 @@
+name: deps
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install and pack
+        working-directory: remotion
+        run: |
+          npm install --no-audit --no-fund
+          tar czf /tmp/nm.tgz node_modules package-lock.json
+          mkdir -p /tmp/parts && split -b 45m /tmp/nm.tgz /tmp/parts/nm.tgz.part-
+          ls -la /tmp/parts
+      - name: Push to deps branch
+        run: |
+          git config user.name "mitic-bot"; git config user.email "mitic-bot@users.noreply.github.com"
+          git checkout --orphan deps && git rm -rfq . && cp /tmp/parts/* . && git add nm.tgz.part-* && git commit -qm "remotion node_modules" && git push -f origin deps
