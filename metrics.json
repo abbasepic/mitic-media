@@ -1,1 +1,25 @@
-{}
+{
+ "reels": {
+  "01": {
+   "url": "https://www.instagram.com/reel/DgdCEvvz2mJ/",
+   "published": "2026-12-02T16:57",
+   "snapshots": [
+    {
+     "read_at": "2026-12-03T21:50+03:30",
+     "age_h": 29,
+     "views": 174,
+     "reach": 126,
+     "likes": 5,
+     "comments": 0,
+     "saved": 0,
+     "shares": 1,
+     "averageWatchTime": 22.57,
+     "retention": null,
+     "reelsViewRate": 76.4,
+     "reelsSkipRate": 23.6,
+     "note": "skip 23.6% OK; watch 22.6s of 54s (~42%); 0 saves, 1 share -> needs more practical/send-to ending"
+    }
+   ]
+  }
+ }
+}
