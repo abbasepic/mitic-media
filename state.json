@@ -4,7 +4,7 @@
     "13:00",
     "18:00"
   ],
-  "next_slot_index": 2,
+  "next_slot_index": 0,
   "sources": [
     "eqtisadak",
     "chitowri",
@@ -72,6 +72,28 @@
       "slot": "14:20",
       "cta": "share+follow (caption)",
       "instagram": "https://www.instagram.com/reel/Dge9GwFCC12/"
+    },
+    {
+      "account": "almelilabs",
+      "shortcode": "DfKktTlhpgX",
+      "mitic_reel": "04",
+      "title": "۳ ترفند قیمت (رقم اول، منوی بدون تومان، اثر طعمه)",
+      "scheduled": "2026-12-04T18:00+03:30",
+      "metricool_uuid": "3941262288122758769",
+      "metricool_id": 453007629,
+      "type": "A",
+      "topic": "pricing psychology",
+      "industry": "retail/shops",
+      "style": "2d_flat",
+      "hook_type": "question",
+      "length_s": 33,
+      "slot": "18:00",
+      "cta": "send-to-friend + follow (voice) + comment question (caption)",
+      "source_account": "almelilabs",
+      "source_views": 1827360,
+      "experiment": "explore: 2d_flat Remotion engine + short 33s cut (source 82s) + big price on screen at frame 0; exploit: type A pricing topic, question hook",
+      "engine": "remotion",
+      "notes": "ElevenLabs credits ran out (336 left) -> script compressed to 322 chars; transcription skipped (used on-screen source captions)"
     }
   ],
   "candidates_from_first_hunt": [
@@ -112,5 +134,18 @@
     "offset": 669348882,
     "chat_id": 1299733783
   },
-  "pending": null
+  "pending": {
+    "reel": "04",
+    "metricool_id": 453007629,
+    "uuid": "3941262288122758769",
+    "watch_until": "2026-12-04T00:30+03:30"
+  },
+  "scheduled": [
+    {
+      "reel": "04",
+      "date": "2026-12-04T18:00+03:30",
+      "metricool_id": 453007629,
+      "uuid": "3941262288122758769"
+    }
+  ]
 }

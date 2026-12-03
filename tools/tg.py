@@ -45,11 +45,15 @@ def send():
     path, text = os.environ.get("FILE", ""), os.environ["TEXT"]
     if path.endswith(".mp4"):
         import subprocess
-        pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", path]))
-        st = pr["streams"][0]; dur = int(float(pr["format"]["duration"]) + 0.5)
-        thumb = "/tmp/thumb.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", path, "-frames:v", "1", "-vf", "scale=320:-2", thumb], check=True)
-        call("sendVideo", {"chat_id": tg["chat_id"], "caption": text[:1024], "supports_streaming": "true", "width": st["width"], "height": st["height"], "duration": dur}, {"video": path, "thumbnail": thumb})
+        import shutil
+        meta = {"width": 1080, "height": 1920}; files = {"video": path}
+        if shutil.which("ffprobe") and shutil.which("ffmpeg"):
+            pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", path]))
+            st = pr["streams"][0]; meta = {"width": st["width"], "height": st["height"], "duration": int(float(pr["format"]["duration"]) + 0.5)}
+            thumb = "/tmp/thumb.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", path, "-frames:v", "1", "-vf", "scale=320:-2", thumb], check=True)
+            files["thumbnail"] = thumb
+        call("sendVideo", {"chat_id": tg["chat_id"], "caption": text[:1024], "supports_streaming": "true", **meta}, files)
         if len(text) > 1024: call("sendMessage", {"chat_id": tg["chat_id"], "text": text})
     elif path:
         call("sendPhoto", {"chat_id": tg["chat_id"], "caption": text[:1024]}, {"photo": path})
