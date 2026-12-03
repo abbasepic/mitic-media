@@ -4,7 +4,7 @@ on:
     - cron: "17 3 * * 1"   # Mondays 06:47 Tehran
   workflow_dispatch:
     inputs:
-      limit: {description: "Reels per account", required: false, default: "24"}
+      limit: {description: "Reels per account", required: false, default: "16"}
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - name: Run Apify reel scraper
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          LIMIT: ${{ inputs.limit || '24' }}
+          LIMIT: ${{ inputs.limit || '16' }}
         run: python3 tools/hunt.py
       - name: Commit
         run: |
