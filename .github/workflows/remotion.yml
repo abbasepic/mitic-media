@@ -1,0 +1,32 @@
+name: remotion
+on:
+  workflow_dispatch:
+    inputs:
+      comp: {description: "Composition id", required: true, default: "Test"}
+      out: {description: "Output path under out/", required: true, default: "out/test.mp4"}
+      props: {description: "Input props JSON", required: false, default: "{}"}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install
+        working-directory: remotion
+        run: npm install --no-audit --no-fund
+      - name: Render
+        working-directory: remotion
+        env: {COMP: "${{ inputs.comp }}", OUT: "${{ inputs.out }}", PROPS: "${{ inputs.props }}"}
+        run: |
+          case "$OUT" in out/*) ;; *) echo "out must be under out/"; exit 1;; esac
+          npx remotion render src/index.ts "$COMP" "../$OUT" --props="$PROPS" --concurrency=2 --gl=swiftshader
+      - name: Commit
+        env: {OUT: "${{ inputs.out }}"}
+        run: |
+          git config user.name "mitic-bot"; git config user.email "mitic-bot@users.noreply.github.com"
+          git add "$OUT"; git commit -m "render $OUT"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM%7+3)); done
