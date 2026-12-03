@@ -35,3 +35,21 @@ Pick topics that fit ANY business owner in Iran, not only loyalty cards. Do not 
 
 ## Analysis
 - Weekly (Saturday): read Metricool metrics for every published reel (views, reach, saves, shares, comments, follows if available), compare by type / topic / hook, send a short Persian report on Telegram, and append the learnings to `learnings.md` so later runs pick better topics and hooks.
+
+## Autonomous optimization (owner asked the system to run and improve the page on its own, 2026-12-03)
+Metrics available per reel from Metricool (network instagram, connector reels): views, reach, likes, comments, saved, shares, reposts,
+averageWatchTime, retention (avg % watched), reelsViewRate (% watching > 3 s), reelsSkipRate (% swiping away in the first 3 s), durationSeconds.
+Follower growth per day: connector evolution.
+
+1. Every reel is tagged in state.json used_reels with: type (A/B/C), topic, industry, style (2d_flat / 2d_character / 3d), hook_type
+   (question / number / shock / story / "if I had a…"), length_s, slot, cta, source_account, source_views.
+2. Nightly, before choosing a source, read the latest metrics of reels published ≥ 24 h ago and store them in metrics.json (append, by reel).
+3. Weekly (Saturday) recompute playbook.json: for each tag value, the average of skip rate (lower is better), retention, view rate,
+   views, shares+saves per 1000 reach and follows gained around the publish day. Score = 0.35·(1−skip) + 0.25·retention + 0.2·log(views)
+   + 0.2·(shares+saves)/reach, normalised. Need ≥ 3 reels for a tag value before trusting it.
+4. Explore/exploit: ~70% of new reels use the best-scoring tag values, ~30% deliberately test something new or under-tested
+   (a new hook type, style, length, topic or slot). Write which experiment each reel is in state.json.
+5. Production fixes driven by metrics: skip rate > 50% → stronger first 1.5 s (big number or provocative question on screen at frame 0,
+   no slow intro); retention < 30% → shorter cut, faster beats, remove slow middle; low shares → more practical/“send this to” endings.
+6. Report every change of direction in the weekly Telegram report (what was tested, what won, what will change). Hard rules never change on
+   their own: no source re-uploads, no Instagram DMs/follows, the owner's «نه» always wins, no hard selling before the owner says so.

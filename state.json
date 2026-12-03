@@ -32,7 +32,16 @@
       "shortcode": "DgW1Z7xRSnt",
       "mitic_reel": "01",
       "title": "دو تا آرایشگاه",
-      "published": "2026-12-02T20:25+03:30"
+      "published": "2026-12-02T20:25+03:30",
+      "type": "B",
+      "topic": "loyalty / customer memory",
+      "industry": "barbershop",
+      "style": "2d_character",
+      "hook_type": "story",
+      "length_s": 54,
+      "slot": "20:25",
+      "cta": "none",
+      "instagram": "https://www.instagram.com/reel/DgdCEvvz2mJ/"
     },
     {
       "account": "crft_studios",
@@ -53,7 +62,16 @@
       "title": "فرمول قیمت اسنپ‌فود (3D shot-for-shot)",
       "scheduled": "2026-12-03T14:20+03:30",
       "metricool_uuid": "2488664371867960613",
-      "metricool_id": 452334434
+      "metricool_id": 452334434,
+      "type": "A",
+      "topic": "delivery-app pricing math",
+      "industry": "cafe/restaurant",
+      "style": "3d",
+      "hook_type": "question",
+      "length_s": 46,
+      "slot": "14:20",
+      "cta": "share+follow (caption)",
+      "instagram": "https://www.instagram.com/reel/Dge9GwFCC12/"
     }
   ],
   "candidates_from_first_hunt": [
