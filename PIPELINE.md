@@ -4,14 +4,8 @@ Page: instagram.com/mitic.ai (Persian). Brand: Mitic / میتیک, gold identity
 Palette: night #0D0B08, raised #1C1811, ivory #F5EFE2, soft #ADA390, gold #F2B33D, glow #FFE1A0, deep #7F520C, ink #1A1205.
 Fonts: Estedad (display, engine/EstedadVF.ttf), Vazirmatn (text).
 
-## Content rules (from the owner, keep all)
-- Remake the *scenario* of a high-performing source reel as an original Persian 2D animated story. Never repost, never translate verbatim, never use the source's footage, audio, logos or characters.
-- Must fit Iran: no card-tap/NFC payment ideas, no foreign-only services. Rewards are an item the customer wants (e.g. hair wax), not "6th visit free".
-- Currently NO Mitic promotion: no call to action, no "Mitic builds this", no end card, no logo watermark. The owner is testing pure content.
-- Fast motion + sound effects. Captions: max 3 words per chunk, gold keywords.
-- Length: end right after the last story line (reel 01 ended at 54s; aim 45–55s).
-- Caption: hook line(s) + max 5 Persian hashtags, no CTA, no link.
-- Do not DM creators. Browse Instagram slowly.
+## Content rules
+Read STRATEGY.md first: it is the source of truth for content mix, CTA rules, references, style (2D first, shot-for-shot), opt-out publishing and weekly analysis. Older rules here that conflict with STRATEGY.md are void.
 
 ## Steps (cloud only — the owner's Mac is NOT needed)
 1. Hunt: read hunt/latest.json (written weekly by the `hunt` GitHub Action through Apify; reels ranked by views ÷ account median). If it is older than 8 days or empty, dispatch it: `gh api -X POST repos/abbasepic/mitic-media/actions/workflows/hunt.yml/dispatches -f ref=main`, wait ~3–5 min, `git pull`. Skip used reels; pick the best one that fits the content rules. Use its caption to understand the idea.
