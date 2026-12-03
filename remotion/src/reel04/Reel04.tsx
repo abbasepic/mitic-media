@@ -73,6 +73,11 @@ const Hook: React.FC<{ t: number }> = ({ t }) => {
           فقط {fa(1000)} تومن فرق!
         </div>
       )}
+      {/* owner request: say up front it's 3 tricks that quietly raise sales */}
+      <div style={{ position: 'absolute', top: 1520, left: 70, right: 70, direction: 'rtl', textAlign: 'center', background: C.gold, border: `6px solid ${C.ink}`, boxShadow: `10px 10px 0 ${C.deep}`, borderRadius: 26, padding: '22px 20px', rotate: '-2deg', scale: `${kf(t, [[0, 0.92], [0.3, 1]])}` }}>
+        <div style={{ fontFamily: 'Estedad', fontWeight: 900, fontSize: 76, color: C.ink, lineHeight: 1.25 }}>{fa(3)} ترفند قیمت</div>
+        <div style={{ fontFamily: 'Estedad', fontWeight: 800, fontSize: 50, color: C.ink, lineHeight: 1.3 }}>که بی‌سروصدا فروش رو می‌بره بالا</div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -84,6 +89,7 @@ const Digit: React.FC<{ t: number }> = ({ t }) => {
   const ring = pop(t, 6.4, .4);
   return (
     <AbsoluteFill>
+      <Header t={t} at={4.55} a="ترفند" b="اول" />
       <div style={{ position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'baseline', direction: 'ltr', fontFamily: 'Estedad', fontWeight: 900, color: C.ink, scale: `${0.85 + 0.15 * easeOut(lt / .4)}` }}>
         <span style={{ fontSize: 330, position: 'relative' }}>
           {fa(99)}
