@@ -80,7 +80,7 @@
       "title": "۳ ترفند قیمت (رقم اول، منوی بدون تومان، اثر طعمه)",
       "scheduled": "2026-12-04T18:00+03:30",
       "metricool_uuid": "3941262288122758769",
-      "metricool_id": 453007629,
+      "metricool_id": 453053448,
       "type": "A",
       "topic": "pricing psychology",
       "industry": "retail/shops",
@@ -93,7 +93,10 @@
       "source_views": 1827360,
       "experiment": "explore: 2d_flat Remotion engine + short 33s cut (source 82s) + big price on screen at frame 0; exploit: type A pricing topic, question hook",
       "engine": "remotion",
-      "notes": "ElevenLabs credits ran out (336 left) -> script compressed to 322 chars; transcription skipped (used on-screen source captions)"
+      "notes": "ElevenLabs credits ran out (336 left) -> script compressed to 322 chars; transcription skipped (used on-screen source captions)",
+      "revisions": [
+        "v2 2026-12-03 22:30: owner asked to say \"3 tricks that quietly raise sales\" up front -> on-screen banner 0-4.5s + \"trick 1\" header (no voice credits)"
+      ]
     }
   ],
   "candidates_from_first_hunt": [
@@ -136,15 +139,16 @@
   },
   "pending": {
     "reel": "04",
-    "metricool_id": 453007629,
+    "metricool_id": 453053448,
     "uuid": "3941262288122758769",
-    "watch_until": "2026-12-04T00:30+03:30"
+    "watch_until": "2026-12-04T00:30+03:30",
+    "last_inbox_id": 10
   },
   "scheduled": [
     {
       "reel": "04",
       "date": "2026-12-04T18:00+03:30",
-      "metricool_id": 453007629,
+      "metricool_id": 453053448,
       "uuid": "3941262288122758769"
     }
   ]
