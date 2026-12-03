@@ -137,13 +137,7 @@
     "offset": 669348883,
     "chat_id": 1299733783
   },
-  "pending": {
-    "reel": "04",
-    "metricool_id": 453053448,
-    "uuid": "3941262288122758769",
-    "watch_until": "2026-12-04T00:30+03:30",
-    "last_inbox_id": 10
-  },
+  "pending": null,
   "scheduled": [
     {
       "reel": "04",
