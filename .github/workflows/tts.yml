@@ -1,0 +1,31 @@
+name: tts
+on:
+  workflow_dispatch:
+    inputs:
+      textfile: {description: "UTF-8 text file in the repo (tts/...txt)", required: true}
+      voice: {description: "Edge voice, e.g. fa-IR-FaridNeural / fa-IR-DilaraNeural", required: true, default: "fa-IR-FaridNeural"}
+      rate: {description: "Speaking rate, e.g. +0% / +12%", required: false, default: "+0%"}
+      pitch: {description: "Pitch, e.g. +0Hz", required: false, default: "+0Hz"}
+      out: {description: "Output mp3 path (tts/...mp3)", required: true}
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Synthesize (Microsoft Edge neural TTS, free)
+        env: {TXT: "${{ inputs.textfile }}", VOICE: "${{ inputs.voice }}", RATE: "${{ inputs.rate }}", PITCH: "${{ inputs.pitch }}", OUT: "${{ inputs.out }}"}
+        run: |
+          case "$OUT" in tts/*.mp3) ;; *) echo "out must be tts/*.mp3"; exit 1;; esac
+          pip install -q edge-tts
+          edge-tts --voice "$VOICE" --rate="$RATE" --pitch="$PITCH" -f "$TXT" --write-media "$OUT" --write-subtitles "${OUT%.mp3}.vtt"
+          ls -la tts
+      - name: Commit
+        env: {OUT: "${{ inputs.out }}"}
+        run: |
+          git config user.name "mitic-bot"; git config user.email "mitic-bot@users.noreply.github.com"
+          git add "$OUT" "${OUT%.mp3}.vtt"; git commit -m "tts $OUT" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM%7+3)); done

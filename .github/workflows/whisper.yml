@@ -1,0 +1,37 @@
+name: whisper
+on:
+  workflow_dispatch:
+    inputs:
+      path: {description: "Audio/video file in the repo (tmp/...)", required: true}
+      model: {description: "faster-whisper model", required: false, default: "medium"}
+      lang: {description: "Language code or empty for auto", required: false, default: ""}
+permissions:
+  contents: write
+jobs:
+  stt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Transcribe
+        env: {SRC: "${{ inputs.path }}", MODEL: "${{ inputs.model }}", LANG: "${{ inputs.lang }}"}
+        run: |
+          pip install -q faster-whisper
+          python3 - <<'PY'
+          import os, json
+          from faster_whisper import WhisperModel
+          src=os.environ["SRC"]; m=WhisperModel(os.environ.get("MODEL") or "medium", device="cpu", compute_type="int8")
+          segs, info = m.transcribe(src, language=(os.environ.get("LANG") or None), word_timestamps=True, vad_filter=True)
+          out={"language":info.language,"segments":[],"words":[]}
+          for s in segs:
+              out["segments"].append({"start":round(s.start,2),"end":round(s.end,2),"text":s.text.strip()})
+              for w in (s.words or []): out["words"].append({"w":w.word.strip(),"start":round(w.start,2),"end":round(w.end,2)})
+          dst=os.path.splitext(src)[0]+".transcript.json"; json.dump(out,open(dst,"w"),ensure_ascii=False,indent=1); print(dst, len(out["words"]))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "mitic-bot"; git config user.email "mitic-bot@users.noreply.github.com"
+          git add tmp/*.transcript.json; git commit -m "transcript" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM%7+3)); done
