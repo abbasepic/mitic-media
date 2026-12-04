@@ -6,6 +6,7 @@
   ],
   "next_slot_index": 0,
   "sources": [
+    "telotree",
     "eqtisadak",
     "chitowri",
     "kixik_tech",
@@ -151,5 +152,18 @@
       "uuid": "3941262288122758769",
       "reason": "owner «نه» tg msg 12"
     }
-  ]
+  ],
+  "primary_reference": {
+    "account": "telotree",
+    "why": "owner: follow this page closely. 90.7K followers in ~1 week with 11 reels; neon white-line-on-black 2D system demos (QR-based retention systems for restaurant/gym/salon/barber), story of one customer (Mary) through the system, ends with Comment SYSTEM / DM to automate. Top: DgZ6vHaNYMY 467K views.",
+    "style": "black bg, purple glow, white outline silhouettes + phone UI screens, small caps pill labels at top of each beat"
+  },
+  "voice_engine": {
+    "current": "microsoft_edge_tts (free, GitHub Action tts.yml)",
+    "candidates": [
+      "fa-IR-FaridNeural",
+      "fa-IR-DilaraNeural"
+    ],
+    "elevenlabs": "free tier exhausted until 2026-12-14"
+  }
 }
