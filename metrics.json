@@ -18,6 +18,42 @@
      "reelsViewRate": 76.4,
      "reelsSkipRate": 23.6,
      "note": "skip 23.6% OK; watch 22.6s of 54s (~42%); 0 saves, 1 share -> needs more practical/send-to ending"
+    },
+    {
+     "read_at": "2026-12-04T21:50+03:30",
+     "age_h": 53,
+     "views": 243,
+     "reach": 180,
+     "likes": 6,
+     "comments": 0,
+     "saved": 1,
+     "shares": 2,
+     "averageWatchTime": 21.02,
+     "retention": null,
+     "reelsViewRate": 72.9,
+     "reelsSkipRate": 27.1,
+     "note": "flat after day 1"
+    }
+   ]
+  },
+  "03": {
+   "url": "https://www.instagram.com/reel/Dge9GwFCC12/",
+   "published": "2026-12-03T14:20+03:30",
+   "snapshots": [
+    {
+     "read_at": "2026-12-04T21:50+03:30",
+     "age_h": 31,
+     "views": 43214,
+     "reach": 34463,
+     "likes": 571,
+     "comments": 31,
+     "saved": 912,
+     "shares": 442,
+     "averageWatchTime": 23.27,
+     "retention": null,
+     "reelsViewRate": 75.5,
+     "reelsSkipRate": 24.5,
+     "note": "breakout: 3D shot-for-shot Snappfood pricing math, type A, question hook, 46s; (saves+shares)/reach=3.9%; avg watch ~51%"
     }
    ]
   }

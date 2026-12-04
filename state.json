@@ -139,7 +139,9 @@
     "offset": 669348884,
     "chat_id": 1299733783
   },
-  "pending": null,
+  "pending": {
+    "blocked": "2026-12-04 nightly run: ElevenLabs free tier 9986/10000 chars used, resets 2026-12-14 15:13 Tehran. No voice/transcription possible -> no reel built. Asked owner on Telegram: top up ElevenLabs or allow a voiceless (on-screen text + music) reel. Next run: read tg inbox for the answer."
+  },
   "scheduled": [],
   "stopped": [
     {
