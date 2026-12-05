@@ -1,9 +1,11 @@
 import { Composition } from 'remotion';
 import { Test } from './Test';
 import { Reel04, REEL04_DURATION } from './reel04/Reel04';
+import { Reel06, REEL06_DURATION } from './reel06/Reel06';
 export const Root = () => (
   <>
     <Composition id="Test" component={Test} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="Reel04" component={Reel04} durationInFrames={Math.round(REEL04_DURATION * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Reel06" component={Reel06} durationInFrames={Math.round(REEL06_DURATION * 30)} fps={30} width={1080} height={1920} />
   </>
 );
