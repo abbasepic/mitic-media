@@ -12,3 +12,14 @@
 - Reel 03 (A, Snappfood pricing math, 3D shot-for-shot of arahumkm, question hook, 46 s, 14:20) after 31 h: 43.2K views, 34.5K reach, 912 saves, 442 shares, 31 comments, skip 24.5%, avg watch 23.3 s (~51%). Breakout. Money-math about a familiar Iranian app + numbers on screen = strong save/share. Exploit: more "how does [Iranian app/business] make money / price math" topics.
 - Reel 01 (B, barbershop story, 2D character) flat at 243 views after 53 h.
 - Run blocked: ElevenLabs credits exhausted (14 chars left, reset 2026-12-14). Owner asked: top up, or allow voiceless text+music reels.
+
+## 2026-12-05 (weekly analysis)
+Data: 2 published reels. Reel 03 (A, Snappfood pricing math, 3D, question hook, 46 s, 14:20): 74.9K views, 58.9K reach, 1844 saves, 1503 shares, 63 comments, skip 25.5%, avg watch 25.1 s (~55%), still growing. Reel 01 (B, barbershop story, 2D character, 54 s, 20:25): 326 views, skip 29.3%, ~37% watched. Followers 1 → 133 (+100 on the day of reel 03). Reel 04 stopped by owner. Every tag value has n=1, so playbook scores are provisional.
+Rules for next week:
+1. 70% of reels = type A money-math about a familiar Iranian app/business (how it prices, how it makes money), with real numbers visible on screen the whole time. This is what earned 57 saves+shares per 1k reach versus 20 for the story reel.
+2. Frame 0 shows the number or the brand + price question, and the voice states the promise in the first 2 s ("۳ ترفند…", "این فرمول…"). No intro, no logo.
+3. Target 35–46 s. Story reels (B) stay ≤ 40 s and deliver the insight before ~15 s.
+4. Explore (≈30%): publish the first 2D flat / telotree-style neon reel, test a "number" hook, and try the 21:30 and 18:00 slots. Tag `experiment` on every reel so the next review can reach n ≥ 3.
+5. Every ending says "save this / send it to a friend who has a [business]" + follow CTA, and the caption asks one comment question.
+6. Voice is now Microsoft TTS until ElevenLabs resets on 12-14. Watch whether skip rate rises above ~30% on TTS reels; if it does, prefer the stronger first-frame visual over voice.
+Note: Metricool returns retention/durationSeconds = null; use averageWatchTime / length_s.

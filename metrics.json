@@ -33,6 +33,24 @@
      "reelsViewRate": 72.9,
      "reelsSkipRate": 27.1,
      "note": "flat after day 1"
+    },
+    {
+     "read_at": "2026-12-05T20:00+03:30",
+     "age_h": 77,
+     "views": 326,
+     "reach": 250,
+     "likes": 8,
+     "comments": 0,
+     "saved": 3,
+     "shares": 2,
+     "reposts": null,
+     "averageWatchTime": 19.98,
+     "retention": null,
+     "retention_est": 37.0,
+     "reelsViewRate": 70.7,
+     "reelsSkipRate": 29.3,
+     "durationSeconds": null,
+     "note": "weekly: flat; retention est = avgWatch/54s"
     }
    ]
   },
@@ -54,8 +72,50 @@
      "reelsViewRate": 75.5,
      "reelsSkipRate": 24.5,
      "note": "breakout: 3D shot-for-shot Snappfood pricing math, type A, question hook, 46s; (saves+shares)/reach=3.9%; avg watch ~51%"
+    },
+    {
+     "read_at": "2026-12-05T20:00+03:30",
+     "age_h": 54,
+     "views": 74892,
+     "reach": 58909,
+     "likes": 994,
+     "comments": 63,
+     "saved": 1844,
+     "shares": 1503,
+     "reposts": null,
+     "averageWatchTime": 25.12,
+     "retention": null,
+     "retention_est": 54.6,
+     "reelsViewRate": 74.5,
+     "reelsSkipRate": 25.5,
+     "durationSeconds": null,
+     "note": "weekly: still growing (+73% views since 12-04); (saves+shares)/reach=5.7%; retention est = avgWatch/46s"
     }
    ]
   }
- }
+ },
+ "followers_daily": [
+  {
+   "date": "2026-12-01",
+   "followers": 1
+  },
+  {
+   "date": "2026-12-02",
+   "followers": 59,
+   "gained": 1,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-03",
+   "followers": 133,
+   "gained": 100,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-04",
+   "followers": null,
+   "note": "not synced in Metricool yet (account reach 8780)"
+  }
+ ],
+ "notes": "Metricool returns retention and durationSeconds as null for this account; retention_est = averageWatchTime / length_s from state.json."
 }

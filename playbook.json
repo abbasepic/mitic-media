@@ -1,5 +1,315 @@
 {
-  "updated": null,
-  "note": "Filled weekly by the analysis task. Nightly runs prefer the top tag values here (70%) and test new ones (30%).",
-  "scores": {}
+ "updated": "2026-12-05",
+ "method": "Score = 0.35*(1-skip) + 0.25*retention + 0.2*log10(views)/6 + 0.2*min((saves+shares)/reach/0.10,1); every term on a fixed 0-1 scale (min-max across only 2 reels is degenerate). retention = averageWatchTime/length_s because Metricool returns retention=null. Tag values need n>=3 before trusted.",
+ "data_status": "2 published reels (01, 03); reel 04 stopped by owner. No tag value has n>=3 -> all scores provisional; treat as direction, not law.",
+ "reel_scores": {
+  "01": {
+   "score": 0.464,
+   "skip": 29.3,
+   "retention": 37.0,
+   "viewRate": 70.7,
+   "views": 326,
+   "ss_per_1k_reach": 20.0
+  },
+  "03": {
+   "score": 0.673,
+   "skip": 25.5,
+   "retention": 54.6,
+   "viewRate": 74.5,
+   "views": 74892,
+   "ss_per_1k_reach": 56.8
+  }
+ },
+ "scores": {
+  "type": {
+   "B": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "A": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "topic": {
+   "loyalty / customer memory": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "delivery-app pricing math": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "industry": {
+   "barbershop": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "cafe/restaurant": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "style": {
+   "2d_character": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "3d": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "hook_type": {
+   "story": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "question": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "length_s": {
+   "51+": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "41-50": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "slot": {
+   "20:25": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "14:20": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "cta": {
+   "none": {
+    "reels": [
+     "01"
+    ],
+    "n": 1,
+    "score": 0.464,
+    "skip": 29.3,
+    "retention": 37.0,
+    "viewRate": 70.7,
+    "views": 326,
+    "ss_per_1k_reach": 20.0,
+    "trusted": false
+   },
+   "share+follow (caption)": {
+    "reels": [
+     "03"
+    ],
+    "n": 1,
+    "score": 0.673,
+    "skip": 25.5,
+    "retention": 54.6,
+    "viewRate": 74.5,
+    "views": 74892,
+    "ss_per_1k_reach": 56.8,
+    "trusted": false
+   }
+  },
+  "experiment": {}
+ },
+ "followers": {
+  "2026-12-01": 1,
+  "2026-12-03": 133,
+  "note": "+100 gained on 2026-12-03 (day of reel 03); 12-04/05 not synced yet"
+ },
+ "best_values_provisional": {
+  "type": "A",
+  "topic": "money math of a familiar Iranian app/business (delivery-app pricing)",
+  "industry": "cafe/restaurant",
+  "style": "3d (but 2d_flat untested on-feed)",
+  "hook_type": "question",
+  "length_s": "41-50",
+  "slot": "14:20 (afternoon)",
+  "cta": "share+follow (caption)"
+ },
+ "exploit_70": [
+  "Type A money-math: 'how does [Iranian app/business] price / make money' with real numbers on screen (Snappfood, Digikala, Tapsi, cafe menu, gym membership, salon)",
+  "Question hook that names a familiar Iranian brand + a number in the first frame",
+  "Length 35-46 s",
+  "Caption: share + follow CTA plus one comment question"
+ ],
+ "explore_30": [
+  {
+   "dimension": "style",
+   "value": "2d_flat (Remotion) or telotree-style neon white-line-on-black",
+   "why": "never published; strategy prefers 2D; primary reference telotree"
+  },
+  {
+   "dimension": "hook_type",
+   "value": "number",
+   "why": "untested; owner asked to state the number/payoff up front ('3 tricks…')"
+  },
+  {
+   "dimension": "hook_type",
+   "value": "shock / 'if I had a…'",
+   "why": "untested"
+  },
+  {
+   "dimension": "length_s",
+   "value": "30-40",
+   "why": "untested on feed; could lift retention"
+  },
+  {
+   "dimension": "slot",
+   "value": "21:30 and 18:00",
+   "why": "only 14:20 and 20:25 tested; 20:25 had a weak reel, so slot unclear"
+  },
+  {
+   "dimension": "industry",
+   "value": "gym, salon, retail/shops, clinic",
+   "why": "untested; never the same industry two days running"
+  },
+  {
+   "dimension": "voice",
+   "value": "Microsoft edge TTS (Farid/Dilara)",
+   "why": "ElevenLabs exhausted until 2026-12-14; measure whether TTS voice raises skip rate"
+  }
+ ],
+ "production_fixes": [
+  "Frame 0: big number or the brand+price question on screen (e.g. 'چرا قهوه تو اسنپ‌فود ۳۰٪ گرون‌تره؟'), no logo/intro.",
+  "Say the promise in the first 2 s ('۳ ترفند…', 'این فرمول…') — owner's explicit request.",
+  "Keep numbers/calculations visible on screen throughout: money math drove 57 saves+shares per 1k reach on reel 03 vs 20 on the story reel 01.",
+  "Story-format reels (B) must reach the useful insight before ~15 s; reel 01 lost viewers at ~20 s of 54 s (37% retention) -> cut B to <=40 s.",
+  "End with a practical 'save this / send it to a friend who has a café' line + follow CTA; add a comment question in the caption (reel 03 got 63 comments)."
+ ]
 }
