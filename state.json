@@ -1,169 +1,183 @@
 {
-  "slots": [
-    "21:30",
-    "13:00",
-    "18:00"
-  ],
-  "next_slot_index": 0,
-  "sources": [
-    "telotree",
-    "eqtisadak",
-    "chitowri",
-    "kixik_tech",
-    "codigohumano.pro",
-    "almelilabs",
-    "potential.upside",
-    "indianconsumeracademy",
-    "ramzi_buildz",
-    "arahumkm",
-    "tapcard.fidelizacion",
-    "trytappi",
-    "calderon.academy",
-    "bookabot2026",
-    "expandfactoragency",
-    "deeppilot.ia",
-    "codvex.dev",
-    "gymholic.uae",
-    "torna.club"
-  ],
-  "rejected_sources": [],
-  "used_reels": [
-    {
-      "account": "neqatiapp",
-      "shortcode": "DgW1Z7xRSnt",
-      "mitic_reel": "01",
-      "title": "دو تا آرایشگاه",
-      "published": "2026-12-02T20:25+03:30",
-      "type": "B",
-      "topic": "loyalty / customer memory",
-      "industry": "barbershop",
-      "style": "2d_character",
-      "hook_type": "story",
-      "length_s": 54,
-      "slot": "20:25",
-      "cta": "none",
-      "instagram": "https://www.instagram.com/reel/DgdCEvvz2mJ/"
-    },
-    {
-      "account": "crft_studios",
-      "shortcode": "Df-3xglsZ0b",
-      "mitic_reel": null,
-      "title": "rejected: card-tap payments idea not relevant in Iran"
-    },
-    {
-      "account": "torna.club",
-      "shortcode": "DgRg6hQPbdY",
-      "mitic_reel": "02",
-      "title": "rejected by owner: old stick-figure engine, not close enough to source"
-    },
-    {
-      "account": "arahumkm",
-      "shortcode": "DfygGhyjImr",
-      "mitic_reel": "03",
-      "title": "فرمول قیمت اسنپ‌فود (3D shot-for-shot)",
-      "scheduled": "2026-12-03T14:20+03:30",
-      "metricool_uuid": "2488664371867960613",
-      "metricool_id": 452334434,
-      "type": "A",
-      "topic": "delivery-app pricing math",
-      "industry": "cafe/restaurant",
-      "style": "3d",
-      "hook_type": "question",
-      "length_s": 46,
-      "slot": "14:20",
-      "cta": "share+follow (caption)",
-      "instagram": "https://www.instagram.com/reel/Dge9GwFCC12/"
-    },
-    {
-      "account": "almelilabs",
-      "shortcode": "DfKktTlhpgX",
-      "mitic_reel": "04",
-      "title": "۳ ترفند قیمت (رقم اول، منوی بدون تومان، اثر طعمه)",
-      "scheduled": "2026-12-04T18:00+03:30",
-      "metricool_uuid": "3941262288122758769",
-      "metricool_id": 453588645,
-      "type": "A",
-      "topic": "pricing psychology",
-      "industry": "retail/shops",
-      "style": "2d_flat",
-      "hook_type": "question",
-      "length_s": 33,
-      "slot": "18:00",
-      "cta": "send-to-friend + follow (voice) + comment question (caption)",
-      "source_account": "almelilabs",
-      "source_views": 1827360,
-      "experiment": "explore: 2d_flat Remotion engine + short 33s cut (source 82s) + big price on screen at frame 0; exploit: type A pricing topic, question hook",
-      "engine": "remotion",
-      "notes": "ElevenLabs credits ran out (336 left) -> script compressed to 322 chars; transcription skipped (used on-screen source captions)",
-      "revisions": [
-        "v2 2026-12-03 22:30: owner asked to say \"3 tricks that quietly raise sales\" up front -> on-screen banner 0-4.5s + \"trick 1\" header (no voice credits)",
-        "2026-12-04 08:15: owner replied «نه» on Telegram (msg 12, 04:02) after v2 preview -> post set to DRAFT in Metricool; not publishing 18:00"
-      ],
-      "status": "draft (stopped by owner)"
-    }
-  ],
-  "candidates_from_first_hunt": [
-    {
-      "account": "torna.club",
-      "shortcode": "DgRg6hQPbdY",
-      "views": "546K",
-      "multiple": 99
-    },
-    {
-      "account": "torna.club",
-      "shortcode": "DgSpAwgC23X",
-      "views": "481K"
-    },
-    {
-      "account": "ehleqli",
-      "shortcode": "DfeodnuifGC",
-      "views": "5.4M"
-    },
-    {
-      "account": "ramzi_buildz",
-      "shortcode": "DgIrtOeOVYp",
-      "views": "2.2M"
-    }
-  ],
-  "elevenlabs": {
-    "voice_id": "zfBanOXcD2coG8ktbXsn",
-    "voice_name": "Irani - Farsi & Tehrani",
-    "model_id": "eleven_v4",
-    "takes": 1,
-    "atempo": 1.08
+ "slots": [
+  "21:30",
+  "13:00",
+  "18:00"
+ ],
+ "next_slot_index": 0,
+ "sources": [
+  "telotree",
+  "eqtisadak",
+  "chitowri",
+  "kixik_tech",
+  "codigohumano.pro",
+  "almelilabs",
+  "potential.upside",
+  "indianconsumeracademy",
+  "ramzi_buildz",
+  "arahumkm",
+  "tapcard.fidelizacion",
+  "trytappi",
+  "calderon.academy",
+  "bookabot2026",
+  "expandfactoragency",
+  "deeppilot.ia",
+  "codvex.dev",
+  "gymholic.uae",
+  "torna.club"
+ ],
+ "rejected_sources": [],
+ "used_reels": [
+  {
+   "account": "neqatiapp",
+   "shortcode": "DgW1Z7xRSnt",
+   "mitic_reel": "01",
+   "title": "دو تا آرایشگاه",
+   "published": "2026-12-02T20:25+03:30",
+   "type": "B",
+   "topic": "loyalty / customer memory",
+   "industry": "barbershop",
+   "style": "2d_character",
+   "hook_type": "story",
+   "length_s": 54,
+   "slot": "20:25",
+   "cta": "none",
+   "instagram": "https://www.instagram.com/reel/DgdCEvvz2mJ/"
   },
-  "metricool": {
-    "blogId": "7646602",
-    "timezone": "Asia/Tehran"
+  {
+   "account": "crft_studios",
+   "shortcode": "Df-3xglsZ0b",
+   "mitic_reel": null,
+   "title": "rejected: card-tap payments idea not relevant in Iran"
   },
-  "telegram": {
-    "offset": 669348884,
-    "chat_id": 1299733783
+  {
+   "account": "torna.club",
+   "shortcode": "DgRg6hQPbdY",
+   "mitic_reel": "02",
+   "title": "rejected by owner: old stick-figure engine, not close enough to source"
   },
-  "pending": {
-    "blocked": "2026-12-04 nightly run: ElevenLabs free tier 9986/10000 chars used, resets 2026-12-14 15:13 Tehran. No voice/transcription possible -> no reel built. Asked owner on Telegram: top up ElevenLabs or allow a voiceless (on-screen text + music) reel. Next run: read tg inbox for the answer."
+  {
+   "account": "arahumkm",
+   "shortcode": "DfygGhyjImr",
+   "mitic_reel": "03",
+   "title": "فرمول قیمت اسنپ‌فود (3D shot-for-shot)",
+   "scheduled": "2026-12-03T14:20+03:30",
+   "metricool_uuid": "2488664371867960613",
+   "metricool_id": 452334434,
+   "type": "A",
+   "topic": "delivery-app pricing math",
+   "industry": "cafe/restaurant",
+   "style": "3d",
+   "hook_type": "question",
+   "length_s": 46,
+   "slot": "14:20",
+   "cta": "share+follow (caption)",
+   "instagram": "https://www.instagram.com/reel/Dge9GwFCC12/"
   },
-  "scheduled": [],
-  "stopped": [
-    {
-      "reel": "04",
-      "date": "2026-12-04T18:00+03:30",
-      "metricool_id": 453588645,
-      "uuid": "3941262288122758769",
-      "reason": "owner «نه» tg msg 12"
-    }
-  ],
-  "primary_reference": {
-    "account": "telotree",
-    "why": "owner: follow this page closely. 90.7K followers in ~1 week with 11 reels; neon white-line-on-black 2D system demos (QR-based retention systems for restaurant/gym/salon/barber), story of one customer (Mary) through the system, ends with Comment SYSTEM / DM to automate. Top: DgZ6vHaNYMY 467K views.",
-    "style": "black bg, purple glow, white outline silhouettes + phone UI screens, small caps pill labels at top of each beat"
+  {
+   "account": "almelilabs",
+   "shortcode": "DfKktTlhpgX",
+   "mitic_reel": "04",
+   "title": "۳ ترفند قیمت (رقم اول، منوی بدون تومان، اثر طعمه)",
+   "scheduled": "2026-12-04T18:00+03:30",
+   "metricool_uuid": "3941262288122758769",
+   "metricool_id": 453588645,
+   "type": "A",
+   "topic": "pricing psychology",
+   "industry": "retail/shops",
+   "style": "2d_flat",
+   "hook_type": "question",
+   "length_s": 33,
+   "slot": "18:00",
+   "cta": "send-to-friend + follow (voice) + comment question (caption)",
+   "source_account": "almelilabs",
+   "source_views": 1827360,
+   "experiment": "explore: 2d_flat Remotion engine + short 33s cut (source 82s) + big price on screen at frame 0; exploit: type A pricing topic, question hook",
+   "engine": "remotion",
+   "notes": "ElevenLabs credits ran out (336 left) -> script compressed to 322 chars; transcription skipped (used on-screen source captions)",
+   "revisions": [
+    "v2 2026-12-03 22:30: owner asked to say \"3 tricks that quietly raise sales\" up front -> on-screen banner 0-4.5s + \"trick 1\" header (no voice credits)",
+    "2026-12-04 08:15: owner replied «نه» on Telegram (msg 12, 04:02) after v2 preview -> post set to DRAFT in Metricool; not publishing 18:00"
+   ],
+   "status": "draft (stopped by owner)"
   },
-  "voice_engine": {
-    "current": "microsoft_edge_tts (free, GitHub Action tts.yml)",
-    "candidates": [
-      "fa-IR-FaridNeural",
-      "fa-IR-DilaraNeural"
-    ],
-    "elevenlabs": "free tier exhausted until 2026-12-14"
+  {
+   "id": "06",
+   "source": "telotree DgZ6vHaNYMY",
+   "file": "out/mitic_r06_restaurant_v2.mp4",
+   "tags": [
+    "C-demo",
+    "telotree-remake",
+    "2D-neon",
+    "restaurant",
+    "comment-keyword:منو"
+   ],
+   "scheduled": "2026-12-05T17:52+03:30",
+   "metricool_uuid": "6028340325598643386"
   }
+ ],
+ "candidates_from_first_hunt": [
+  {
+   "account": "torna.club",
+   "shortcode": "DgRg6hQPbdY",
+   "views": "546K",
+   "multiple": 99
+  },
+  {
+   "account": "torna.club",
+   "shortcode": "DgSpAwgC23X",
+   "views": "481K"
+  },
+  {
+   "account": "ehleqli",
+   "shortcode": "DfeodnuifGC",
+   "views": "5.4M"
+  },
+  {
+   "account": "ramzi_buildz",
+   "shortcode": "DgIrtOeOVYp",
+   "views": "2.2M"
+  }
+ ],
+ "elevenlabs": {
+  "voice_id": "zfBanOXcD2coG8ktbXsn",
+  "voice_name": "Irani - Farsi & Tehrani",
+  "model_id": "eleven_v4",
+  "takes": 1,
+  "atempo": 1.08
+ },
+ "metricool": {
+  "blogId": "7646602",
+  "timezone": "Asia/Tehran"
+ },
+ "telegram": {
+  "offset": 669348884,
+  "chat_id": 1299733783
+ },
+ "pending": {
+  "blocked": "2026-12-04 nightly run: ElevenLabs free tier 9986/10000 chars used, resets 2026-12-14 15:13 Tehran. No voice/transcription possible -> no reel built. Asked owner on Telegram: top up ElevenLabs or allow a voiceless (on-screen text + music) reel. Next run: read tg inbox for the answer."
+ },
+ "scheduled": [],
+ "stopped": [
+  {
+   "reel": "04",
+   "date": "2026-12-04T18:00+03:30",
+   "metricool_id": 453588645,
+   "uuid": "3941262288122758769",
+   "reason": "owner «نه» tg msg 12"
+  }
+ ],
+ "primary_reference": {
+  "account": "telotree",
+  "why": "owner: follow this page closely. 90.7K followers in ~1 week with 11 reels; neon white-line-on-black 2D system demos (QR-based retention systems for restaurant/gym/salon/barber), story of one customer (Mary) through the system, ends with Comment SYSTEM / DM to automate. Top: DgZ6vHaNYMY 467K views.",
+  "style": "black bg, purple glow, white outline silhouettes + phone UI screens, small caps pill labels at top of each beat"
+ },
+ "voice_engine": {
+  "current": "microsoft_edge_tts (free, GitHub Action tts.yml)",
+  "candidates": [
+   "fa-IR-FaridNeural",
+   "fa-IR-DilaraNeural"
+  ],
+  "elevenlabs": "free tier exhausted until 2026-12-14"
+ }
 }
