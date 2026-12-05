@@ -10,7 +10,7 @@ then turn part of it into meetings.
 - Owner's target: revenue, at least 100 million toman per month. Success = comment-keyword leads → DMs → Google Meet meetings → custom systems (setup fee + monthly support). Followers only matter as fuel.
 - Main format now: "problem → systemic solution" reels for one industry at a time (telotree-style story of a named customer going through the system), ending with a soft «کامنت بذار [کلمه]» for that industry. Comment-keyword CTAs are allowed NOW (no need to wait for week 3). Still no prices and no hard sell.
 - Visual identity: telotree-style 2D line art — white lines/figures/phones, Mitic-gold glow and accents, dot-grid black background, white pill labels — built shot-for-shot (PIPELINE.md).
-- Test industries one by one and measure keyword comments per 10k views: restaurant/café «منو» (reel 06, 2026-12-05), next candidates: clothing store «سایز» (in-store: QR in fitting room, size waitlist «سایزت رسید!», AI stylist, owner dashboard of tried-but-not-bought and missing sizes; or Instagram DM sales agent), salon/clinic booking «نوبت», Instagram shop DM agent «دایرکت».
+- Owner, 2026-12-05: drop the clothing idea. Do NOT invent new solutions or scenarios. Every reel = the closest possible shot-for-shot remake of a high-performing source reel (same story, shots, timing, motion), only translated, dubbed and lightly Iranianized. The comment keyword follows the source's industry (e.g. restaurant «منو»). Measure keyword comments per 10k views per industry.
 - Keep ~30 % reach content (money-math insights like reel 03 Snappfood, the best performer so far).
 
 ## Content mix
