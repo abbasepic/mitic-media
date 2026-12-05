@@ -6,6 +6,13 @@ booking systems, management dashboards, employee monitoring, AI agents — whate
 Sales happen in a free online meeting on Google Meet. The Instagram page must first attract an audience (follows),
 then turn part of it into meetings.
 
+## Strategy update (2026-12-05, overrides older rules below where they conflict)
+- Owner's target: revenue, at least 100 million toman per month. Success = comment-keyword leads → DMs → Google Meet meetings → custom systems (setup fee + monthly support). Followers only matter as fuel.
+- Main format now: "problem → systemic solution" reels for one industry at a time (telotree-style story of a named customer going through the system), ending with a soft «کامنت بذار [کلمه]» for that industry. Comment-keyword CTAs are allowed NOW (no need to wait for week 3). Still no prices and no hard sell.
+- Visual identity: telotree-style 2D line art — white lines/figures/phones, Mitic-gold glow and accents, dot-grid black background, white pill labels — built shot-for-shot (PIPELINE.md).
+- Test industries one by one and measure keyword comments per 10k views: restaurant/café «منو» (reel 06, 2026-12-05), next candidates: clothing store «سایز» (in-store: QR in fitting room, size waitlist «سایزت رسید!», AI stylist, owner dashboard of tried-but-not-bought and missing sizes; or Instagram DM sales agent), salon/clinic booking «نوبت», Instagram shop DM agent «دایرکت».
+- Keep ~30 % reach content (money-math insights like reel 03 Snappfood, the best performer so far).
+
 ## Content mix
 | Type | Share | Purpose | Ending |
 |---|---|---|---|
