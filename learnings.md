@@ -29,3 +29,4 @@ Note: Metricool returns retention/durationSeconds = null; use averageWatchTime /
 - Reel 08 = shot-for-shot remake of tapcard.fidelizacion DgaxC50I0YB (6.1M views, 6.3K comments, 38 s): barbershop, "if I had a…" hook, 3 numbered tactics, comment «صندلی». Built in Remotion with flat SVG characters (Face/Profile/HandPhone/StampCard in remotion/src/reel08/kit8.tsx — reusable for any character-based source). 6 compare rounds (~70 timestamps); voice 47 s → pauses trimmed to 0.24 s + atempo 1.12 → 38.6 s, beat anchors almost 1:1 with the source.
 - Slot rotation: reel 07 used 21:30, so reel 08 tests 13:00; next_slot_index → 2 (18:00).
 - ElevenLabs: transcription of a 38 s source = 345 credits, 700-char voice = 701 credits; ~5.9k left.
+- Watch window closed 00:25 with no Telegram reply → reel 08 publishes 2026-12-06 13:00.
