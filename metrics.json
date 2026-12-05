@@ -51,6 +51,20 @@
      "reelsSkipRate": 29.3,
      "durationSeconds": null,
      "note": "weekly: flat; retention est = avgWatch/54s"
+    },
+    {
+     "read_at": "2026-12-05T21:50+03:30",
+     "views": 326,
+     "reach": 250,
+     "likes": 8,
+     "comments": 0,
+     "saved": 3,
+     "shares": 2,
+     "averageWatchTime": 19.98,
+     "reelsViewRate": 70.7,
+     "reelsSkipRate": 29.3,
+     "retention": null,
+     "note": "nightly: Metricool not refreshed since 20:00 read (identical)"
     }
    ]
   },
@@ -90,6 +104,20 @@
      "reelsSkipRate": 25.5,
      "durationSeconds": null,
      "note": "weekly: still growing (+73% views since 12-04); (saves+shares)/reach=5.7%; retention est = avgWatch/46s"
+    },
+    {
+     "read_at": "2026-12-05T21:50+03:30",
+     "views": 74892,
+     "reach": 58909,
+     "likes": 994,
+     "comments": 63,
+     "saved": 1844,
+     "shares": 1503,
+     "averageWatchTime": 25.12,
+     "reelsViewRate": 74.5,
+     "reelsSkipRate": 25.5,
+     "retention": null,
+     "note": "nightly: Metricool not refreshed since 20:00 read (identical)"
     }
    ]
   }
@@ -117,5 +145,5 @@
    "note": "not synced in Metricool yet (account reach 8780)"
   }
  ],
- "notes": "Metricool returns retention and durationSeconds as null for this account; retention_est = averageWatchTime / length_s from state.json."
+ "notes": "Metricool returns retention and durationSeconds as null for this account; retention_est = averageWatchTime / length_s from state.json. Reels 06 (Dgke8S7hhih) and 07 (Dgk47_mhlqr) published 2026-12-05; first read on 2026-12-06 nightly (>=24h)."
 }
