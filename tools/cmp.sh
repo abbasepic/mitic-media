@@ -3,7 +3,7 @@
 name=$1; shift
 D=/home/claude/cmp/$name; rm -rf $D; mkdir -p $D
 for t in "$@"; do ffmpeg -v error -y -ss $t -i ${SRC:-/home/claude/tt/up.mp4} -frames:v 1 -vf scale=270:480 $D/s_$t.png; done
-cd $(git rev-parse --show-toplevel)/remotion && CHR=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1) node stills.mjs $D 0.25 R06Src "$@" >/dev/null 2>&1 || node stills.mjs $D 0.25 R06Src "$@"
+cd $(git rev-parse --show-toplevel)/remotion && CHR=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1) node stills.mjs $D 0.25 ${COMP:-R06Src} "$@" >/dev/null 2>&1 || node stills.mjs $D 0.25 ${COMP:-R06Src} "$@"
 python3 - "$D" "$@" <<'PY'
 import sys
 from PIL import Image, ImageDraw, ImageChops
