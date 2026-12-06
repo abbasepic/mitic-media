@@ -36,3 +36,4 @@ Note: Metricool returns retention/durationSeconds = null; use averageWatchTime /
 - Fix applied to reel 09: source of 35 s, whole hook line on screen at frame 0 with voice from frame 0.
 - Reel 09 = shot-for-shot remake of torna.club DgEGU1jAteF (169K views, 1.65K comments, 35 s): café, "if I had a…" + 3 tactics, comment «کارت». Remotion reel09 (Street world with Cam zoom, Person/Phone/StampCard/Badge in Reel09.tsx — reusable for any storefront remake). 4 compare rounds (~45 timestamps). Voice beats landed within ±0.4 s of source beats after trimming pauses to 0.24 s + atempo 1.08 → 35.3 s.
 - Slot rotation: 18:00 used → next_slot_index 0 (21:30). ElevenLabs ~4.9k left (transcribe 35 s = 322, voice 605).
+- Watch window closed 00:30 with no Telegram reply → reel 09 publishes 2026-12-07 18:00.
