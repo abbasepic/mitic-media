@@ -65,6 +65,21 @@
      "reelsSkipRate": 29.3,
      "retention": null,
      "note": "nightly: Metricool not refreshed since 20:00 read (identical)"
+    },
+    {
+     "read_at": "2026-12-06T21:50+03:30",
+     "views": 348,
+     "reach": 264,
+     "likes": 9,
+     "comments": 0,
+     "saved": 3,
+     "shares": 2,
+     "averageWatchTime": 19.198,
+     "retention": null,
+     "retention_est": 35.6,
+     "reelsViewRate": 67.9,
+     "reelsSkipRate": 32.1,
+     "note": "flat"
     }
    ]
   },
@@ -118,6 +133,63 @@
      "reelsSkipRate": 25.5,
      "retention": null,
      "note": "nightly: Metricool not refreshed since 20:00 read (identical)"
+    },
+    {
+     "read_at": "2026-12-06T21:50+03:30",
+     "views": 78248,
+     "reach": 61318,
+     "likes": 1034,
+     "comments": 66,
+     "saved": 1964,
+     "shares": 1655,
+     "averageWatchTime": 25.081,
+     "retention": null,
+     "retention_est": 54.5,
+     "reelsViewRate": 74.2,
+     "reelsSkipRate": 25.8,
+     "note": "still growing slowly"
+    }
+   ]
+  },
+  "07": {
+   "url": "https://www.instagram.com/reel/Dgk47_mhlqr/",
+   "published": "20261205181237",
+   "snapshots": [
+    {
+     "read_at": "2026-12-06T21:50+03:30",
+     "views": 175,
+     "reach": 152,
+     "likes": 3,
+     "comments": 0,
+     "saved": 1,
+     "shares": 2,
+     "averageWatchTime": 8.908,
+     "retention": null,
+     "retention_est": 12.5,
+     "reelsViewRate": 38.1,
+     "reelsSkipRate": 61.9,
+     "note": "ALARM: skip 61.9% (>50%), avg watch 8.9s of 71s (~13%) -> tonight: number/promise on screen at frame 0, voice payoff in first 1.5s, <=45s cut"
+    }
+   ]
+  },
+  "06": {
+   "url": "https://www.instagram.com/reel/Dgke8S7hhih/",
+   "published": "20261205142354",
+   "snapshots": [
+    {
+     "read_at": "2026-12-06T21:50+03:30",
+     "views": 1806,
+     "reach": 1537,
+     "likes": 45,
+     "comments": 27,
+     "saved": 61,
+     "shares": 41,
+     "averageWatchTime": 24.503,
+     "retention": null,
+     "retention_est": 21.3,
+     "reelsViewRate": 53.9,
+     "reelsSkipRate": 46.1,
+     "note": "skip 46.1% (borderline), avg watch 24.5s of 115s (~21%, <30%) -> too long; 27 comments (keyword منو) = best lead reel so far; ss/1k reach 66"
     }
    ]
   }
@@ -145,5 +217,5 @@
    "note": "not synced in Metricool yet (account reach 8780)"
   }
  ],
- "notes": "Metricool returns retention and durationSeconds as null for this account; retention_est = averageWatchTime / length_s from state.json. Reels 06 (Dgke8S7hhih) and 07 (Dgk47_mhlqr) published 2026-12-05; first read on 2026-12-06 nightly (>=24h)."
+ "notes": "Metricool returns retention and durationSeconds as null for this account; retention_est = averageWatchTime / length_s from state.json. Reels 06 (Dgke8S7hhih) and 07 (Dgk47_mhlqr) published 2026-12-05; first read on 2026-12-06 nightly (>=24h). Reel 08 (DglJZk6hLIn) published 2026-12-06 00:03; first read 2026-12-07."
 }
