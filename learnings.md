@@ -30,3 +30,9 @@ Note: Metricool returns retention/durationSeconds = null; use averageWatchTime /
 - Slot rotation: reel 07 used 21:30, so reel 08 tests 13:00; next_slot_index → 2 (18:00).
 - ElevenLabs: transcription of a 38 s source = 345 credits, 700-char voice = 701 credits; ~5.9k left.
 - Watch window closed 00:25 with no Telegram reply → reel 08 publishes 2026-12-06 13:00.
+
+## 2026-12-06 (nightly run, reel 09)
+- Metrics (≥24 h): reel 07 (C, clinic, 71 s, 21:30) ALARM: skip 61.9 %, avg watch 8.9 s (~13 %), 175 views. Reel 06 (C, telotree restaurant, 115 s): 1.8K views, skip 46.1 %, avg watch 24.5 s (~21 %), 27 comments (keyword «منو») + 61 saves + 41 shares → best lead reel so far, but too long. Reel 03 still growing (78K views). Long demo reels (70–115 s) lose people early → keep remakes ≤ ~45 s and pick short sources.
+- Fix applied to reel 09: source of 35 s, whole hook line on screen at frame 0 with voice from frame 0.
+- Reel 09 = shot-for-shot remake of torna.club DgEGU1jAteF (169K views, 1.65K comments, 35 s): café, "if I had a…" + 3 tactics, comment «کارت». Remotion reel09 (Street world with Cam zoom, Person/Phone/StampCard/Badge in Reel09.tsx — reusable for any storefront remake). 4 compare rounds (~45 timestamps). Voice beats landed within ±0.4 s of source beats after trimming pauses to 0.24 s + atempo 1.08 → 35.3 s.
+- Slot rotation: 18:00 used → next_slot_index 0 (21:30). ElevenLabs ~4.9k left (transcribe 35 s = 322, voice 605).

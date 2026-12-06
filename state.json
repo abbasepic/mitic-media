@@ -4,7 +4,7 @@
     "13:00",
     "18:00"
   ],
-  "next_slot_index": 2,
+  "next_slot_index": 0,
   "sources": [
     "telotree",
     "eqtisadak",
@@ -166,6 +166,33 @@
       "engine": "remotion",
       "voice": "ElevenLabs eleven_v4 1 take (701 chars), atempo 1.12",
       "fix": "v2 adds missing line after «یک:» (digital stamp card, 10 stamps = free cut)"
+    },
+    {
+      "id": "09",
+      "mitic_reel": "09",
+      "account": "torna.club",
+      "shortcode": "DgEGU1jAteF",
+      "title": "اگه یه کافه داشتم (۳ کار بدون تخفیف)",
+      "file": "out/mitic_r09_cafe.mp4",
+      "scheduled": "2026-12-07T18:00+03:30",
+      "metricool_id": 456694966,
+      "metricool_uuid": "1901710502688015862",
+      "type": "B",
+      "topic": "café retention without discounts (wallet stamp card via QR, walk-by notification, birthday coffee)",
+      "industry": "cafe",
+      "style": "2d_flat",
+      "hook_type": "if I had a…",
+      "length_s": 35.3,
+      "slot": "18:00",
+      "cta": "comment-keyword:کارت + send-to-friend (caption)",
+      "source_account": "torna.club",
+      "source_views": 169444,
+      "source_comments": 1653,
+      "source_duration_s": 35.1,
+      "experiment": "exploit: 'if I had a…' 3-tactics format (source 6.1M/1.6K-comment family), comment keyword, ~35 s; explore: 18:00 slot, café industry. Fix for reel 07 skip 62%: hook line fully on screen at frame 0 + voice starts at frame 0, 35 s cut (retention fix for 06/07)",
+      "engine": "remotion",
+      "voice": "ElevenLabs eleven_v4 1 take (~605 credits), pauses trimmed to 0.24 s, atempo 1.08",
+      "transcription": "ElevenLabs scribe (322 credits)"
     }
   ],
   "candidates_from_first_hunt": [
@@ -208,10 +235,10 @@
   },
   "scheduled": [
     {
-      "reel": "08",
-      "date": "2026-12-06T13:00+03:30",
-      "metricool_id": 455670992,
-      "uuid": "4513615505658957281"
+      "reel": "09",
+      "date": "2026-12-07T18:00+03:30",
+      "metricool_id": 456694966,
+      "uuid": "1901710502688015862"
     }
   ],
   "stopped": [
@@ -234,6 +261,6 @@
       "fa-IR-FaridNeural",
       "fa-IR-DilaraNeural"
     ],
-    "elevenlabs": "free tier: ~5.9k chars left after reel 08 (2026-12-05), resets 2027-01-04"
+    "elevenlabs": "free tier: ~4.9k chars left after reel 09 (2026-12-06), resets 2027-01-04"
   }
 }
