@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قیمت‌ها · میتیک</title>
+<meta name="description" content="پلن پایه ۶۹۰ هزار، رشد ۱٫۱۹ میلیون، زنجیره‌ای ۲٫۴۹ میلیون تومان در ماه. ماه اول ۱۰ هزار تومان، بدون قرارداد.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pl{border:1.5px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
+.pl.rec{border:2.5px solid var(--pri);position:relative}
+.pl.rec::before{content:"پیشنهاد ما";position:absolute;top:-14px;inset-inline-start:20px;background:var(--pri);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.pl .pr{font-size:32px;font-weight:800;line-height:1.1}
+.pl .pr span{font-size:15px;font-weight:500;color:var(--mute)}
+.pl ul{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15.5px}
+.pl li.no{color:var(--mute);text-decoration:line-through}
+.bill{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.bill button{min-height:44px;padding:6px 18px;border:0;background:var(--bg);color:var(--ink);font:700 15px Vazirmatn,sans-serif;cursor:pointer}
+.bill button[aria-pressed=true]{background:var(--pri);color:#fff}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap grid" style="gap:26px">
+  <div><h1>قیمت‌ها: ساده، ماهانه، بدون قرارداد</h1><p class="mute" style="margin-top:10px;max-width:42em">کارت رو ما راه می‌ندازیم و می‌چرخونیم. پرسنلت فقط مهر می‌زنن. <b style="color:var(--ink)">ماه اول با پرداخت ماهانه فقط ۱۰ هزار تومانه</b>؛ یه ماه کامل با مشتری‌های واقعیت امتحانش کن.</p></div>
+  <div class="bill" role="group" aria-label="نوع پرداخت"><button id="bm" aria-pressed="true">ماهانه</button><button id="by" aria-pressed="false">سالانه، ۱۰٪ تخفیف</button></div>
+  <div class="plans">
+    <div class="pl"><h2 style="font-size:24px">پایه</h2><div class="pr n" data-m="690000">۶۹۰٬۰۰۰ <span>تومان در ماه</span></div><p class="mute small">برای یه شعبه که می‌خواد مشتری‌ها بیشتر برگردن.</p>
+      <ul><li>کارت مهر یا امتیاز با طراحی خودت</li><li>پیامک خودکار: مهر، جایزه، تولد، «دلمون تنگ شده»، درخواست نظر</li><li>ایستگاه مهر و رمز جدا برای هر همکار</li><li>گزارش هر شنبه</li><li class="no">دعوت دوست و کوپن</li><li class="no">اعتبار برگشتی و سطح‌بندی</li></ul>
+      <p class="small mute">+ بازاریابی: ۹۰ هزار تومان در ماه برای ۲ پیامک بازاریابی با ایده‌های ماهانه.</p>
+      <a class="btn ghost" href="design.html">شروع با ۱۰ هزار تومان</a></div>
+    <div class="pl rec"><h2 style="font-size:24px">رشد</h2><div class="pr n" data-m="1190000">۱٬۱۹۰٬۰۰۰ <span>تومان در ماه</span></div><p class="mute small">برای کسب‌وکارهای پرمشتری، خریدهای بزرگ‌تر یا تا ۳ شعبه.</p>
+      <ul><li>همه‌ی امکانات پایه</li><li>مهر، امتیاز یا اعتبار برگشتی با سطح نقره‌ای و طلایی</li><li>دعوت دوست با هدیه برای هر دو نفر</li><li>کوپن QR برای اینستاگرام و تراکت</li><li>متن و هدیه‌ی اختصاصی برای همه‌ی پیامک‌ها</li><li>ایده‌های ماهانه و ۳ پیامک بازاریابی در ماه</li><li>تا ۳ شعبه</li></ul>
+      <a class="btn" href="design.html">شروع با ۱۰ هزار تومان</a></div>
+    <div class="pl"><h2 style="font-size:24px">زنجیره‌ای</h2><div class="pr n" data-m="2490000">۲٬۴۹۰٬۰۰۰ <span>تومان در ماه</span></div><p class="mute small">۴ تا ۱۰ شعبه، با یه کارت مشترک یا کارت جدا برای هر شعبه.</p>
+      <ul><li>همه‌ی امکانات رشد در همه‌ی شعبه‌ها</li><li>کارت مشترک یا جدا</li><li>راه‌اندازی و آموزش پرسنل در هر شعبه</li><li>گزارش جدا برای هر شعبه</li><li>بیشتر از ۱۰ شعبه: قیمت توافقی</li></ul>
+      <a class="btn ghost" href="design.html">شروع با ۱۰ هزار تومان</a></div>
+  </div>
+  <p class="mute small">راه‌اندازی رایگانه (ارزشش ۲ میلیون تومانه): طراحی کارت، کد QR پیشخون و میز، و آموزش پرسنل. هزینه‌ی پیامک‌های خودکار داخل قیمته.</p>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.calc input[type=range]{min-height:auto;padding:0;accent-color:var(--pri)}
+.res{background:var(--bg);border-radius:20px;padding:24px;display:grid;gap:6px}
+.res .big{font-size:clamp(34px,5vw,48px);font-weight:800;color:var(--pri);line-height:1.1}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft"><div class="wrap grid" style="gap:22px">
+  <div><h2>خرجش رو درمیاره؟ با عددهای خودت حساب کن</h2><p class="mute" style="margin-top:6px">قول نیست؛ بستگی به کسب‌وکارت داره و اینکه چند نفر کارت رو ذخیره کنن.</p></div>
+  <div class="calc">
+    <div style="display:grid;gap:18px">
+      <label class="f">هر مشتری هر بار چقدر خرید می‌کنه؟ <span class="n" id="vt"></span><input type="range" id="t" min="50000" max="2000000" step="50000" value="300000"></label>
+      <label class="f">هفته‌ای چند تا مشتری داری؟ <span class="n" id="vc"></span><input type="range" id="c" min="20" max="1000" step="10" value="150"></label>
+      <label class="f">حاشیه‌ی سود؟ <span class="n" id="vm"></span><input type="range" id="m" min="10" max="90" step="5" value="60"></label>
+    </div>
+    <div class="res" aria-live="polite"><span class="mute">اگه مراجعه‌ها فقط ۵٪ بیشتر بشه، ماهی</span><span class="big n" id="out"></span><span class="mute">سود اضافه. پلن پایه با <b class="n" id="be" style="color:var(--ink)"></b> مراجعه‌ی اضافه در ماه خرجش رو درمیاره.</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:12px">سؤال‌های قیمت</h2>
+  <details><summary>ماه اول ۱۰ هزار تومان یعنی چی؟</summary><p>با پرداخت ماهانه، ماه اول رو با ۱۰ هزار تومان کامل با مشتری‌های واقعی امتحان می‌کنی. فقط برای بار اوله. از ماه دوم قیمت پلنت حساب میشه و هر وقت بخوای لغو می‌کنی.</p></details>
+  <details><summary>قرارداد یا تعهد داره؟</summary><p>نه. ماهانه یا سالانه با ۱۰٪ تخفیف پرداخت می‌کنی. موقع لغو، لیست مشتری‌هات رو تحویل می‌گیری.</p></details>
+  <details><summary>چطوری پرداخت کنم؟</summary><p>با لینک پرداخت درگاه بانکی. پیش‌پرداخت ۳ یا ۱۲ ماهه هم داریم.</p></details>
+  <details><summary>می‌تونم پلن رو عوض کنم؟</summary><p>بله، هر وقت خواستی. تغییر از ماه بعد حساب میشه.</p></details>
+</div></section>
+
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),tm=n=>fa(Math.round(n).toLocaleString('en-US').replace(/,/g,'٬'))+' تومان';
+const calc=()=>{const t=+$('t').value,c=+$('c').value,m=+$('m').value/100;$('vt').textContent=tm(t);$('vc').textContent=fa(c)+' نفر';$('vm').textContent=fa(Math.round(m*100))+'٪';
+ const extra=c*4.3*0.05*t*m;$('out').textContent=tm(extra);$('be').textContent=fa(Math.ceil(690000/(t*m)));};
+['t','c','m'].forEach(k=>$(k).oninput=calc);calc();
+const bill=y=>{$('bm').setAttribute('aria-pressed',!y);$('by').setAttribute('aria-pressed',y);document.querySelectorAll('[data-m]').forEach(e=>{const m=+e.dataset.m;e.firstChild.textContent=(y?fa((m*12*0.9).toLocaleString('en-US').replace(/,/g,'٬')):fa(m.toLocaleString('en-US').replace(/,/g,'٬')))+' ';e.querySelector('span').textContent=y?'تومان در سال':'تومان در ماه'})};
+$('bm').onclick=()=>bill(false);$('by').onclick=()=>bill(true);
+}
+</script>
+</body>
+</html>

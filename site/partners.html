@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامه‌ی همکاری · میتیک</title>
+<meta name="description" content="کسب‌وکار معرفی کن و ۱۲ ماه ۲۰٪ اشتراکش رو بگیر. یا با ۲۰٪ تخفیف بخر و با قیمت خودت بفروش.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="band"><div class="wrap grid" style="gap:26px">
+  <div style="max-width:44em;display:grid;gap:12px"><span class="pill">برنامه‌ی همکاری</span><h1>با کسب‌وکارهای محلی کار می‌کنی؟ از هر معرفی درآمد داشته باش</h1><p class="mute">آژانس تبلیغاتی، طراح، حسابدار، فروشنده‌ی لوازم آرایشگاهی یا کافه، یا هر کسی که با صاحب‌مغازه‌ها سروکار داره. عضویت رایگانه؛ بدون هزینه، بدون حداقل و بدون انحصار.</p></div>
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+    <div class="box"><span class="pill">راه اول</span><h3>معرفی کن</h3><p>تو معرفی می‌کنی، فروش و راه‌اندازی با ما. <b>۲۰٪ اشتراک ماهانه‌ی اون کسب‌وکار تا ۱۲ ماه</b> مال توئه. با لینک اختصاصی خودت، هر کسی تا ۹۰ روز بعد از اولین بازدید ثبت‌نام کنه به اسم تو ثبت میشه.</p></div>
+    <div class="box"><span class="pill">راه دوم</span><h3>خودت بفروش</h3><p>میتیک رو با <b>۲۰٪ تخفیف</b> می‌خری و با قیمت خودت می‌فروشی. تا وقتی مشتری بمونه، سودش مال توئه. با ۲۵ کسب‌وکار فعال، کارت‌ها کاملاً با برند خودت میرن.</p></div>
+  </div>
+  <div class="box" style="max-width:640px"><h3>چی بهت می‌دیم</h3><p>لینک و کد QR اختصاصی، ویدیوی کوتاه معرفی، کارت نمونه با لوگوی مشتریت، و گزارش ماهانه‌ی درآمدت.</p><p class="mute small">مثال: اگه ۱۰ آرایشگاه با پلن پایه از طرف تو بیان، ماهی ۱٫۳۸ میلیون تومان، یعنی سالی حدود ۱۶٫۵ میلیون تومان، فقط از معرفی. عدد واقعی بستگی به تعداد، پلن و مدت موندن مشتری‌ها داره.</p></div>
+  <form id="pf" novalidate class="box" style="max-width:640px;gap:12px"><h3>درخواست همکاری</h3>
+    <label class="f">نام و نام خانوادگی<input id="fn" maxlength="80"></label>
+    <label class="f">شماره موبایل<input id="ph" inputmode="tel" dir="ltr" maxlength="14" placeholder="09121234567"></label>
+    <label class="f">کارت چیه؟<input id="bz" maxlength="80" placeholder="مثلاً آژانس تبلیغاتی، فروشنده‌ی صندلی آرایشگاه"></label>
+    <label class="chk" style="display:flex;gap:10px;font-size:14.5px"><input type="checkbox" id="ok" style="width:22px;min-height:22px">موافقم میتیک برای همکاری باهام تماس بگیره.</label>
+    <div id="er" style="color:#c0392b;font-size:14px" role="alert"></div>
+    <button class="btn" id="sb">ارسال درخواست</button></form>
+</div></section>
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('pf').onsubmit=async e=>{e.preventDefault();const ph=en($('ph').value).replace(/\D/g,'').replace(/^98/,'0').replace(/^9/,'09');
+ if(!$('fn').value.trim()||!/^09\d{9}$/.test(ph)){$('er').textContent='اسم و شماره‌ی ۱۱ رقمی که با ۰۹ شروع میشه لازمه';return}
+ if(!$('ok').checked){$('er').textContent='تیک موافقت لازمه';return}
+ $('sb').disabled=true;const d={source:'partner',full_name:$('fn').value.trim(),phone:ph,business_type:$('bz').value.trim()||null,consent:true};
+ const ok=await submitLead(d);
+ $('pf').innerHTML=ok?'<h3>ممنون، درخواستت ثبت شد</h3><p>به‌زودی برای همکاری باهات تماس می‌گیریم.</p>':`<h3>اتصال برقرار نشد</h3><p>همین رو توی واتساپ بفرست:</p><a class="btn" href="${waLink('سلام، برای برنامه‌ی همکاری میتیک: '+d.full_name+' '+d.phone+' '+(d.business_type||''))}">فرستادن در واتساپ</a>`;};
+}
+</script>
+</body>
+</html>

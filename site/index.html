@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>میتیک · کاری کن مشتری‌هات برگردن</title>
+<meta name="description" content="کارت مهر دیجیتال توی گوشی مشتری، بدون نصب اپ. پیامک برگشت خودکار، گزارش هفتگی و ایده‌های ماهانه. ماه اول ۱۰ هزار تومان.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;color:var(--mute);margin:18px 0 26px;max-width:36em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:var(--mute)}
+.facts b{color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>کاری کن مشتری‌هات برگردن</h1>
+    <p class="lead">کارت مهر دیجیتال توی گوشی مشتری، بدون نصب هیچ اپی. هر مراجعه یه مهر، پیامک خودکار برای کسی که چند وقته نیومده، و گزارش هر شنبه. ما راهش می‌ندازیم، پرسنلت فقط مهر می‌زنن.</p>
+    <div class="row"><a class="btn" href="design.html">کارتت رو طراحی کن، یک دقیقه</a><a class="btn ghost" href="pricing.html">قیمت‌ها</a></div>
+    <div class="facts"><span><b>ماه اول ۱۰ هزار تومان</b></span><span><b>بدون قرارداد</b>، هر وقت خواستی لغو</span><span>راه‌اندازی <b>همون روز</b></span></div>
+  </div>
+  <div aria-label="نمونه‌ی کارت روی گوشی مشتری">
+    <div class="phone">
+      <div class="notif"><span class="lg" style="background:#3b2bd9;color:#fff;width:30px;height:30px;font-size:14px">آ</span><div><b>آرایشگاه آرش</b>مهر ۷ از ۱۰ ثبت شد. ۳ تا دیگه، اصلاح بعدی مهمون ما</div></div>
+      <div id="heroCard"></div>
+      <div class="qr" id="heroQr"></div>
+    </div>
+    <p class="mute small" style="text-align:center;margin-top:10px">نمونه با اسم فرضی. کارت شما با اسم و رنگ خودتون ساخته میشه.</p>
+  </div>
+</div></section>
+
+<style>
+.steps{counter-reset:s}
+.steps .box h3::before{counter-increment:s;content:counter(s,persian);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;margin-inline-end:10px;font-size:15px}
+</style>
+<section class="band soft" id="how"><div class="wrap grid" style="gap:28px">
+  <div><h2>سه قدم، بدون اپ و بدون دستگاه جدید</h2><p class="mute" style="margin-top:8px">مشتری فقط یه بار کد رو اسکن می‌کنه. از اون به بعد همه‌چیز خودکاره.</p></div>
+  <div class="grid g3 steps">
+    <div class="box"><h3>اسکن کد پیشخون</h3><p>مشتری کد روی پیشخون رو با دوربین گوشی اسکن می‌کنه، اسم و شماره‌اش رو می‌زنه و کارتش توی ۳۰ ثانیه آماده‌ست. لینک کارت هم براش پیامک میشه که هیچ‌وقت گم نشه.</p></div>
+    <div class="box"><h3>مهر موقع حساب کردن</h3><p>یه گوشی یا تبلت روی پیشخون میشه ایستگاه مهر. هر نفر از پرسنل با رمز خودش مهر می‌زنه، پس می‌دونی هر مهر رو کی زده.</p></div>
+    <div class="box"><h3>پیامک‌ها خودشون میرن</h3><p>«یه مهر مونده»، «جایزه‌ت آماده‌ست»، «تولدت مبارک»، «دلمون برات تنگ شده». بدون اینکه کسی یادش باشه.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid" style="gap:28px">
+  <div><h2>سه جور کارت، برای هر کسب‌وکاری</h2><p class="mute" style="margin-top:8px">ما با توجه به صنف شما بهترینش رو پیشنهاد می‌کنیم.</p></div>
+  <div class="grid g3">
+    <div class="box"><span class="pill">مهر</span><h3>هر مراجعه، یه مهر</h3><p>بعد از ۶، ۸ یا ۱۰ مهر، جایزه. مثلاً هر ۱۰ قهوه، یکی مهمون ما، یا اصلاح ششم رایگان. برای صنف‌هایی که مشتری زیاد میاد.</p></div>
+    <div class="box"><span class="pill">امتیاز</span><h3>هر خرید، امتیاز</h3><p>به ازای هر هزار تومان خرید امتیاز می‌گیره و با امتیازها جایزه برمی‌داره. برای فروشگاه‌ها و خدمات زیبایی.</p></div>
+    <div class="box"><span class="pill">اعتبار برگشتی</span><h3>درصدی از خرید برمی‌گرده</h3><p>۳ تا ۵ درصد هر خرید به‌صورت اعتبار برمی‌گرده، با سطح نقره‌ای و طلایی برای مشتری‌های ثابت. برای خریدهای بزرگ‌تر.</p></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.msgs{display:grid;gap:10px}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.msg b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.report{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;font-size:15px}
+.report .k{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft"><div class="wrap two">
+  <div class="grid" style="gap:14px"><h2>پیامک‌هایی که خودشون میرن</h2><p class="mute">متن‌ها آماده‌ست و با لحن خودت تنظیم میشه. همه از خط خدماتی میرن، پس به شماره‌هایی که تبلیغات رو بستن هم می‌رسن.</p></div>
+  <div class="msgs">
+    <div class="msg"><b>بعد از مهر نهم</b>فقط یه مهر تا اصلاح رایگانت مونده!</div>
+    <div class="msg"><b>۴ هفته که نیومده</b>علی جان، یه دستی به فیدت بکشیم؟ نوبت: ...</div>
+    <div class="msg"><b>۳ روز قبل از تولد</b>تولدت پیشاپیش مبارک! یه هدیه گذاشتیم روی کارتت</div>
+    <div class="msg"><b>بعد از سومین مراجعه</b>ممنون که همراه مایی. اگه راضی بودی یه نظر برامون بذار</div>
+    <div class="msg"><b>وقتی دوستت اومد</b>دوستت اومد! هدیه‌ی هر دوتون روی کارت نشست</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="report" aria-label="نمونه‌ی گزارش هفتگی">
+    <b>گزارش هفته‌ی آرایشگاه آرش</b>
+    <div class="k"><span>مشتری جدید</span><b class="n">۱۸ نفر</b></div>
+    <div class="k"><span>مهر زده‌شده</span><b class="n">۱۴۲ مهر</b></div>
+    <div class="k"><span>برگشتی‌ها نسبت به هفته‌ی قبل</span><b class="n">۹+ نفر</b></div>
+    <div class="k"><span>یه مهر تا جایزه</span><b class="n">۷ نفر</b></div>
+    <div class="k"><span>بیشتر از ۳ هفته نیومدن</span><b class="n">۲۳ نفر</b></div>
+    <span class="mute small">عددها نمونه‌ان.</span>
+  </div>
+  <div class="grid" style="gap:14px"><h2>هر شنبه یه گزارش، هر ماه چند تا ایده</h2><p>پنل پیچیده و رمز لازم نیست. هر شنبه صبح گزارش هفته توی تلگرام یا بله برات میاد: چند نفر جدید اومدن، کی برگشت، کی داره از دست میره و کدوم همکارت چند تا مهر زده.</p><p>هر ماه هم ۳ تا ۵ ایده‌ی آماده برات می‌فرستیم، مثلاً «پیامک شب یلدا برای مشتری‌هایی که یه ماهه نیومدن». فقط شماره‌ی ایده رو جواب بده، بقیه‌اش با ما.</p></div>
+</div></section>
+
+<style>
+.secs a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.secs a:hover{border-color:var(--pri)}
+.secs span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+</style>
+<section class="band soft"><div class="wrap grid" style="gap:24px">
+  <h2>برای کدوم کسب‌وکارها؟</h2>
+  <div class="grid g4 secs" id="secs"></div>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{margin-top:8px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:12px">سؤال‌های رایج</h2>
+  <details><summary>مشتری باید اپ نصب کنه؟</summary><p>نه. کارت یه صفحه‌ی وب با اسم و رنگ کسب‌وکار شماست که با اسکن کد باز میشه. لینکش هم پیامک میشه و می‌تونه روی صفحه‌ی اصلی گوشی بذاره.</p></details>
+  <details><summary>بازاریابی بلد نیستم، به کارم میاد؟</summary><p>بله. پیامک‌ها خودکار میرن و هر ماه ایده‌ی آماده با متن نوشته‌شده می‌فرستیم. فقط تأیید می‌کنی.</p></details>
+  <details><summary>چقدر طول می‌کشه راه بیفته؟</summary><p>معمولاً همون روز. لوگو، رنگ و جایزه رو می‌فرستی، کارت رو قبل از شروع بهت نشون می‌دیم و کد پیشخون رو تحویل می‌گیری.</p></details>
+  <details><summary>اطلاعات مشتری‌ها مال کیه؟</summary><p>مال شما. روی سرور امن نگه داشته میشه، به کسی فروخته یا داده نمیشه، و پیامک تبلیغاتی فقط برای کسی میره که خودش قبول کرده.</p></details>
+  <details><summary>قرارداد داره؟</summary><p>نه. ماهانه یا سالانه با ۱۰٪ تخفیف پرداخت می‌کنی و هر وقت خواستی لغو می‌کنی. موقع لغو لیست مشتری‌هات رو تحویل می‌گیری.</p></details>
+</div></section>
+
+<section class="band" style="background:var(--pri);color:#fff"><div class="wrap row" style="justify-content:space-between;gap:20px">
+  <div><h2>کارتت رو ببین، قبل از اینکه چیزی بدی</h2><p style="opacity:.85;margin-top:6px">۷ سؤال، یک دقیقه، رایگان. آخرش هم می‌گیم کدوم پلن به کارت میاد.</p></div>
+  <a class="btn" style="background:#fff;color:var(--pri);border-color:#fff" href="design.html">شروع طراحی کارت</a>
+</div></section>
+
+<div id="foot"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+document.getElementById('heroCard').innerHTML=cardHtml({name:'آرایشگاه آرش',kind:'کارت مهر',stamps:10,on:7,reward:'یه اصلاح رایگان',customer:'علی'});
+document.getElementById('heroQr').innerHTML=qrSvg(11);
+const S=[['barber','آرایشگاه و باربر','هر ۶ اصلاح، یکی رایگان'],['beauty','زیبایی و ناخن','امتیاز برای خدمات'],['cafe','کافه','هر ۱۰ قهوه، یکی مهمون'],['restaurant','رستوران و فست‌فود','پیش‌غذای رایگان'],['bakery','نانوایی و شیرینی','هر ۸ خرید، یه هدیه'],['icecream','بستنی و آبمیوه','تابستون پر'],['gym','باشگاه و استودیو','تمدید بیشتر'],['shop','فروشگاه','اعتبار برگشتی'],['carwash','کارواش','هر ۵ شستشو، یکی رایگان'],['carrent','اجاره‌ی خودرو','امتیاز هر روز اجاره'],['clinic','کلینیک و مطب','یادآوری مراجعه'],['other','بقیه','یه پیشنهاد مخصوص شما']];
+document.getElementById('secs').innerHTML=S.map(s=>`<a href="${s[0]==='barber'?'barber.html':'design.html?type='+s[0]}">${s[1]}<span>${s[2]}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
