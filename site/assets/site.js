@@ -10,14 +10,14 @@ window.LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height
 const here=location.pathname.split('/').pop()||'index.html';
 const cur=h=>h===here?' aria-current="page"':'';
 const top=document.getElementById('top');
-if(top)top.outerHTML=`<div class="offer">ماه اول فقط ۱۰ هزار تومان، کامل امتحانش کنید · <a href="design.html">کارتتون رو بسازید ←</a></div>
+if(top)top.outerHTML=`<div class="offer">لیست انتظار میتیک باز شد · کسایی که زودتر ثبت‌نام کنن، اول راه‌اندازی میشن · <a href="index.html#waitlist">ثبت‌نام ←</a></div>
 <header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="میتیک، صفحه‌ی اصلی">${LOGO}میتیک</a>
-<nav class="nav" aria-label="منوی اصلی"><a href="index.html#how"${cur('#')}>چطور کار می‌کنه</a><a href="pricing.html"${cur('pricing.html')}>قیمت‌ها</a><a href="design.html"${cur('design.html')}>طراحی کارت</a><a href="partners.html"${cur('partners.html')}>همکاری</a></nav>
-<a class="btn" href="index.html#talk">صحبت کنیم</a></div></header>`;
+<nav class="nav" aria-label="منوی اصلی"><a href="index.html#how"${cur('#')}>چطور کار می‌کنه</a><a href="index.html#waitlist">لیست انتظار</a><a href="design.html"${cur('design.html')}>طراحی کارت</a><a href="partners.html"${cur('partners.html')}>همکاری</a></nav>
+<a class="btn" href="index.html#waitlist">ثبت‌نام زودهنگام</a></div></header>`;
 const foot=document.getElementById('foot');
 if(foot)foot.outerHTML=`<footer><div class="wrap">
 <div class="row" style="justify-content:space-between"><a class="logo" href="index.html">${LOGO}میتیک</a><a href="tel:${PHONE}" class="n">${fa(PHONE)}</a></div>
-<nav class="links" aria-label="پیوندهای پایین صفحه"><a href="index.html#how">چطور کار می‌کنه</a><a href="pricing.html">قیمت‌ها</a><a href="design.html">طراحی کارت</a><a href="partners.html">همکاری</a><a href="barber.html">آرایشگاه</a><a href="design.html?type=beauty">ناخن و زیبایی</a><a href="design.html?type=cafe">کافه</a><a href="terms.html">قوانین و بازپرداخت</a><a href="https://instagram.com/mitic.ai">اینستاگرام</a></nav>
+<nav class="links" aria-label="پیوندهای پایین صفحه"><a href="index.html#how">چطور کار می‌کنه</a><a href="index.html#waitlist">لیست انتظار</a><a href="design.html">طراحی کارت</a><a href="partners.html">همکاری</a><a href="barber.html">آرایشگاه</a><a href="design.html?type=beauty">ناخن و زیبایی</a><a href="design.html?type=cafe">کافه</a><a href="terms.html">قوانین و حریم خصوصی</a><a href="https://instagram.com/mitic.ai">اینستاگرام</a></nav>
 <p class="small" style="color:var(--mute)">میتیک · تهران · ۱۴۰۵. اسم کسب‌وکارهای داخل نمونه‌ها فرضی هستن.</p>
 </div></footer>`;
 

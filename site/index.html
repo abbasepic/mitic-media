@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>میتیک · کارت مهر دیجیتال روی گوشی مشتری‌هاتون</title>
-<meta name="description" content="کارت مهر دیجیتال روی گوشی مشتری، بدون نصب اپ. پیامک برگشت خودکار، گزارش هفتگی و ایده‌های ماهانه. ماه اول ۱۰ هزار تومان.">
+<meta name="description" content="کارت مهر دیجیتال روی گوشی مشتری، بدون نصب اپ. پیامک برگشت خودکار، گزارش هفتگی و ایده‌های ماهانه. ثبت‌نام زودهنگام باز است.">
 <meta name="theme-color" content="#4B2BD6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234B2BD6'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23F5A400'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
@@ -103,6 +103,14 @@
 .cmp li::before{content:"✕";color:var(--mute);flex:none;width:18px}
 .cmp>div:last-child li::before{content:"✓";color:var(--pri);font-weight:800}
 /* PRICE PREVIEW */
+.wl{max-width:860px;margin:auto;border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 30px 60px -50px rgba(18,16,24,.5)}
+.wl .full{grid-column:1/-1}
+.wl.done{display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:10px}
+.wl[hidden]{display:none}
+@media(max-width:640px){.wl{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2)}
+.chk input{width:22px;min-height:22px;margin-top:4px;flex:none}
+.err{color:#c0392b;font-size:14px}
 .pp{max-width:860px;margin:auto;border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;gap:20px;box-shadow:0 30px 60px -50px rgba(18,16,24,.5)}
 .pp .pl{display:flex;flex-wrap:wrap;gap:18px 40px}
 .pp .pl b{font-size:30px;font-weight:900;display:block;line-height:1.2}
@@ -136,8 +144,8 @@ details p{margin-top:10px;color:var(--ink2)}
     <span class="tag">کارت مهر دیجیتال · بدون نصب اپ</span>
     <h1>کاری کنید مشتری‌هاتون<br><em>برگردن.</em></h1>
     <p class="lead">کارت مهر کسب‌وکارتون، روی گوشی مشتری. هر بار که میاد یه مهر، پیامک خودکار برای کسی که چند وقته نیومده و گزارش هر شنبه. ما راهش می‌ندازیم؛ پرسنلتون فقط مهر می‌زنن.</p>
-    <div class="row" style="justify-content:center"><a class="btn" href="design.html">کارتتون رو طراحی کنید ←</a><a class="btn ghost" href="#how">ببینید چطور کار می‌کنه</a></div>
-    <div class="checks"><span>ماه اول ۱۰ هزار تومان</span><span>بدون قرارداد</span><span>راه‌اندازی همون روز</span></div>
+    <div class="row" style="justify-content:center"><a class="btn" href="#waitlist">جای خودتون رو رزرو کنید ←</a><a class="btn ghost" href="design.html">کارتتون رو طراحی کنید</a></div>
+    <div class="checks"><span>ثبت‌نام رایگان</span><span>بدون تعهد</span><span>اولویت راه‌اندازی برای زودثبت‌نام‌ها</span></div>
     <div><span class="proof"><span class="avs"><i style="background:#4B2BD6">آ</i><i style="background:#D6336C">ن</i><i style="background:#0F766E">ک</i><i style="background:#F5A400">ب</i></span>برای آرایشگاه، کافه، ناخن و ۹ صنف دیگه</span></div>
   </div>
   <div class="stage" aria-label="نمونه‌ی کارت و پیامک روی گوشی مشتری">
@@ -157,7 +165,7 @@ details p{margin-top:10px;color:var(--ink2)}
 <div class="wrap"><div class="stats">
   <div><b>۰ اپ</b><span>مشتری چیزی نصب نمی‌کنه</span></div>
   <div><b>۳۰ ثانیه</b><span>تا مشتری کارتش رو بگیره</span></div>
-  <div><b>همون روز</b><span>راه‌اندازی و تحویل کد پیشخون</span></div>
+  <div><b>همون روز</b><span>راه‌اندازی وقتی نوبتتون برسه</span></div>
   <div><b>۱۲ صنف</b><span>با جایزه‌ی پیشنهادی آماده</span></div>
 </div></div>
 
@@ -214,13 +222,19 @@ details p{margin-top:10px;color:var(--ink2)}
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><span class="tag">قیمت‌ها</span><h2>از ماهی ۶۹۰ هزار تومان،<br>بدون تعهد</h2></div>
-  <div class="pp">
-    <div class="pl"><div><b class="n">۶۹۰ هزار</b><span>پایه · ۱ شعبه</span></div><div class="hi"><b class="n">۱٫۱۹ میلیون</b><span>رشد · تا ۳ شعبه</span></div><div><b class="n">۲٫۴۹ میلیون</b><span>زنجیره‌ای · ۴ تا ۱۰ شعبه</span></div></div>
-    <div class="row" style="justify-content:space-between"><div class="row"><a class="btn" href="design.html">با ۱۰ هزار تومان شروع کنید</a><a class="btn ghost" href="pricing.html">ببینید هر پلن چی داره</a></div><span class="small mute">ماه اول ۱۰ هزار تومان · بدون قرارداد</span></div>
-  </div>
-  <p class="center small mute" style="margin-top:16px">قیمت‌ها ماهانه و به تومانه. راه‌اندازی رایگانه. پرداخت سالانه ۱۰٪ تخفیف داره.</p>
+<section class="band" style="padding-top:0" id="waitlist"><div class="wrap">
+  <div class="sec-h"><span class="tag">لیست انتظار</span><h2>زودتر ثبت‌نام کنید،<br>زودتر راه بیفتید</h2><p class="lead">میتیک رو برای تعداد محدودی کسب‌وکار در هر صنف راه می‌ندازیم. ترتیب راه‌اندازی بر اساس زمان ثبت‌نامه و زودثبت‌نام‌ها شرایط ویژه‌ی شروع دارن.</p></div>
+  <form class="wl" id="wl" novalidate>
+    <label class="f">نام و نام خانوادگی<input id="w_fn" autocomplete="name" maxlength="80"></label>
+    <label class="f">شماره موبایل<input id="w_ph" inputmode="tel" dir="ltr" maxlength="14" placeholder="09121234567"></label>
+    <label class="f">صنف<select id="w_ty"><option value="">انتخاب کنید</option></select></label>
+    <label class="f">اسم کسب‌وکار (اختیاری)<input id="w_bn" maxlength="60"></label>
+    <label class="f">شهر<input id="w_ct" maxlength="40"></label>
+    <label class="f">آیدی اینستاگرام (اختیاری)<input id="w_ig" dir="ltr" maxlength="40" placeholder="@yourpage"></label>
+    <label class="chk full"><input type="checkbox" id="w_ok">قبول دارم میتیک برای راه‌اندازی از طریق پیامک، واتساپ یا تلگرام باهام در ارتباط باشه. هر وقت بخوام لغو می‌کنم.</label>
+    <div class="full row" style="justify-content:space-between"><span class="err" id="w_er" role="alert"></span><button class="btn" id="w_sb">ثبت در لیست انتظار</button></div>
+  </form>
+  <div class="wl done" id="wl_done" hidden></div>
 </div></section>
 
 <section style="padding-bottom:clamp(56px,8vw,112px)"><div class="wrap"><div class="partner">
@@ -233,18 +247,18 @@ details p{margin-top:10px;color:var(--ink2)}
   <div>
     <details><summary>مشتری باید اپ نصب کنه؟</summary><p>نه. کارت یه صفحه‌ی وب با اسم و رنگ کسب‌وکار شماست که با اسکن کد باز میشه. لینکش پیامک میشه و می‌تونه روی صفحه‌ی اصلی گوشیش بذاره.</p></details>
     <details><summary>بازاریابی بلد نیستم، به کارم میاد؟</summary><p>بله. پیامک‌ها خودکار میرن و هر ماه چند ایده‌ی آماده با متن نوشته‌شده می‌فرستیم. فقط تأیید می‌کنید.</p></details>
-    <details><summary>چقدر طول می‌کشه راه بیفته؟</summary><p>معمولاً همون روز. لوگو، رنگ و جایزه رو می‌فرستید، کارت رو قبل از شروع می‌بینید و کد پیشخون رو تحویل می‌گیرید.</p></details>
+    <details><summary>چقدر طول می‌کشه راه بیفته؟</summary><p>وقتی نوبتتون برسه، معمولاً همون روز. لوگو، رنگ و جایزه رو می‌فرستید، کارت رو قبل از شروع می‌بینید و کد پیشخون رو تحویل می‌گیرید.</p></details>
     <details><summary>پیامک‌ها به خط‌هایی که تبلیغات رو بستن هم می‌رسه؟</summary><p>پیامک‌های کارت (مهر، جایزه، تولد) از خط خدماتی میرن و می‌رسن. پیامک تبلیغاتی فقط برای کسی میره که خودش قبول کرده.</p></details>
     <details><summary>اطلاعات مشتری‌ها مال کیه؟</summary><p>مال شما. روی سرور امن نگه داشته میشه، به کسی فروخته یا داده نمیشه و موقع لغو لیستش رو تحویل می‌گیرید.</p></details>
-    <details><summary>قرارداد داره؟</summary><p>نه. ماهانه یا سالانه با ۱۰٪ تخفیف پرداخت می‌کنید و هر وقت خواستید لغو می‌کنید.</p></details>
+    <details><summary>لیست انتظار یعنی چی؟</summary><p>شماره‌تون ثبت میشه و به ترتیب ثبت‌نام، برای راه‌اندازی باهاتون تماس می‌گیریم. ثبت‌نام رایگانه و هیچ تعهدی نداره.</p></details>
   </div>
 </div></section>
 
 <section style="padding-bottom:clamp(56px,8vw,112px)" id="talk"><div class="wrap"><div class="talk">
   <span class="tag on-dark" style="border-color:rgba(255,255,255,.35);color:#fff;margin:0">صحبت کنیم</span>
   <h2>آماده‌اید مشتری‌هاتون<br>برگردن؟</h2>
-  <p>کارتتون رو یه دقیقه‌ای طراحی کنید تا خودم باهاتون تماس بگیرم؛ رایگان و بدون تعهد. یا همین الان زنگ بزنید.</p>
-  <a class="btn dark" href="design.html">کارتتون رو طراحی کنید ←</a>
+  <p>جای خودتون رو توی لیست انتظار رزرو کنید؛ رایگان و بدون تعهد. زودثبت‌نام‌ها اول راه‌اندازی میشن.</p>
+  <a class="btn dark" href="#waitlist">ثبت‌نام در لیست انتظار ←</a>
   <div class="copy"><span class="n">۰۹۱۲ ۷۵۳ ۰۹۸۴</span><button type="button" id="cp">کپی</button></div>
 </div></div></section>
 
@@ -279,6 +293,22 @@ const pins=C.map((c,i)=>`<g transform="translate(${X(c[1]).toFixed(1)},${py(c[2]
 $('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><g fill="#CFC8EA">${dots}</g>${pins}</svg>`;
 $('cities').innerHTML=C.map(c=>`<span>${c[0]}</span>`).join('');
 
+
+/* waitlist */
+const TY=['آرایشگاه و باربر','ناخن و زیبایی','کافه','رستوران و فست‌فود','نانوایی و شیرینی','بستنی و آبمیوه','باشگاه و استودیو','فروشگاه','کارواش','اجاره‌ی خودرو','کلینیک و مطب','بقیه'];
+$('w_ty').insertAdjacentHTML('beforeend',TY.map(t=>`<option>${t}</option>`).join(''));
+const qt=new URLSearchParams(location.search).get('sector');if(qt&&TY.includes(qt))$('w_ty').value=qt;
+$('wl').onsubmit=async e=>{e.preventDefault();const er=$('w_er'),ph=en($('w_ph').value).replace(/\D/g,'').replace(/^98/,'0').replace(/^9/,'09');
+  if(!$('w_fn').value.trim()){er.textContent='اسمتون رو بنویسید';return}
+  if(!/^09\d{9}$/.test(ph)){er.textContent='شماره موبایل باید ۱۱ رقم باشه و با ۰۹ شروع بشه';return}
+  if(!$('w_ty').value){er.textContent='صنفتون رو انتخاب کنید';return}
+  if(!$('w_ok').checked){er.textContent='برای ثبت، تیک پایین لازمه';return}
+  er.textContent='';const b=$('w_sb');b.disabled=true;b.textContent='در حال ثبت…';
+  const d={source:'waitlist',full_name:$('w_fn').value.trim(),phone:ph,business_type:$('w_ty').value,business_name:$('w_bn').value.trim()||null,city:$('w_ct').value.trim()||null,instagram:$('w_ig').value.trim()||null,ref:new URLSearchParams(location.search).get('ref'),consent:true};
+  const ok=await submitLead(d);
+  $('wl').hidden=true;const dn=$('wl_done');dn.hidden=false;
+  dn.innerHTML=ok?`<span class="pill" style="color:var(--ok);justify-self:center">ثبت شد</span><h3 style="font-size:24px">${esc(d.full_name)} عزیز، جای شما رزرو شد</h3><p class="mute">به ترتیب ثبت‌نام باهاتون تماس می‌گیریم. تا اون موقع می‌تونید <a href="design.html">کارتتون رو طراحی کنید</a>.</p>`
+   :`<h3 style="font-size:24px">اتصال برقرار نشد</h3><p class="mute">همین اطلاعات رو توی واتساپ برامون بفرستید تا دستی ثبتش کنیم.</p><a class="btn" href="${waLink('سلام، ثبت‌نام لیست انتظار میتیک\nاسم: '+d.full_name+'\nشماره: '+d.phone+'\nصنف: '+d.business_type+'\nشهر: '+(d.city||''))}">فرستادن در واتساپ</a>`;};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText('09127530984');$('cp').textContent='کپی شد'}catch(e){location.href='tel:09127530984'}};
 }
 </script>
