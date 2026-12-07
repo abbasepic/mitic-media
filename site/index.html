@@ -3,129 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>میتیک · کاری کن مشتری‌هات برگردن</title>
-<meta name="description" content="کارت مهر دیجیتال توی گوشی مشتری، بدون نصب اپ. پیامک برگشت خودکار، گزارش هفتگی و ایده‌های ماهانه. ماه اول ۱۰ هزار تومان.">
+<title>میتیک · کارت مهر دیجیتال روی گوشی مشتری‌هاتون</title>
+<meta name="description" content="کارت مهر دیجیتال روی گوشی مشتری، بدون نصب اپ. پیامک برگشت خودکار، گزارش هفتگی و ایده‌های ماهانه. ماه اول ۱۰ هزار تومان.">
+<meta name="theme-color" content="#4B2BD6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234B2BD6'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23F5A400'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div id="top"></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero p.lead{font-size:19px;color:var(--mute);margin:18px 0 26px;max-width:36em}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:var(--mute)}
-.facts b{color:var(--ink)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* HERO */
+.hero{padding-block:clamp(48px,7vw,88px) 0;text-align:center;position:relative;overflow:hidden}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero .lead{margin:22px auto 30px}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px;font-size:14.5px;color:var(--ink2)}
+.checks span::before{content:"";display:inline-block;width:16px;height:16px;margin-inline-end:6px;vertical-align:-3px;background:var(--ok);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
+.proof{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--ink2);background:var(--panel);border-radius:999px;padding:6px 16px 6px 8px}
+.proof .avs{display:flex}
+.proof .avs i{width:26px;height:26px;border-radius:50%;border:2px solid var(--panel);margin-inline-start:-8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.proof .avs i:first-child{margin-inline-start:0}
+.stage{position:relative;margin-top:clamp(40px,6vw,64px);height:clamp(440px,52vw,600px);display:flex;justify-content:center}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0}
+.stage .phone{position:relative;z-index:2;align-self:flex-start;width:300px;border-bottom:0;border-radius:46px 46px 0 0;height:100%;padding-bottom:0;overflow:hidden}
+.float{position:absolute;z-index:3;width:250px;top:22%}
+.float.l{inset-inline-end:calc(50% + 120px);transform:rotate(-7deg)}
+.float.r{inset-inline-start:calc(50% + 120px);transform:rotate(6deg)}
+.pcard{border-radius:22px;padding:16px;color:#fff;display:grid;gap:10px;box-shadow:0 24px 50px -28px rgba(18,16,24,.55);text-align:start}
+.pcard .big{font-size:38px;font-weight:900;line-height:1}
+.pcard .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.pcard .bar i{display:block;height:100%;background:#fff;border-radius:4px}
+@media(max-width:860px){.float{display:none}.stage{height:480px}}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:28px 20px;text-align:center;border-inline-start:1px solid var(--line)}
+.stats div:first-child{border-inline-start:0}
+.stats b{display:block;font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.2}
+.stats span{color:var(--ink2);font-size:14.5px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* HOW */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.demo{background:var(--pri);border-radius:30px;padding:clamp(22px,4vw,40px);color:#fff;position:relative;overflow:hidden;min-height:420px;display:grid;align-content:center;gap:12px}
+.demo::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:var(--sun);opacity:.35;filter:blur(70px);inset-block-end:-140px;inset-inline-start:-80px}
+.demo .scard,.demo .scan{max-width:360px;width:100%;justify-self:center}
+.demo .scard{position:relative;z-index:1;background:#fff;color:var(--ink);--card:var(--pri)}
+.demo .scard .st{border-color:#D6D0F5}
+.demo .scard .kd{color:var(--ink2)}
+.demo .scan{position:relative;z-index:1;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:14.5px}
+.demo .scan .qr{margin:0;width:64px;height:64px;padding:5px;flex:none}
+.steps{display:grid;gap:4px;margin-top:22px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step i{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px}
+.step h3{font-size:18px}
+.step p{color:var(--ink2);font-size:15.5px;margin-top:2px}
+/* MAP */
+.mapw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.map svg{width:100%;height:auto;display:block}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cities span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;background:var(--bg)}
+/* SECTORS */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:auto}
+.chips a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none;color:var(--ink);font-weight:600;background:var(--bg);transition:border-color .15s,background .15s}
+.chips a:hover{border-color:var(--pri);background:var(--soft)}
+.chips a span{font-size:20px;line-height:1}
+/* PROGRAMS */
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.progs{grid-template-columns:minmax(0,1fr)}}
+.prog{border-radius:28px;padding:28px 26px;display:grid;gap:10px;align-content:start}
+.prog .mock{height:210px;display:grid;place-items:center;margin-bottom:10px}
+.prog .mock>div{width:min(240px,90%)}
+.prog .lbl{font-size:13px;font-weight:800;letter-spacing:.02em}
+.prog h3{font-size:24px;font-weight:900}
+.prog p{color:var(--ink2);font-size:15.5px}
+/* DARK FEATURES */
+.darkwrap{background:var(--dark);color:#fff;border-radius:36px;padding:clamp(36px,6vw,80px) clamp(20px,4vw,56px)}
+.darkwrap .lead{color:#B7B2C6}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--dark2);border:1px solid var(--dark3);border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start}
+.feat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.feat .ic svg{width:22px;height:22px}
+.feat h3{font-size:17.5px}
+.feat p{color:#B7B2C6;font-size:14.5px;line-height:1.75}
+.feat small{justify-self:start;border:1px solid var(--dark3);border-radius:999px;padding:1px 10px;font-size:12px;color:#9D98AE}
+/* COMPARE */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:auto}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp>div{border-radius:26px;padding:26px;border:1px solid var(--line)}
+.cmp>div:last-child{background:var(--soft);border-color:transparent}
+.cmp .h{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:8px}
+.cmp>div:last-child .h{color:var(--pri)}
+.cmp li{list-style:none;padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;font-size:15.5px}
+.cmp>div:last-child li{border-color:#DCD5FF}
+.cmp ul{margin:0;padding:0}
+.cmp li::before{content:"✕";color:var(--mute);flex:none;width:18px}
+.cmp>div:last-child li::before{content:"✓";color:var(--pri);font-weight:800}
+/* PRICE PREVIEW */
+.pp{max-width:860px;margin:auto;border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;gap:20px;box-shadow:0 30px 60px -50px rgba(18,16,24,.5)}
+.pp .pl{display:flex;flex-wrap:wrap;gap:18px 40px}
+.pp .pl b{font-size:30px;font-weight:900;display:block;line-height:1.2}
+.pp .pl .hi b{color:var(--pri)}
+.pp .pl span{font-size:14px;color:var(--ink2)}
+/* PARTNERS */
+.partner{background:var(--sunsoft);border-radius:30px;padding:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.partner h2{font-size:clamp(24px,3.2vw,36px)}
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--ink2)}
+/* CONTACT */
+.talk{background:radial-gradient(120% 140% at 0% 0%,#7B5CFF 0%,var(--pri) 45%,#2E1A9C 100%);color:#fff;border-radius:36px;padding:clamp(44px,7vw,96px) 20px;text-align:center;display:grid;justify-items:center;gap:18px;position:relative;overflow:hidden}
+.talk::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--sun);opacity:.3;filter:blur(90px);inset-block-start:-160px;inset-inline-start:-80px}
+.talk>*{position:relative;z-index:1}
+.talk p{opacity:.88;max-width:34em}
+.copy{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:5px 5px 5px 5px;color:var(--ink)}
+.copy span{padding-inline:16px;font-weight:700}
+.copy button{border:0;background:var(--ink);color:#fff;border-radius:999px;min-height:40px;padding:0 18px;font:700 15px Vazirmatn,sans-serif;cursor:pointer}
 </style>
-<section class="band"><div class="wrap hero">
-  <div>
-    <h1>کاری کن مشتری‌هات برگردن</h1>
-    <p class="lead">کارت مهر دیجیتال توی گوشی مشتری، بدون نصب هیچ اپی. هر مراجعه یه مهر، پیامک خودکار برای کسی که چند وقته نیومده، و گزارش هر شنبه. ما راهش می‌ندازیم، پرسنلت فقط مهر می‌زنن.</p>
-    <div class="row"><a class="btn" href="design.html">کارتت رو طراحی کن، یک دقیقه</a><a class="btn ghost" href="pricing.html">قیمت‌ها</a></div>
-    <div class="facts"><span><b>ماه اول ۱۰ هزار تومان</b></span><span><b>بدون قرارداد</b>، هر وقت خواستی لغو</span><span>راه‌اندازی <b>همون روز</b></span></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">کارت مهر دیجیتال · بدون نصب اپ</span>
+    <h1>کاری کنید مشتری‌هاتون<br><em>برگردن.</em></h1>
+    <p class="lead">کارت مهر کسب‌وکارتون، روی گوشی مشتری. هر بار که میاد یه مهر، پیامک خودکار برای کسی که چند وقته نیومده و گزارش هر شنبه. ما راهش می‌ندازیم؛ پرسنلتون فقط مهر می‌زنن.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="design.html">کارتتون رو طراحی کنید ←</a><a class="btn ghost" href="#how">ببینید چطور کار می‌کنه</a></div>
+    <div class="checks"><span>ماه اول ۱۰ هزار تومان</span><span>بدون قرارداد</span><span>راه‌اندازی همون روز</span></div>
+    <div><span class="proof"><span class="avs"><i style="background:#4B2BD6">آ</i><i style="background:#D6336C">ن</i><i style="background:#0F766E">ک</i><i style="background:#F5A400">ب</i></span>برای آرایشگاه، کافه، ناخن و ۹ صنف دیگه</span></div>
   </div>
-  <div aria-label="نمونه‌ی کارت روی گوشی مشتری">
+  <div class="stage" aria-label="نمونه‌ی کارت و پیامک روی گوشی مشتری">
+    <span class="blob" style="width:420px;height:320px;background:#9C86FF;top:20%;inset-inline-start:calc(50% - 460px)"></span>
+    <span class="blob" style="width:380px;height:300px;background:#FFC94D;top:30%;inset-inline-end:calc(50% - 440px)"></span>
+    <div class="float l" id="cardL"></div>
     <div class="phone">
-      <div class="notif"><span class="lg" style="background:#3b2bd9;color:#fff;width:30px;height:30px;font-size:14px">آ</span><div><b>آرایشگاه آرش</b>مهر ۷ از ۱۰ ثبت شد. ۳ تا دیگه، اصلاح بعدی مهمون ما</div></div>
-      <div id="heroCard"></div>
-      <div class="qr" id="heroQr"></div>
+      <div class="clock n">۹:۴۱</div><div class="date">شنبه، ۱۵ آذر</div>
+      <div class="notif"><span class="ic" style="background:#4B2BD6">آ</span><div><b>آرایشگاه آرش <small>الان</small></b>مهر هفتم ثبت شد. سه تا دیگه، اصلاح بعدی مهمون ما</div></div>
+      <div class="notif"><span class="ic" style="background:#0F766E">ک</span><div><b>کافه نیلوفر <small>۲ ساعت پیش</small></b>تولدتون پیشاپیش مبارک! یه کیک روی کارتتون گذاشتیم</div></div>
+      <div class="notif"><span class="ic" style="background:#D6336C">ن</span><div><b>ناخن‌کاری رز <small>دیروز</small></b>دلمون براتون تنگ شده. این هفته ۲۰٪ تخفیف دارید</div></div>
     </div>
-    <p class="mute small" style="text-align:center;margin-top:10px">نمونه با اسم فرضی. کارت شما با اسم و رنگ خودتون ساخته میشه.</p>
+    <div class="float r" id="cardR"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="stats">
+  <div><b>۰ اپ</b><span>مشتری چیزی نصب نمی‌کنه</span></div>
+  <div><b>۳۰ ثانیه</b><span>تا مشتری کارتش رو بگیره</span></div>
+  <div><b>همون روز</b><span>راه‌اندازی و تحویل کد پیشخون</span></div>
+  <div><b>۱۲ صنف</b><span>با جایزه‌ی پیشنهادی آماده</span></div>
+</div></div>
+
+<section class="band" id="how"><div class="wrap split">
+  <div class="demo" aria-label="نمونه‌ی کارت مشتری">
+    <div class="scan"><div class="qr" id="qrA"></div><div><b>کد روی پیشخون</b><br>مشتری با دوربین گوشی اسکن می‌کنه، اسم و شماره‌اش رو می‌زنه و تمام</div></div>
+    <div id="demoCard"></div>
+  </div>
+  <div>
+    <span class="tag">در یک دقیقه</span>
+    <h2>همه‌ی کاری که میتیک برای شما می‌کنه</h2>
+    <div class="steps">
+      <div class="step"><i>۱</i><div><h3>اسکن کد پیشخون</h3><p>کارت تو ۳۰ ثانیه ساخته میشه و لینکش پیامک میشه که هیچ‌وقت گم نشه. اپ لازم نیست.</p></div></div>
+      <div class="step"><i>۲</i><div><h3>مهر موقع حساب کردن</h3><p>یه گوشی یا تبلت روی پیشخون میشه ایستگاه مهر. هر همکار با رمز خودش مهر می‌زنه، پس می‌دونید هر مهر رو کی زده.</p></div></div>
+      <div class="step"><i>۳</i><div><h3>پیامک‌ها خودشون میرن</h3><p>«یه مهر مونده»، «جایزه‌تون آماده‌ست»، «تولدتون مبارک»، «دلمون تنگ شده». بدون اینکه کسی یادش باشه.</p></div></div>
+    </div>
   </div>
 </div></section>
 
-<style>
-.steps{counter-reset:s}
-.steps .box h3::before{counter-increment:s;content:counter(s,persian);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;margin-inline-end:10px;font-size:15px}
-</style>
-<section class="band soft" id="how"><div class="wrap grid" style="gap:28px">
-  <div><h2>سه قدم، بدون اپ و بدون دستگاه جدید</h2><p class="mute" style="margin-top:8px">مشتری فقط یه بار کد رو اسکن می‌کنه. از اون به بعد همه‌چیز خودکاره.</p></div>
-  <div class="grid g3 steps">
-    <div class="box"><h3>اسکن کد پیشخون</h3><p>مشتری کد روی پیشخون رو با دوربین گوشی اسکن می‌کنه، اسم و شماره‌اش رو می‌زنه و کارتش توی ۳۰ ثانیه آماده‌ست. لینک کارت هم براش پیامک میشه که هیچ‌وقت گم نشه.</p></div>
-    <div class="box"><h3>مهر موقع حساب کردن</h3><p>یه گوشی یا تبلت روی پیشخون میشه ایستگاه مهر. هر نفر از پرسنل با رمز خودش مهر می‌زنه، پس می‌دونی هر مهر رو کی زده.</p></div>
-    <div class="box"><h3>پیامک‌ها خودشون میرن</h3><p>«یه مهر مونده»، «جایزه‌ت آماده‌ست»، «تولدت مبارک»، «دلمون برات تنگ شده». بدون اینکه کسی یادش باشه.</p></div>
+<section class="band soft"><div class="wrap mapw">
+  <div>
+    <span class="tag">در سراسر ایران</span>
+    <h2>از هر شهری که باشید، آنلاین راهش می‌ندازیم</h2>
+    <p class="lead" style="margin-top:16px">لوگو و رنگتون رو می‌فرستید، کارت رو قبل از شروع می‌بینید و کد پیشخون رو تحویل می‌گیرید. پشتیبانی تلفنی و تو بله و تلگرام.</p>
+    <div class="cities" id="cities"></div>
+  </div>
+  <div class="map" id="map" aria-hidden="true"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-h"><span class="tag">۱۲ صنف</span><h2>ببینید کارت کسب‌وکار شما<br>چه شکلی میشه</h2><p class="lead">صنفتون رو انتخاب کنید؛ با جایزه و رنگ پیشنهادی همون صنف شروع می‌کنیم.</p></div>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="tag">سه نوع برنامه</span><h2>برای هر کسب‌وکاری،<br>برنامه‌ی درستش</h2></div>
+  <div class="progs">
+    <div class="prog" style="background:var(--soft)"><div class="mock"><div id="pm1" style="transform:rotate(-4deg)"></div></div><span class="lbl" style="color:var(--pri)">مهر</span><h3>هر بار که میاد، یه مهر</h3><p>بعد از ۶، ۸ یا ۱۰ مهر جایزه می‌گیره. برای آرایشگاه، کافه، کارواش و هر جایی که مشتری زیاد میاد.</p></div>
+    <div class="prog" style="background:var(--sunsoft)"><div class="mock"><div style="transform:rotate(3deg)"><div class="pcard" style="background:#C77D00"><div style="font-size:13px;opacity:.85">ناخن‌کاری رز · امتیاز</div><div class="big n">۸۴۰</div><div class="bar"><i style="width:84%"></i></div><div style="font-size:13px">۱۶۰ امتیاز تا یه کاشت رایگان</div></div></div></div><span class="lbl" style="color:#A86600">امتیاز</span><h3>هر خرید، امتیاز</h3><p>به ازای هر هزار تومان امتیاز می‌گیره و با امتیازها جایزه برمی‌داره. برای زیبایی، فروشگاه و خدمات.</p></div>
+    <div class="prog" style="background:var(--tealsoft)"><div class="mock"><div style="transform:rotate(-3deg)"><div class="pcard" style="background:#0F766E"><div style="font-size:13px;opacity:.85">فروشگاه پارس · اعتبار</div><div class="big n">۱۲۴٬۰۰۰</div><div style="font-size:13px">تومان اعتبار، سطح طلایی (۵٪)</div></div></div></div><span class="lbl" style="color:var(--teal)">اعتبار برگشتی</span><h3>درصدی از خرید برمی‌گرده</h3><p>۳ تا ۵ درصد هر خرید به‌صورت اعتبار برمی‌گرده، با سطح نقره‌ای و طلایی برای مشتری‌های ثابت.</p></div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap grid" style="gap:28px">
-  <div><h2>سه جور کارت، برای هر کسب‌وکاری</h2><p class="mute" style="margin-top:8px">ما با توجه به صنف شما بهترینش رو پیشنهاد می‌کنیم.</p></div>
-  <div class="grid g3">
-    <div class="box"><span class="pill">مهر</span><h3>هر مراجعه، یه مهر</h3><p>بعد از ۶، ۸ یا ۱۰ مهر، جایزه. مثلاً هر ۱۰ قهوه، یکی مهمون ما، یا اصلاح ششم رایگان. برای صنف‌هایی که مشتری زیاد میاد.</p></div>
-    <div class="box"><span class="pill">امتیاز</span><h3>هر خرید، امتیاز</h3><p>به ازای هر هزار تومان خرید امتیاز می‌گیره و با امتیازها جایزه برمی‌داره. برای فروشگاه‌ها و خدمات زیبایی.</p></div>
-    <div class="box"><span class="pill">اعتبار برگشتی</span><h3>درصدی از خرید برمی‌گرده</h3><p>۳ تا ۵ درصد هر خرید به‌صورت اعتبار برمی‌گرده، با سطح نقره‌ای و طلایی برای مشتری‌های ثابت. برای خریدهای بزرگ‌تر.</p></div>
+<section style="padding-bottom:clamp(56px,8vw,112px)"><div class="wrap"><div class="darkwrap">
+  <div class="sec-h"><span class="tag on-dark">بازاریابی</span><h2>بازاریابی‌ای که خودش کار می‌کنه،<br>و عددش رو می‌بینید</h2><p class="lead">بازاریابی بلد نبودن مشکلی نیست. پیامک‌ها خودکار میرن و هر هفته می‌بینید چند نفر برگشتن.</p></div>
+  <div class="feats" id="feats"></div>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="tag">چی رو حل می‌کنیم</span><h2>همه‌ی کارهایی که<br>کارت کاغذی نمی‌تونه</h2></div>
+  <div class="cmp">
+    <div><div class="h">کارت کاغذی</div><ul><li>گم میشه یا خونه جا می‌مونه</li><li>نمی‌دونید مشتری ثابتتون کیه</li><li>هیچ راهی برای پیام دادن بهش ندارید</li><li>مهر اضافه و کارت دست‌به‌دست</li><li>نظر فقط وقتی میاد که کسی ناراضیه</li></ul></div>
+    <div><div class="h">میتیک</div><ul><li>روی گوشیشه، که همیشه همراهشه</li><li>می‌دونید کی میاد، هر چند وقت، و کی دیگه نیومده</li><li>پیامک با اسم کسب‌وکار شما، خودکار</li><li>هر مهر با رمز همکاری که زده ثبت میشه</li><li>از مشتری‌های راضی برای نظر در نشان و گوگل می‌پرسیم</li></ul></div>
   </div>
 </div></section>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
-.msgs{display:grid;gap:10px}
-.msg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
-.msg b{display:block;font-size:13px;color:var(--mute);font-weight:500}
-.report{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;font-size:15px}
-.report .k{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band soft"><div class="wrap two">
-  <div class="grid" style="gap:14px"><h2>پیامک‌هایی که خودشون میرن</h2><p class="mute">متن‌ها آماده‌ست و با لحن خودت تنظیم میشه. همه از خط خدماتی میرن، پس به شماره‌هایی که تبلیغات رو بستن هم می‌رسن.</p></div>
-  <div class="msgs">
-    <div class="msg"><b>بعد از مهر نهم</b>فقط یه مهر تا اصلاح رایگانت مونده!</div>
-    <div class="msg"><b>۴ هفته که نیومده</b>علی جان، یه دستی به فیدت بکشیم؟ نوبت: ...</div>
-    <div class="msg"><b>۳ روز قبل از تولد</b>تولدت پیشاپیش مبارک! یه هدیه گذاشتیم روی کارتت</div>
-    <div class="msg"><b>بعد از سومین مراجعه</b>ممنون که همراه مایی. اگه راضی بودی یه نظر برامون بذار</div>
-    <div class="msg"><b>وقتی دوستت اومد</b>دوستت اومد! هدیه‌ی هر دوتون روی کارت نشست</div>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="tag">قیمت‌ها</span><h2>از ماهی ۶۹۰ هزار تومان،<br>بدون تعهد</h2></div>
+  <div class="pp">
+    <div class="pl"><div><b class="n">۶۹۰ هزار</b><span>پایه · ۱ شعبه</span></div><div class="hi"><b class="n">۱٫۱۹ میلیون</b><span>رشد · تا ۳ شعبه</span></div><div><b class="n">۲٫۴۹ میلیون</b><span>زنجیره‌ای · ۴ تا ۱۰ شعبه</span></div></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><a class="btn" href="design.html">با ۱۰ هزار تومان شروع کنید</a><a class="btn ghost" href="pricing.html">ببینید هر پلن چی داره</a></div><span class="small mute">ماه اول ۱۰ هزار تومان · بدون قرارداد</span></div>
+  </div>
+  <p class="center small mute" style="margin-top:16px">قیمت‌ها ماهانه و به تومانه. راه‌اندازی رایگانه. پرداخت سالانه ۱۰٪ تخفیف داره.</p>
+</div></section>
+
+<section style="padding-bottom:clamp(56px,8vw,112px)"><div class="wrap"><div class="partner">
+  <div style="display:grid;gap:10px"><span class="tag" style="justify-self:start;margin:0">همکاری</span><h2>با کسب‌وکارها کار می‌کنید؟<br>با میتیک درآمد داشته باشید</h2><p class="mute">۲۰٪ پورسانت تا ۱۲ ماه برای هر کسب‌وکاری که معرفی کنید.</p></div>
+  <a class="btn dark" href="partners.html">همکار میتیک بشید ←</a>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap faq">
+  <div><span class="tag">سؤال‌ها</span><h2>سؤال‌هایی که همیشه می‌پرسن</h2><p class="mute" style="margin-top:14px">جوابتون اینجا نیست؟ <a href="tel:09127530984">زنگ بزنید</a>، خودم جواب می‌دم.</p></div>
+  <div>
+    <details><summary>مشتری باید اپ نصب کنه؟</summary><p>نه. کارت یه صفحه‌ی وب با اسم و رنگ کسب‌وکار شماست که با اسکن کد باز میشه. لینکش پیامک میشه و می‌تونه روی صفحه‌ی اصلی گوشیش بذاره.</p></details>
+    <details><summary>بازاریابی بلد نیستم، به کارم میاد؟</summary><p>بله. پیامک‌ها خودکار میرن و هر ماه چند ایده‌ی آماده با متن نوشته‌شده می‌فرستیم. فقط تأیید می‌کنید.</p></details>
+    <details><summary>چقدر طول می‌کشه راه بیفته؟</summary><p>معمولاً همون روز. لوگو، رنگ و جایزه رو می‌فرستید، کارت رو قبل از شروع می‌بینید و کد پیشخون رو تحویل می‌گیرید.</p></details>
+    <details><summary>پیامک‌ها به خط‌هایی که تبلیغات رو بستن هم می‌رسه؟</summary><p>پیامک‌های کارت (مهر، جایزه، تولد) از خط خدماتی میرن و می‌رسن. پیامک تبلیغاتی فقط برای کسی میره که خودش قبول کرده.</p></details>
+    <details><summary>اطلاعات مشتری‌ها مال کیه؟</summary><p>مال شما. روی سرور امن نگه داشته میشه، به کسی فروخته یا داده نمیشه و موقع لغو لیستش رو تحویل می‌گیرید.</p></details>
+    <details><summary>قرارداد داره؟</summary><p>نه. ماهانه یا سالانه با ۱۰٪ تخفیف پرداخت می‌کنید و هر وقت خواستید لغو می‌کنید.</p></details>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap two">
-  <div class="report" aria-label="نمونه‌ی گزارش هفتگی">
-    <b>گزارش هفته‌ی آرایشگاه آرش</b>
-    <div class="k"><span>مشتری جدید</span><b class="n">۱۸ نفر</b></div>
-    <div class="k"><span>مهر زده‌شده</span><b class="n">۱۴۲ مهر</b></div>
-    <div class="k"><span>برگشتی‌ها نسبت به هفته‌ی قبل</span><b class="n">۹+ نفر</b></div>
-    <div class="k"><span>یه مهر تا جایزه</span><b class="n">۷ نفر</b></div>
-    <div class="k"><span>بیشتر از ۳ هفته نیومدن</span><b class="n">۲۳ نفر</b></div>
-    <span class="mute small">عددها نمونه‌ان.</span>
-  </div>
-  <div class="grid" style="gap:14px"><h2>هر شنبه یه گزارش، هر ماه چند تا ایده</h2><p>پنل پیچیده و رمز لازم نیست. هر شنبه صبح گزارش هفته توی تلگرام یا بله برات میاد: چند نفر جدید اومدن، کی برگشت، کی داره از دست میره و کدوم همکارت چند تا مهر زده.</p><p>هر ماه هم ۳ تا ۵ ایده‌ی آماده برات می‌فرستیم، مثلاً «پیامک شب یلدا برای مشتری‌هایی که یه ماهه نیومدن». فقط شماره‌ی ایده رو جواب بده، بقیه‌اش با ما.</p></div>
-</div></section>
-
-<style>
-.secs a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
-.secs a:hover{border-color:var(--pri)}
-.secs span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-</style>
-<section class="band soft"><div class="wrap grid" style="gap:24px">
-  <h2>برای کدوم کسب‌وکارها؟</h2>
-  <div class="grid g4 secs" id="secs"></div>
-</div></section>
-
-<style>
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:700;font-size:17px}
-details p{margin-top:8px;color:var(--mute)}
-</style>
-<section class="band"><div class="wrap" style="max-width:820px">
-  <h2 style="margin-bottom:12px">سؤال‌های رایج</h2>
-  <details><summary>مشتری باید اپ نصب کنه؟</summary><p>نه. کارت یه صفحه‌ی وب با اسم و رنگ کسب‌وکار شماست که با اسکن کد باز میشه. لینکش هم پیامک میشه و می‌تونه روی صفحه‌ی اصلی گوشی بذاره.</p></details>
-  <details><summary>بازاریابی بلد نیستم، به کارم میاد؟</summary><p>بله. پیامک‌ها خودکار میرن و هر ماه ایده‌ی آماده با متن نوشته‌شده می‌فرستیم. فقط تأیید می‌کنی.</p></details>
-  <details><summary>چقدر طول می‌کشه راه بیفته؟</summary><p>معمولاً همون روز. لوگو، رنگ و جایزه رو می‌فرستی، کارت رو قبل از شروع بهت نشون می‌دیم و کد پیشخون رو تحویل می‌گیری.</p></details>
-  <details><summary>اطلاعات مشتری‌ها مال کیه؟</summary><p>مال شما. روی سرور امن نگه داشته میشه، به کسی فروخته یا داده نمیشه، و پیامک تبلیغاتی فقط برای کسی میره که خودش قبول کرده.</p></details>
-  <details><summary>قرارداد داره؟</summary><p>نه. ماهانه یا سالانه با ۱۰٪ تخفیف پرداخت می‌کنی و هر وقت خواستی لغو می‌کنی. موقع لغو لیست مشتری‌هات رو تحویل می‌گیری.</p></details>
-</div></section>
-
-<section class="band" style="background:var(--pri);color:#fff"><div class="wrap row" style="justify-content:space-between;gap:20px">
-  <div><h2>کارتت رو ببین، قبل از اینکه چیزی بدی</h2><p style="opacity:.85;margin-top:6px">۷ سؤال، یک دقیقه، رایگان. آخرش هم می‌گیم کدوم پلن به کارت میاد.</p></div>
-  <a class="btn" style="background:#fff;color:var(--pri);border-color:#fff" href="design.html">شروع طراحی کارت</a>
-</div></section>
+<section style="padding-bottom:clamp(56px,8vw,112px)" id="talk"><div class="wrap"><div class="talk">
+  <span class="tag on-dark" style="border-color:rgba(255,255,255,.35);color:#fff;margin:0">صحبت کنیم</span>
+  <h2>آماده‌اید مشتری‌هاتون<br>برگردن؟</h2>
+  <p>کارتتون رو یه دقیقه‌ای طراحی کنید تا خودم باهاتون تماس بگیرم؛ رایگان و بدون تعهد. یا همین الان زنگ بزنید.</p>
+  <a class="btn dark" href="design.html">کارتتون رو طراحی کنید ←</a>
+  <div class="copy"><span class="n">۰۹۱۲ ۷۵۳ ۰۹۸۴</span><button type="button" id="cp">کپی</button></div>
+</div></div></section>
 
 <div id="foot"></div>
 <script src="assets/site.js"></script>
 <script>
 {
-document.getElementById('heroCard').innerHTML=cardHtml({name:'آرایشگاه آرش',kind:'کارت مهر',stamps:10,on:7,reward:'یه اصلاح رایگان',customer:'علی'});
-document.getElementById('heroQr').innerHTML=qrSvg(11);
-const S=[['barber','آرایشگاه و باربر','هر ۶ اصلاح، یکی رایگان'],['beauty','زیبایی و ناخن','امتیاز برای خدمات'],['cafe','کافه','هر ۱۰ قهوه، یکی مهمون'],['restaurant','رستوران و فست‌فود','پیش‌غذای رایگان'],['bakery','نانوایی و شیرینی','هر ۸ خرید، یه هدیه'],['icecream','بستنی و آبمیوه','تابستون پر'],['gym','باشگاه و استودیو','تمدید بیشتر'],['shop','فروشگاه','اعتبار برگشتی'],['carwash','کارواش','هر ۵ شستشو، یکی رایگان'],['carrent','اجاره‌ی خودرو','امتیاز هر روز اجاره'],['clinic','کلینیک و مطب','یادآوری مراجعه'],['other','بقیه','یه پیشنهاد مخصوص شما']];
-document.getElementById('secs').innerHTML=S.map(s=>`<a href="${s[0]==='barber'?'barber.html':'design.html?type='+s[0]}">${s[1]}<span>${s[2]}</span></a>`).join('');
+const $=id=>document.getElementById(id);
+$('cardL').innerHTML=cardHtml({name:'کافه نیلوفر',kind:'کارت مهر',stamps:10,on:6,reward:'یه قهوه مهمون ما',customer:'مریم',color:'#0F766E'});
+$('cardR').innerHTML=`<div class="pcard" style="background:#D6336C"><div style="font-size:13px;opacity:.85">ناخن‌کاری رز · امتیاز</div><div class="big n">۸۴۰</div><div class="bar"><i style="width:84%"></i></div><div style="font-size:13px">۱۶۰ امتیاز تا یه کاشت رایگان</div></div>`;
+$('demoCard').innerHTML=cardHtml({name:'آرایشگاه آرش',kind:'کارت مهر',stamps:10,on:7,reward:'یه اصلاح رایگان',customer:'علی',color:'#4B2BD6'});
+$('pm1').innerHTML=cardHtml({name:'آرایشگاه آرش',kind:'کارت مهر',stamps:8,on:5,reward:'اصلاح رایگان',customer:'علی',color:'#4B2BD6'});
+$('qrA').innerHTML=qrSvg(11);
+
+/* sectors */
+const S=[['barber','💈','آرایشگاه و باربر'],['beauty','💅','ناخن و زیبایی'],['cafe','☕','کافه'],['restaurant','🍔','رستوران و فست‌فود'],['bakery','🥐','نانوایی و شیرینی'],['icecream','🍦','بستنی و آبمیوه'],['gym','🏋️','باشگاه و استودیو'],['shop','🛍️','فروشگاه'],['carwash','🚗','کارواش'],['carrent','🔑','اجاره‌ی خودرو'],['clinic','🩺','کلینیک و مطب'],['other','✨','بقیه']];
+$('chips').innerHTML=S.map(s=>`<a href="${s[0]==='barber'?'barber.html':'design.html?type='+s[0]}"><span aria-hidden="true">${s[1]}</span>${s[2]}</a>`).join('');
+
+/* features */
+const I={msg:'<path d="M4 5h16v11H9l-5 4z"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',brush:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/>'};
+const F=[['msg','#4B2BD6','پیامک خودکار','مهر آخر، جایزه‌ی آماده و تولد؛ با اسم کسب‌وکار شما از خط خدماتی.'],['bulb','#F5A400','ایده‌ی هر ماه','۳ تا ۵ کمپین آماده با متن نوشته‌شده، مثل شب یلدا. فقط شماره‌ی ایده رو جواب می‌دید.'],['chart','#0F766E','گزارش هر شنبه','تو بله یا تلگرام: مشتری جدید، برگشتی‌ها و کسایی که دارن از دست میرن.'],['zap','#D6336C','کمپین برگشت','کسی که چند هفته نیومده خودکار پیامک «دلمون تنگ شده» می‌گیره.'],['star','#F5A400','نظر در نشان و گوگل','بعد از مراجعه‌ی سوم از مشتری راضی می‌خوایم نظر بده.'],['users','#4B2BD6','دوستتون رو بیارید','مشتری دوستش رو معرفی می‌کنه و هر دو هدیه می‌گیرن.'],['ticket','#0F766E','کد تخفیف و QR','کوپن مخصوص اینستاگرام یا ویترین، با آمار اینکه چند نفر اومدن.'],['brush','#D6336C','طراحی خودتون','لوگو، رنگ و جایزه‌ی خودتون؛ قبل از شروع کارت رو می‌بینید.']];
+$('feats').innerHTML=F.map(f=>`<div class="feat"><span class="ic" style="background:${f[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[f[0]]}</svg></span><h3>${f[2]}</h3><p>${f[3]}</p><small>همه‌ی پلن‌ها</small></div>`).join('');
+
+/* Iran dot map */
+const B=[[44,39.4],[44.8,39.7],[46.5,38.9],[47.9,39.6],[48.4,38.8],[48.9,38.4],[49,37.6],[50.1,37.4],[51,36.8],[52,36.6],[53.9,36.9],[54,37.3],[55.4,37.9],[56.2,37.9],[57.4,37.9],[59.2,37.4],[60.4,36.6],[61.2,36.5],[61.2,35.6],[60.8,34.4],[60.5,33.7],[60.9,33.5],[60.6,32.9],[60.9,31.5],[61.7,31.4],[61.7,30.7],[60.9,29.8],[61.4,29.3],[62.5,28.3],[62.8,27.2],[63.3,26.8],[61.9,26.2],[61.6,25.2],[60.4,25.4],[59,25.4],[57.4,25.7],[56.9,26.9],[56.4,27.2],[55.7,26.9],[54.7,26.5],[53.5,26.8],[52.5,27.6],[51.5,27.9],[50.9,28.8],[50.1,30.1],[49.6,30],[48.9,30.3],[48.6,29.9],[48,30.5],[48,31],[47.7,31],[47.8,31.7],[47.3,32.5],[46.1,33],[45.4,34],[45.6,34.7],[45.9,35.1],[46.1,35.7],[45.4,36],[45,36.6],[44.8,37.2],[44.2,38],[44.4,38.3]];
+const C=[['تهران',51.4,35.7],['مشهد',59.6,36.3],['اصفهان',51.7,32.65],['شیراز',52.5,29.6],['تبریز',46.3,38.07],['کرج',51,35.8],['قم',50.9,34.6],['اهواز',48.7,31.3],['کرمانشاه',47.1,34.3],['رشت',49.6,37.3],['یزد',54.4,31.9],['کرمان',57.1,30.3],['ارومیه',45.1,37.55],['ساری',53.1,36.6],['بندرعباس',56.3,27.2]];
+const inside=(x,y)=>{let c=false;for(let i=0,j=B.length-1;i<B.length;j=i++){const[xi,yi]=B[i],[xj,yj]=B[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const W=600,H=520,px=x=>(63.6-x)/(63.6-43.8)*W,py=y=>(40-y)/(40-25)*H; // RTL-free: east on the right
+const X=x=>W-px(x); let dots='';
+for(let lat=39.9;lat>25;lat-=.42)for(let lon=43.9;lon<63.6;lon+=.42)if(inside(lon,lat))dots+=`<circle cx="${X(lon).toFixed(1)}" cy="${py(lat).toFixed(1)}" r="3.4"/>`;
+const pins=C.map((c,i)=>`<g transform="translate(${X(c[1]).toFixed(1)},${py(c[2]).toFixed(1)})"><circle r="${i===0?11:8}" fill="#4B2BD6" opacity=".18"/><circle r="${i===0?5.5:4.5}" fill="${i===0?'#F5A400':'#4B2BD6'}" stroke="#fff" stroke-width="2"/>${[0,1,2,3,4].includes(i)?`<text y="-13" text-anchor="middle" font-family="Vazirmatn" font-weight="700" font-size="14" fill="#121018">${c[0]}</text>`:''}</g>`).join('');
+$('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><g fill="#CFC8EA">${dots}</g>${pins}</svg>`;
+$('cities').innerHTML=C.map(c=>`<span>${c[0]}</span>`).join('');
+
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText('09127530984');$('cp').textContent='کپی شد'}catch(e){location.href='tel:09127530984'}};
 }
 </script>
 </body>

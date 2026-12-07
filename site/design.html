@@ -11,13 +11,15 @@
 <div id="top"></div>
 
 <style>
-.dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:start}
-.prev{position:sticky;top:90px}
+.dz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;max-width:1040px;margin:auto}
+.qcard{border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,34px);background:var(--bg)}
+.prev{position:sticky;top:100px;background:var(--panel);border-radius:28px;padding:36px 20px 24px}
+.bar i{background:var(--pri)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 22px}
 .bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:10px}
-.opt{min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:700 16px Vazirmatn,sans-serif;padding:10px 14px;text-align:start;cursor:pointer;display:grid;gap:2px}
+.opt{min-height:64px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:700 16px Vazirmatn,sans-serif;padding:10px 14px;text-align:start;cursor:pointer;display:grid;gap:2px}
 .opt span{font-weight:400;font-size:13.5px;color:var(--mute)}
 .opt:hover{border-color:var(--pri)}
 .opt[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
@@ -38,9 +40,9 @@
 @media(max-width:860px){.dz{grid-template-columns:minmax(0,1fr)}.prev{position:static;order:-1}}
 </style>
 <main class="band"><div class="wrap">
-  <div style="margin-bottom:26px"><span class="pill">۷ سؤال · یک دقیقه · رایگان</span><h1 style="margin-top:12px">کارتت رو طراحی کن</h1><p class="mute" style="margin-top:8px;max-width:40em">به چند سؤال جواب بده و ببین کارتت روی گوشی مشتری‌ها چه شکلی میشه. آخرش می‌گیم کدوم پلن به کارت میاد.</p></div>
+  <div class="sec-h"><span class="tag">۷ سؤال · یک دقیقه · رایگان</span><h1>کارتتون رو طراحی کنید.</h1><p class="lead">به چند سؤال جواب بدید و ببینید کارتتون روی گوشی مشتری‌ها چه شکلی میشه. آخرش می‌گیم کدوم پلن به کارتون میاد.</p></div>
   <div class="dz">
-    <section aria-live="polite"><div id="step"></div></section>
+    <section class="qcard" aria-live="polite"><div id="step"></div></section>
     <aside class="prev" aria-label="پیش‌نمایش کارت">
       <div class="phone"><div class="notif" id="pn"></div><div id="pc"></div></div>
       <p class="mute small" style="text-align:center;margin-top:10px">نمونه. کارت واقعی لوگوی خودت رو داره.</p>

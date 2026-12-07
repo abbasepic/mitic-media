@@ -12,20 +12,20 @@
 
 <style>
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.pl{border:1.5px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
-.pl.rec{border:2.5px solid var(--pri);position:relative}
+.pl{border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;gap:12px;align-content:start}
+.pl.rec{border:2px solid var(--pri);position:relative;background:var(--soft)}
 .pl.rec::before{content:"پیشنهاد ما";position:absolute;top:-14px;inset-inline-start:20px;background:var(--pri);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
 .pl .pr{font-size:32px;font-weight:800;line-height:1.1}
 .pl .pr span{font-size:15px;font-weight:500;color:var(--mute)}
 .pl ul{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15.5px}
 .pl li.no{color:var(--mute);text-decoration:line-through}
-.bill{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.bill button{min-height:44px;padding:6px 18px;border:0;background:var(--bg);color:var(--ink);font:700 15px Vazirmatn,sans-serif;cursor:pointer}
+.bill{display:inline-flex;justify-self:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:4px;gap:4px}
+.bill button{min-height:40px;padding:6px 20px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font:700 15px Vazirmatn,sans-serif;cursor:pointer}
 .bill button[aria-pressed=true]{background:var(--pri);color:#fff}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band"><div class="wrap grid" style="gap:26px">
-  <div><h1>قیمت‌ها: ساده، ماهانه، بدون قرارداد</h1><p class="mute" style="margin-top:10px;max-width:42em">کارت رو ما راه می‌ندازیم و می‌چرخونیم. پرسنلت فقط مهر می‌زنن. <b style="color:var(--ink)">ماه اول با پرداخت ماهانه فقط ۱۰ هزار تومانه</b>؛ یه ماه کامل با مشتری‌های واقعیت امتحانش کن.</p></div>
+  <div class="sec-h" style="margin-bottom:0"><span class="tag">قیمت‌ها</span><h1>ساده، ماهانه،<br>بدون قرارداد.</h1><p class="lead">کارت رو ما راه می‌ندازیم و می‌چرخونیم. پرسنلتون فقط مهر می‌زنن. <b style="color:var(--ink)">ماه اول با پرداخت ماهانه فقط ۱۰ هزار تومانه</b>؛ یه ماه کامل با مشتری‌های واقعیتون امتحانش کنید.</p></div>
   <div class="bill" role="group" aria-label="نوع پرداخت"><button id="bm" aria-pressed="true">ماهانه</button><button id="by" aria-pressed="false">سالانه، ۱۰٪ تخفیف</button></div>
   <div class="plans">
     <div class="pl"><h2 style="font-size:24px">پایه</h2><div class="pr n" data-m="690000">۶۹۰٬۰۰۰ <span>تومان در ماه</span></div><p class="mute small">برای یه شعبه که می‌خواد مشتری‌ها بیشتر برگردن.</p>
@@ -50,7 +50,7 @@
 @media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band soft"><div class="wrap grid" style="gap:22px">
-  <div><h2>خرجش رو درمیاره؟ با عددهای خودت حساب کن</h2><p class="mute" style="margin-top:6px">قول نیست؛ بستگی به کسب‌وکارت داره و اینکه چند نفر کارت رو ذخیره کنن.</p></div>
+  <div><h2>خرجش رو درمیاره؟ با عددهای خودتون حساب کنید</h2><p class="mute" style="margin-top:6px">قول نیست؛ بستگی به کسب‌وکارتون داره و اینکه چند نفر کارت رو ذخیره کنن.</p></div>
   <div class="calc">
     <div style="display:grid;gap:18px">
       <label class="f">هر مشتری هر بار چقدر خرید می‌کنه؟ <span class="n" id="vt"></span><input type="range" id="t" min="50000" max="2000000" step="50000" value="300000"></label>
