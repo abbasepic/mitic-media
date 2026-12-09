@@ -300,9 +300,10 @@ function local(q){const has=(...w)=>w.some(x=>q.includes(x));let ids=[],r='';
  else ids=['b1','b2','s1'],r='پرطرفدارهای ما کلاسیک ذغالی و چیزبرگر قارچه؛ با یه سیب‌زمینی کنارش.';
  return {reply:r,ids:ids.slice(0,3)}}
 async function ask(q){say('u',q);const w=say('a','');w.classList.add('dots');let out=null;
- const sp=getS();const sample=sp?await Promise.race([sp,new Promise(r=>setTimeout(()=>r(null),1500))]):null;
+ const sp=/claude/.test(location.host)?getS():null;const sample=sp?await Promise.race([sp,new Promise(r=>setTimeout(()=>r(null),1500))]):null;
  if(sample){try{const msgs=[{role:'user',content:SYS+'\n\nگفتگو تا اینجا:\n'+hist.slice(-6).join('\n')+'\nمشتری: '+q}];
    const res=await sample(msgs,{modelTier:'quick',cache:false});const m=(res.text||'').match(/\{[\s\S]*\}/);out=m?JSON.parse(m[0]):null}catch(e){out=null}}
+ if(!out&&!/claude\.ai|claudeusercontent/.test(location.host)){try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,hist:hist.slice(-6)})});if(r.ok)out=await r.json()}catch(e){out=null}}
  if(!out||!out.reply)out=local(q);
  w.classList.remove('dots');w.textContent=out.reply;hist.push('مشتری: '+q,'دستیار: '+out.reply);showItems(out.ids||[])}
 
