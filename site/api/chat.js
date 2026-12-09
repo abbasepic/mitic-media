@@ -32,12 +32,16 @@ module.exports = async (req, res) => {
   const q = String(body?.q || '').slice(0, 300).trim();
   const hist = Array.isArray(body?.hist) ? body.hist.slice(-6).map(x => String(x).slice(0, 300)) : [];
   if (!q) return res.status(400).json({ error: 'empty' });
-  const token = req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
+  // Either a custom OpenAI-compatible provider (AI_BASE_URL + AI_API_KEY + AI_MODEL) or Vercel AI Gateway
+  const custom = process.env.AI_API_KEY && process.env.AI_BASE_URL;
+  const token = custom ? process.env.AI_API_KEY : (process.env.AI_GATEWAY_API_KEY || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN);
+  const base = custom ? process.env.AI_BASE_URL.replace(/\/$/, '') : 'https://ai-gateway.vercel.sh/v1';
+  const model = process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
   if (!token) return res.status(503).json({ error: 'noauth' });
   try {
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    const r = await fetch(base + '/chat/completions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ model: 'anthropic/claude-haiku-5.5', max_tokens: 400, temperature: 0.4,
+      body: JSON.stringify({ model, max_tokens: 400, temperature: 0.4,
         messages: [{ role: 'system', content: SYS }, { role: 'user', content: (hist.length ? 'گفتگو تا اینجا:\n' + hist.join('\n') + '\n\n' : '') + 'مشتری: ' + q }] })
     });
     const j = await r.json();
