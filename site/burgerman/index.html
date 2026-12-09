@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برگرمن · منوی هوشمند</title>
+<meta name="claude:search" content="دموی تعاملی منوی هوشمند یک برگرفروشی: مشتری QR روی میز را اسکن می‌کند، عضو باشگاه می‌شود، با دستیار هوش مصنوعی منو صحبت می‌کند، سفارش می‌دهد و نظر می‌دهد. نمای آشپزخانه سفارش‌ها را با شماره‌ی میز و طبقه نشان می‌دهد و نمای صاحب رستوران لیست مشتری، ساعت‌های خلوت و پیامک‌های خودکار را. رنگ‌های سس گوجه و خردل، فونت‌های لاله‌زار و وزیرمتن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a loud, hungry, local burger joint — fun but it has to feel like a shipped product
+   IDEA: the paper burger wrapper + the order ticket on the grill rail
+   PICTURE: the live phone itself (QR → club → AI menu → order → review); kitchen rail; owner board
+   COLOUR+TYPE: ketchup red field, mustard yellow, pickle green accent; Lalezar for shouts, Vazirmatn for reading
+   LAYOUT: presenter bar with three views; customer view is a centred phone, kitchen and owner are wide boards */
+:root{color-scheme:light dark;--bg:light-dark(#FFF1CF,#1A0E0B);--card:light-dark(#fff,#2A1713);--ink:light-dark(#2B130D,#FBEDE3);--mute:light-dark(#7A5B4F,#C9AE9F);--line:light-dark(#EBD7B4,#47291F);--red:#C8261B;--red2:#9E1A12;--mus:#F4B400;--pick:#4C8C2B;--soft:light-dark(#FFE6A6,#3A2117)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.shout{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:Lalezar;font-size:26px;font-weight:400;letter-spacing:.5px}
+.brand small{opacity:.85;font-size:13px}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.18);padding:4px;border-radius:999px}
+.tabs button{border:0;background:transparent;color:#fff;border-radius:999px;padding:7px 16px;min-height:40px;font-weight:700;font-size:14.5px}
+.tabs button[aria-selected=true]{background:var(--mus);color:#2B130D}
+.note{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 0}
+</style>
+<header class="bar">
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F4B400"/><path d="M8 18a12 9 0 0 1 24 0z" fill="#E08A1E"/><rect x="8" y="19" width="24" height="4" rx="2" fill="#5A2A16"/><rect x="7" y="23" width="26" height="3" rx="1.5" fill="#4C8C2B"/><path d="M9 27h22a3 3 0 0 1-3 4H12a3 3 0 0 1-3-4z" fill="#E08A1E"/></svg><div><b>برگرمن</b><br><small>واقعاً ذغالی · سیستم میتیک</small></div></div>
+  <nav class="tabs" role="tablist" aria-label="نماها">
+    <button role="tab" aria-selected="true" data-v="guest">مشتری سر میز</button>
+    <button role="tab" aria-selected="false" data-v="kitchen">آشپزخونه</button>
+    <button role="tab" aria-selected="false" data-v="owner">صاحب رستوران</button>
+  </nav>
+</header>
+<p class="note">دموی نمونه برای برگرمن؛ منو، قیمت‌ها و عددها نمونه‌اند و با اطلاعات واقعی شما جایگزین می‌شن</p>
+
+<style>
+.view{display:none;padding:18px max(4vw,14px) 48px}.view.on{display:block}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 400px minmax(0,1fr);gap:28px;align-items:start;max-width:1240px;margin:auto}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.side h3{font-size:26px;color:var(--red)}
+.side ol{padding:0 20px 0 0;margin:12px 0 0;color:var(--mute)}
+.side li{margin-bottom:8px}.side li.cur{color:var(--ink);font-weight:800}
+.phone{background:#111;border-radius:44px;padding:10px;box-shadow:0 40px 80px -40px rgba(60,10,0,.6);width:min(400px,100%);margin:auto}
+.scr{background:var(--bg);border-radius:36px;overflow:hidden;height:min(780px,calc(100vh - 150px));min-height:560px;display:flex;flex-direction:column;position:relative}
+@media(max-width:600px){.phone{padding:0;background:none;box-shadow:none}.scr{border-radius:20px;height:calc(100vh - 140px)}}
+.top{background:var(--red);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top b{font-family:Lalezar;font-weight:400;font-size:22px}
+.top .tbl{background:rgba(0,0,0,.2);border-radius:999px;padding:2px 12px;font-size:13px}
+.body{flex:1;overflow-y:auto;padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.btn.y{background:var(--mus);color:#2B130D}.btn.g{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.wrap{background:repeating-linear-gradient(45deg,var(--mus) 0 14px,#F7C531 14px 28px);color:#2B130D;border-radius:24px;padding:20px;text-align:center}
+.f{display:grid;gap:6px;margin-bottom:12px;font-weight:700;font-size:14.5px}
+.f input{min-height:48px;border:2px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--card);font-size:16px}
+.chk{display:flex;gap:8px;font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+.err{color:var(--red);font-size:13.5px;min-height:20px}
+</style>
+<section class="view on" id="guest">
+ <div class="stage">
+  <aside class="side"><h3>مسیر مشتری</h3><ol id="steps"><li>اسکن QR روی میز</li><li>عضویت در باشگاه و گرفتن هدیه</li><li>گفتگو با دستیار منو</li><li>سفارش مستقیم به آشپزخونه</li><li>نظر بعد از غذا</li></ol></aside>
+  <div class="phone"><div class="scr" id="scr"></div></div>
+  <aside class="side"><h3>چی اتفاق میفته</h3><p class="mute" id="why" style="color:var(--mute)"></p></aside>
+ </div>
+</section>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 12px;padding-inline:16px;scroll-snap-type:x mandatory}
+.cats button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;scroll-snap-align:start}
+.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item svg{width:76px;height:76px;border-radius:18px;background:var(--soft)}
+.item h4{margin:0;font-size:15.5px}.item p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:0 6px;margin-inline-start:4px;vertical-align:1px}
+.tag.hot{background:#FFE1DB;color:var(--red2)}.tag.lt{background:#E3F1D8;color:#2F5E17}
+.add{border:0;background:var(--red);color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:22px;font-weight:800}
+.qty{display:flex;align-items:center;gap:6px;font-weight:800}
+.qty button{border:0;background:var(--soft);border-radius:10px;width:34px;height:34px;font-size:18px}
+.dock{position:absolute;inset-inline:12px;bottom:12px;display:flex;gap:8px}
+.ai{flex:none;width:56px;min-height:56px;border-radius:18px;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.cartb{flex:1;min-height:56px;border:0;border-radius:18px;background:var(--red);color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.cartb:disabled{background:var(--line);color:var(--mute)}
+.gift{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+</style>
+
+<style>
+.chat{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;transform:translateY(100%);transition:transform .3s ease}
+.chat.open{transform:none}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.m.u{align-self:flex-start;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.pick{align-self:flex-end;width:92%;display:grid;gap:8px}
+.pick .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;grid-template-columns:56px minmax(0,1fr) auto}
+.pick svg{width:56px;height:56px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13.5px;min-height:38px}
+.ask{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line)}
+.ask input{flex:1;min-height:48px;border:2px solid var(--line);border-radius:16px;padding:0 14px;background:var(--card);font-size:16px}
+.ask button{border:0;background:var(--red);color:#fff;border-radius:16px;min-width:56px;font-weight:800}
+.dots::after{content:"…";animation:d 1s infinite}@keyframes d{50%{opacity:.2}}
+</style>
+
+<style>
+.track{display:grid;gap:0;margin:16px 0}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding-bottom:16px;position:relative}
+.st i{width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--mute)}
+.st.done i{background:var(--pick);color:#fff}.st.now i{background:var(--mus);color:#2B130D;animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.12)}}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:14px 0}
+.stars button{border:0;background:none;font-size:40px;line-height:1;color:var(--line);min-width:44px}
+.stars button.on{color:var(--mus)}
+</style>
+
+<style>
+.board{max-width:1240px;margin:auto}
+.board h2{font-size:clamp(28px,4vw,40px);color:var(--red)}
+.sub{color:var(--mute);margin:6px 0 18px}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.rail{grid-template-columns:minmax(0,1fr)}}
+.floor{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.floor h3{font-size:24px;margin-bottom:10px}
+.tk{background:#FFFDF4;color:#2B130D;border-radius:4px 4px 14px 14px;padding:12px 14px 14px;margin-bottom:10px;box-shadow:0 8px 18px -12px rgba(0,0,0,.5);border-top:8px solid var(--mus);position:relative}
+.tk.new{border-top-color:var(--red);animation:in .5s ease}
+@keyframes in{from{transform:translateY(-12px);opacity:0}}
+.tk header{display:flex;justify-content:space-between;font-weight:800}
+.tk ul{margin:8px 0;padding:0 18px 0 0;font-size:14.5px}
+.tk .t{font-size:13px;color:#7A5B4F}
+.tk button{border:0;background:var(--pick);color:#fff;border-radius:10px;min-height:40px;width:100%;font-weight:800}
+</style>
+<section class="view" id="kitchen"><div class="board">
+  <h2>صفحه‌ی آشپزخونه</h2>
+  <p class="sub">هر سفارش با شماره‌ی میز و طبقه میاد؛ گارسون دیگه لازم نیست بین سه طبقه بدوه</p>
+  <div class="rail" id="rail"></div>
+</div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.kpi b{display:block;font-family:Lalezar;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.kpi span{font-size:13.5px;color:var(--mute)}.kpi em{font-style:normal;color:var(--pick);font-weight:800;font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.hours{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:12px}
+.hours div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;color:var(--mute)}
+.hours i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--mus)}
+.hours .slow i{background:var(--red)}
+.auto{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.auto p{margin:0;font-size:13px;color:var(--mute)}
+.sw{position:relative;width:50px;height:30px;flex:none;appearance:none;background:var(--line);border-radius:999px;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:right .2s}
+.sw:checked{background:var(--pick)}.sw:checked::after{right:23px}
+.sms{background:var(--soft);border-radius:16px;padding:12px;font-size:14.5px;margin:10px 0;white-space:pre-wrap}
+.rev{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rev b{color:var(--mus)}
+</style>
+<section class="view" id="owner"><div class="board">
+  <h2>پنل برگرمن: این هفته</h2>
+  <p class="sub">هر شنبه همین خلاصه توی بله یا تلگرام برای شما میاد</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="card">
+      <h3 style="font-size:24px">ساعت‌های خلوت رو پر کنید</h3>
+      <p style="color:var(--mute);margin:4px 0 0;font-size:14px">میانگین مشتری در هر ساعت، شنبه تا چهارشنبه. قرمزها خلوت‌ترن.</p>
+      <div class="hours" id="hours"></div>
+      <div class="sms" id="smsText">برگرمن: امروز تا ساعت ۷ عصر، برگر دوم نیم‌بها 🔥
+مخصوص اعضای باشگاه · کد: BM2</div>
+      <button class="btn" id="blast">ارسال به اعضا (شنبه ساعت ۱۵:۳۰)</button>
+      <p class="err" id="blastMsg" style="color:var(--pick);margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:24px">پیامک‌های خودکار</h3>
+      <div id="autos"></div>
+      <h3 style="font-size:24px;margin-top:18px">آخرین نظرها</h3>
+      <div id="revs"></div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s), fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=n=>fa(n.toLocaleString('en-US').replace(/,/g,'٬'))+' هزار';
+/* sample menu */
+const M=[
+ {id:'b1',c:'برگر ذغالی',n:'کلاسیک ذغالی',d:'گوشت ۱۸۰ گرمی روی ذغال، چدار، کاهو، گوجه، سس مخصوص',p:380,k:'burger'},
+ {id:'b2',c:'برگر ذغالی',n:'چیزبرگر قارچ',d:'گوشت ذغالی، قارچ تفت‌داده، پنیر گودا، سس قارچ خامه‌ای',p:450,k:'burger'},
+ {id:'b3',c:'برگر ذغالی',n:'دبل اسموکی',d:'دو لایه گوشت ذغالی، ژامبون بوقلمون دودی، سس باربیکیو، پیاز کاراملی',p:590,k:'burger',big:1},
+ {id:'b4',c:'برگر ذغالی',n:'برگر آتیش',d:'گوشت ذغالی، هالاپینو، پنیر پپرجک، سس چیلی',p:470,k:'burger',hot:1},
+ {id:'c1',c:'مرغ',n:'چیکن برگر کرانچی',d:'سینه‌ی مرغ سوخاری ترد، کلم، سس سیر',p:390,k:'chicken'},
+ {id:'c2',c:'مرغ',n:'چیکن گریل ذغالی',d:'سینه‌ی مرغ گریل روی ذغال، سس ماست و نعناع، نان سبوس‌دار',p:360,k:'chicken',lt:1},
+ {id:'c3',c:'مرغ',n:'چیکن آتیشی',d:'مرغ سوخاری با ادویه‌ی تند، سس سریراچا',p:410,k:'chicken',hot:1},
+ {id:'p1',c:'پاستا',n:'پاستا چیکن آلفردو',d:'پنه، مرغ گریل، سس آلفردو، پارمزان',p:420,k:'pasta'},
+ {id:'s1',c:'پیش‌غذا',n:'سیب‌زمینی سرخ‌کرده',d:'سیب‌زمینی ترد با نمک دودی',p:140,k:'fries',lt:1},
+ {id:'s2',c:'پیش‌غذا',n:'سیب‌زمینی ویژه',d:'با پنیر گودا، قارچ و سس مخصوص',p:230,k:'fries'},
+ {id:'s3',c:'پیش‌غذا',n:'پیاز سوخاری',d:'حلقه‌های پیاز ترد با سس رنچ',p:160,k:'fries'},
+ {id:'d1',c:'نوشیدنی',n:'نوشابه',d:'قوطی، سرد',p:45,k:'drink'},
+ {id:'d2',c:'نوشیدنی',n:'لیموناد نعناع',d:'تازه، با یخ',p:95,k:'drink',lt:1},
+ {id:'d3',c:'نوشیدنی',n:'میلک‌شیک وانیل',d:'بستنی وانیلی و شیر',p:180,k:'drink'}];
+const byId=Object.fromEntries(M.map(x=>[x.id,x]));
+const ART={
+ burger:`<path d="M14 40a26 18 0 0 1 52 0z" fill="#E59A2F"/><circle cx="30" cy="30" r="1.6" fill="#FFF3C4"/><circle cx="42" cy="27" r="1.6" fill="#FFF3C4"/><circle cx="52" cy="32" r="1.6" fill="#FFF3C4"/><rect x="12" y="41" width="56" height="5" rx="2.5" fill="#4C8C2B"/><path d="M13 47h54l-4 5H17z" fill="#F4B400"/><rect x="13" y="52" width="54" height="8" rx="4" fill="#5A2A16"/><path d="M15 61h50a5 5 0 0 1-5 6H20a5 5 0 0 1-5-6z" fill="#E59A2F"/>`,
+ chicken:`<path d="M16 44c0-12 10-20 24-20s24 8 24 20z" fill="#E8A23A"/><rect x="14" y="44" width="52" height="7" rx="3" fill="#F6D58A"/><path d="M18 51h44l-3 4H21z" fill="#8BC34A"/><path d="M16 56h48a5 5 0 0 1-5 7H21a5 5 0 0 1-5-7z" fill="#E59A2F"/><path d="M28 34l4 3 5-4 5 4 5-3 4 4" stroke="#C47A1E" stroke-width="2" fill="none"/>`,
+ pasta:`<ellipse cx="40" cy="48" rx="28" ry="10" fill="#F2F2F2"/><path d="M14 46h52a26 16 0 0 1-52 0z" fill="#fff" stroke="#E0D4C0"/><path d="M22 44c6-10 30-10 36 0z" fill="#F6E3A8"/><path d="M26 42q6-6 12 0t12 0" stroke="#E2C46D" stroke-width="3" fill="none"/><circle cx="34" cy="38" r="3" fill="#C9874A"/><circle cx="47" cy="39" r="3" fill="#C9874A"/>`,
+ fries:`<path d="M26 26l2 22M32 22l1 26M38 20v28M44 22l-1 26M50 26l-2 22" stroke="#F4B400" stroke-width="5" stroke-linecap="round"/><path d="M22 40h36l-4 26H26z" fill="#C8261B"/><path d="M22 40h36l-1 6H23z" fill="#9E1A12"/><circle cx="40" cy="54" r="5" fill="#F4B400"/>`,
+ drink:`<path d="M27 26h26l-3 40H30z" fill="#C8261B"/><rect x="25" y="22" width="30" height="6" rx="3" fill="#F4B400"/><path d="M44 22l6-10" stroke="#2B130D" stroke-width="3" stroke-linecap="round"/><path d="M29 38h22" stroke="#fff" stroke-width="3" opacity=".6"/>`};
+const art=k=>`<svg viewBox="0 0 80 80" aria-hidden="true">${ART[k]}</svg>`;
+const S={step:0,member:null,cart:{},cat:'همه',orders:[],rating:0,table:'۷',floor:'۲'};
+const WHY=['مشتری با دوربین گوشی QR روی میز رو اسکن می‌کنه. قبل از منو، یه پیشنهاد ساده می‌بینه.','اسم و شماره‌اش وارد لیست مشتری برگرمن میشه. از این به بعد بدون الگوریتم اینستاگرام بهش دسترسی دارید.','منو طولانیه؛ مشتری فقط می‌پرسه. دستیار فقط از روی منوی خود برگرمن جواب میده.','سفارش با شماره‌ی میز و طبقه مستقیم روی صفحه‌ی آشپزخونه میره. تب «آشپزخونه» رو ببینید.','نظر خوب به گوگل‌مپ و نشان هدایت میشه؛ نظر بد فقط به خود شما می‌رسه.'];
+const scr=$('#scr');
+const setStep=i=>{S.step=i;document.querySelectorAll('#steps li').forEach((l,j)=>l.classList.toggle('cur',j===i));$('#why').textContent=WHY[i]||''};
+const cartN=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartT=()=>Object.entries(S.cart).reduce((a,[k,q])=>a+byId[k].p*q,0);
+const top=t=>`<div class="top"><b>${t}</b><span class="tbl">میز ${S.table} · طبقه ${S.floor}</span></div>`;
+
+function welcome(){setStep(0);scr.innerHTML=top('برگرمن')+`<div class="body">
+  <div class="wrap"><div class="shout" style="font-size:34px">عضو باشگاه برگرمن شو</div><p style="margin:8px 0 14px;font-weight:700">نوشابه‌ی امروزت مهمون ما 🥤<br>و برای تولدت یه هدیه‌ی ویژه</p>${art('burger').replace('<svg','<svg style="width:120px;height:120px"')}</div>
+  <div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="j">عضو می‌شم</button><button class="btn g" id="sk">فقط منو رو ببینم</button></div></div>`;
+ $('#j').onclick=join;$('#sk').onclick=menu}
+
+function join(){setStep(1);scr.innerHTML=top('عضویت')+`<div class="body"><form id="jf" novalidate>
+  <label class="f">اسم شما<input id="nm" autocomplete="name" value="مریم"></label>
+  <label class="f">شماره موبایل<input id="ph" inputmode="tel" dir="ltr" placeholder="09123456789"></label>
+  <label class="f">تاریخ تولد (اختیاری)<input id="bd" placeholder="مثلاً ۱۵ اسفند"></label>
+  <label class="chk"><input type="checkbox" id="ok" checked>پیام‌های برگرمن (هدیه‌ها و پیشنهادها) برام پیامک بشه. هر وقت بخوام لغو می‌کنم.</label>
+  <p class="err" id="er"></p><button class="btn">دریافت کد تأیید</button></form></div>`;
+ $('#jf').onsubmit=e=>{e.preventDefault();const p=$('#ph').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+  if(!$('#nm').value.trim())return $('#er').textContent='اسمتون رو بنویسید';
+  if(!/^09\d{9}$/.test(p))return $('#er').textContent='شماره باید ۱۱ رقم باشه و با ۰۹ شروع بشه';
+  otp($('#nm').value.trim(),p)}}
+
+function otp(name,phone){scr.innerHTML=top('کد تأیید')+`<div class="body">
+  <div class="card" style="margin-bottom:14px;font-size:14px"><b>پیامک</b> · برگرمن<br>کد تأیید شما: <b class="n" style="font-size:18px">۴۸۲۱</b></div>
+  <label class="f">کد ۴ رقمی که پیامک شد<input id="cd" inputmode="numeric" dir="ltr" maxlength="4" placeholder="۴۸۲۱"></label>
+  <p class="err" id="er"></p><button class="btn" id="v">تأیید</button></div>`;
+ $('#v').onclick=()=>{const c=$('#cd').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));if(c!=='4821')return $('#er').textContent='کد درست نیست؛ برای دمو ۴۸۲۱ رو بزنید';
+  S.member={name,phone,code:'BM-4821'};members++;renderOwner();
+  scr.innerHTML=top('خوش اومدی')+`<div class="body" style="text-align:center"><div class="wrap"><div class="shout" style="font-size:30px">${esc(name)} جان، عضو شدی!</div><p style="font-weight:700;margin:10px 0">نوشابه‌ات مهمون ماست. این کد رو به گارسون نشون بده:</p><div class="shout n" style="font-size:38px;background:#fff;border-radius:14px;padding:6px">BM-4821</div><p style="font-size:13px;margin:10px 0 0">برای دفعه‌ی بعد هم یه پیش‌غذای رایگان داری؛ ۱۴ روز اعتبار</p></div><div style="margin-top:16px"><button class="btn" id="go">بریم سراغ منو</button></div></div>`;
+  $('#go').onclick=menu}}
+
+function menu(){setStep(2);const cats=['همه',...new Set(M.map(x=>x.c))];
+ const list=M.filter(x=>S.cat==='همه'||x.c===S.cat);
+ scr.innerHTML=top('منوی برگرمن')+`<div class="body" style="padding-bottom:90px">
+  ${S.member?`<div class="gift">🎁<div><b>${esc(S.member.name)}</b>، نوشابه‌ی امروز مهمون ماست. کد: <b class="n">BM-4821</b></div></div>`:''}
+  <div class="cats">${cats.map(c=>`<button class="${c===S.cat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>
+  ${list.map(row).join('')}</div>
+  <div class="dock"><button class="ai" id="ai" aria-label="از دستیار منو بپرسید"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></button>
+  <button class="cartb" id="cb" ${cartN()?'':'disabled'}><span>سفارش (${fa(cartN())})</span><span class="n">${T(cartT())} تومان</span></button></div>`+chatShell();
+ scr.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;menu()});
+ bindAdds(scr);$('#ai').onclick=openChat;$('#cb').onclick=cart;wireChat()}
+function row(x){const q=S.cart[x.id]||0;return `<div class="item">${art(x.k)}<div><h4>${x.n}${x.hot?'<span class="tag hot">تند</span>':''}${x.lt?'<span class="tag lt">سبک</span>':''}</h4><p>${x.d}</p><b class="n" style="font-size:14px">${T(x.p)} تومان</b></div>
+ ${q?`<div class="qty"><button data-m="${x.id}" aria-label="کم کردن">−</button><span class="n">${fa(q)}</span><button data-a="${x.id}" aria-label="اضافه کردن">+</button></div>`:`<button class="add" data-a="${x.id}" aria-label="افزودن ${x.n}">+</button>`}</div>`}
+function bindAdds(root,after=refresh){root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.cart[b.dataset.a]=(S.cart[b.dataset.a]||0)+1;after()});
+ root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;S.cart[k]--;if(!S.cart[k])delete S.cart[k];after()})}
+function refresh(){const open=$('#chat')?.classList.contains('open');const keep=$('#msgs')?.innerHTML;menu();if(open){$('#chat').classList.add('open');$('#msgs').innerHTML=keep;bindAdds($('#msgs'))}}
+
+/* AI chat */
+let hist=[];
+function chatShell(){return `<div class="chat" id="chat" aria-label="دستیار منو"><div class="top"><b>دستیار منوی برگرمن</b><button id="cx" style="border:0;background:rgba(0,0,0,.2);color:#fff;border-radius:999px;min-height:36px;padding:0 14px">بستن</button></div>
+ <div class="msgs" id="msgs"><div class="m a">سلام${S.member?' '+esc(S.member.name)+' جان':''} 👋 هر سؤالی درباره‌ی منو دارید بپرسید؛ مثلاً «یه چیز تند می‌خوام» یا «سبک و زیر ۴۰۰ تومن».</div></div>
+ <div class="chips">${['یه چیز تند می‌خوام','سبک و زیر ۴۰۰ تومن','چیکن چی دارین؟','برای دو نفر چی پیشنهاد میدی؟','چیزبرگر قارچ چی داره؟'].map(c=>`<button>${c}</button>`).join('')}</div>
+ <form class="ask" id="askf"><input id="q" placeholder="از منو بپرسید…" autocomplete="off"><button>بفرست</button></form></div>`}
+function openChat(){$('#chat').classList.add('open');setTimeout(()=>$('#q').focus(),300)}
+function wireChat(){$('#cx').onclick=()=>$('#chat').classList.remove('open');
+ scr.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+ $('#askf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v){$('#q').value='';ask(v)}}}
+function say(cls,txt){const d=document.createElement('div');d.className='m '+cls;d.textContent=txt;$('#msgs').append(d);d.scrollIntoView({block:'end'});return d}
+function showItems(ids){ids=ids.filter(i=>byId[i]).slice(0,4);if(!ids.length)return;const w=document.createElement('div');w.className='pick';w.innerHTML=ids.map(i=>row(byId[i])).join('');$('#msgs').append(w);bindAdds(w);w.scrollIntoView({block:'end'})}
+let sampleP;const getS=()=>{if(sampleP===undefined){try{sampleP=window.claude?.use?window.claude.use('sample'):null}catch(e){sampleP=null}}return sampleP};
+const SYS=`تو دستیار منوی رستوران «برگرمن» در قم هستی. فقط فارسی محاوره‌ای مودبانه با «شما» جواب بده، حداکثر ۳ جمله‌ی کوتاه. فقط از این منو پیشنهاد بده و هیچ غذایی خارج از آن نساز. قیمت‌ها به هزار تومان است. اگر سؤال ربطی به منو ندارد یا جوابش در منو نیست، بگو «اینو از همکارمون بپرسید».
+منو: ${JSON.stringify(M.map(({id,c,n,d,p,hot,lt,big})=>({id,c,n,d,p,tond:!!hot,sabok:!!lt,big:!!big})))}
+خروجی فقط یک JSON: {"reply":"متن","ids":["شناسه‌ی غذاهای پیشنهادی، حداکثر ۳"]}`;
+function local(q){const has=(...w)=>w.some(x=>q.includes(x));let ids=[],r='';
+ const num=+(q.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).match(/\d{2,3}/)||[0])[0];
+ if(has('تند','آتیش','هات'))ids=M.filter(x=>x.hot).map(x=>x.id),r='تندترین‌های ما اینان؛ برگر آتیش با هالاپینو حسابی تنده 🌶️';
+ else if(has('سبک','رژیم','کم'))ids=M.filter(x=>x.lt&&(!num||x.p<=num)).map(x=>x.id),r='برای یه وعده‌ی سبک، چیکن گریل ذغالی بهترین انتخابه؛ با یه لیموناد عالی میشه.';
+ else if(has('چیکن','مرغ'))ids=M.filter(x=>x.c==='مرغ').map(x=>x.id),r='سه مدل مرغ داریم؛ اگه سبک می‌خواید گریل، اگه ترد می‌خواید کرانچی.';
+ else if(has('دو نفر','دونفر','دوتایی'))ids=['b3','b2','s2'],r='برای دو نفر: یه دبل اسموکی، یه چیزبرگر قارچ و یه سیب‌زمینی ویژه وسط میز.';
+ else if(has('قارچ'))ids=['b2'],r='چیزبرگر قارچ: گوشت ذغالی، قارچ تفت‌داده، پنیر گودا و سس قارچ خامه‌ای.';
+ else if(has('پاستا'))ids=['p1'],r='پاستا چیکن آلفردو داریم؛ پنه با مرغ گریل و سس آلفردو.';
+ else if(num)ids=M.filter(x=>x.p<=num&&x.c!=='نوشیدنی').sort((a,b)=>b.p-a.p).slice(0,3).map(x=>x.id),r='این‌ها توی بودجه‌ی شما هستن:';
+ else ids=['b1','b2','s1'],r='پرطرفدارهای ما کلاسیک ذغالی و چیزبرگر قارچه؛ با یه سیب‌زمینی کنارش.';
+ return {reply:r,ids:ids.slice(0,3)}}
+async function ask(q){say('u',q);const w=say('a','');w.classList.add('dots');let out=null;
+ const sp=getS();const sample=sp?await Promise.race([sp,new Promise(r=>setTimeout(()=>r(null),1500))]):null;
+ if(sample){try{const msgs=[{role:'user',content:SYS+'\n\nگفتگو تا اینجا:\n'+hist.slice(-6).join('\n')+'\nمشتری: '+q}];
+   const res=await sample(msgs,{modelTier:'quick',cache:false});const m=(res.text||'').match(/\{[\s\S]*\}/);out=m?JSON.parse(m[0]):null}catch(e){out=null}}
+ if(!out||!out.reply)out=local(q);
+ w.classList.remove('dots');w.textContent=out.reply;hist.push('مشتری: '+q,'دستیار: '+out.reply);showItems(out.ids||[])}
+
+/* cart + order */
+function cart(){setStep(3);$('#chat')?.classList.remove('open');
+ scr.innerHTML=top('سفارش شما')+`<div class="body">${Object.keys(S.cart).map(k=>row(byId[k])).join('')}
+ <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;font-weight:800"><span>جمع</span><span class="n">${T(cartT())} تومان</span></div>
+ ${S.member?'<p style="font-size:13.5px;color:var(--pick);font-weight:700">🎁 نوشابه‌ی هدیه‌ی باشگاه روی سفارش شما اعمال میشه</p>':''}
+ <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" id="send" ${cartN()?'':'disabled'}>ارسال به آشپزخونه</button><button class="btn g" id="back">برگشت به منو</button></div></div>`;
+ bindAdds(scr,cart);
+ $('#back').onclick=menu;$('#send').onclick=placeOrder}
+let oid=27;
+function placeOrder(){const o={id:++oid,table:S.table,floor:S.floor,items:Object.entries(S.cart).map(([k,q])=>[byId[k].n,q]),t:Date.now(),mine:1};S.orders.unshift(o);KO.unshift(o);renderRail();S.cart={};
+ scr.innerHTML=top('سفارش ثبت شد')+`<div class="body"><div class="wrap"><div class="shout" style="font-size:28px">سفارش #${fa(o.id)} رسید آشپزخونه</div><p style="margin:6px 0 0;font-weight:700">میز ${S.table} · طبقه ${S.floor}</p></div>
+ <div class="track" id="trk"></div><p style="font-size:13px;color:var(--mute)">برای دمو، از تب «آشپزخونه» دکمه‌ی «آماده شد» رو بزنید.</p><button class="btn y" id="ate">غذا رو خوردم 😋</button></div>`;
+ track(1);$('#ate').onclick=review}
+function track(s){const L=['ثبت شد','روی ذغال','تو راه میز'];const t=$('#trk');if(!t)return;t.innerHTML=L.map((l,i)=>`<div class="st ${i<s?'done':i===s?'now':''}"><i>${i<s?'✓':fa(i+1)}</i><div><b>${l}</b></div></div>`).join('')}
+
+function review(){setStep(4);S.rating=0;scr.innerHTML=top('چطور بود؟')+`<div class="body" style="text-align:center"><h3 style="font-size:28px;margin-top:10px">غذا چطور بود${S.member?'، '+esc(S.member.name)+' جان':''}؟</h3>
+ <div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${fa(i)} ستاره">★</button>`).join('')}</div><div id="after"></div></div>`;
+ scr.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.rating=+b.dataset.s;scr.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',+x.dataset.s<=S.rating));
+  $('#after').innerHTML=S.rating>=4?`<p style="font-weight:700">ممنون! خوشحال می‌شیم همین رو توی گوگل‌مپ هم بنویسید؛ کمک بزرگیه 🙏</p><a class="btn" href="https://maps.google.com" target="_blank" rel="noopener">نوشتن نظر در گوگل‌مپ</a><button class="btn g" id="fin" style="margin-top:10px">تموم</button>`
+  :`<p style="font-weight:700">متأسفیم که عالی نبود. بگید چی بهتر می‌شد؛ مستقیم به مدیر برگرمن میرسه، نه جای عمومی.</p><textarea id="fb" rows="3" style="width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)"></textarea><button class="btn" id="fin" style="margin-top:10px">ارسال برای مدیر</button>`;
+  $('#fin').onclick=()=>{REV.unshift([S.rating,S.rating>=4?'هدایت شد به گوگل‌مپ':(($('#fb')?.value||'').trim()||'بدون توضیح')+' (فقط برای مدیر)']);renderOwner();done()}})}
+function done(){scr.innerHTML=top('تا دفعه‌ی بعد')+`<div class="body" style="text-align:center"><div class="wrap"><div class="shout" style="font-size:28px">منتظرتیم 🍔</div><p style="font-weight:700;margin:8px 0 0">${S.member?'پیش‌غذای رایگانت تا ۱۴ روز دیگه پیش ماست.':'دفعه‌ی بعد عضو شو، نوشابه‌ات مهمون ماست.'}</p></div>
+ ${S.member?`<div class="card" style="margin-top:14px;text-align:right;font-size:14px"><b>۷ روز بعد، پیامک:</b><br>${esc(S.member.name)} جان، هنوز یه پیش‌غذای رایگان پیش برگرمن داری؛ تا ۷ روز دیگه اعتبار داره 🍟</div><div class="card" style="margin-top:10px;text-align:right;font-size:14px"><b>یه هفته قبل از تولد:</b><br>تولدت نزدیکه! یه هدیه‌ی ویژه توی برگرمن منتظرته 🎂</div>`:''}
+ <button class="btn g" id="re" style="margin-top:14px">شروع دوباره‌ی دمو</button></div>`;$('#re').onclick=()=>{S.member=null;S.cat='همه';hist=[];welcome()}}
+
+/* kitchen */
+const now=Date.now();
+const KO=[{id:24,table:'۳',floor:'۱',items:[['کلاسیک ذغالی',2],['سیب‌زمینی سرخ‌کرده',1]],t:now-9*60e3},{id:25,table:'۱۲',floor:'۳',items:[['دبل اسموکی',1],['میلک‌شیک وانیل',1]],t:now-6*60e3},{id:26,table:'۵',floor:'۲',items:[['چیکن گریل ذغالی',1],['لیموناد نعناع',2]],t:now-4*60e3},{id:27,table:'۹',floor:'۳',items:[['برگر آتیش',2],['پیاز سوخاری',1]],t:now-2*60e3}];
+function renderRail(){$('#rail').innerHTML=['۱','۲','۳'].map(f=>`<div class="floor"><h3>طبقه‌ی ${f}</h3>${KO.filter(o=>o.floor===f).map(o=>`<div class="tk ${o.mine?'new':''}"><header><span>میز ${o.table}</span><span class="n">#${fa(o.id)}</span></header><ul>${o.items.map(([n,q])=>`<li>${fa(q)} × ${esc(n)}</li>`).join('')}</ul><div class="t n" data-t="${o.t}"></div><button data-r="${o.id}">آماده شد ✓</button></div>`).join('')||'<p style="color:var(--mute)">سفارشی نیست</p>'}</div>`).join('');
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=KO.findIndex(o=>o.id==b.dataset.r);const o=KO.splice(i,1)[0];renderRail();if(o?.mine)track(2)});tick()}
+function tick(){document.querySelectorAll('[data-t]').forEach(e=>{const m=Math.floor((Date.now()-e.dataset.t)/60e3);e.textContent=m<1?'همین الان':fa(m)+' دقیقه پیش'})}
+setInterval(tick,20e3);
+
+/* owner */
+let members=1284;const REV=[[5,'هدایت شد به گوگل‌مپ'],[2,'سیب‌زمینی سرد بود (فقط برای مدیر)'],[5,'هدایت شد به گوگل‌مپ']];
+const H=[[12,9],[13,16],[14,13],[15,4],[16,3],[17,5],[18,10],[19,15],[20,19],[21,21],[22,17],[23,11],[24,6]];
+const AU=[['تولد','یه هفته قبل از تولد: «یه هدیه‌ی ویژه منتظرته»',1],['انقضای هدیه','۷ روز قبل از تموم شدن کد پیش‌غذا',1],['دلمون تنگ شده','۳ هفته نیومده: «یه نوشابه روی حساب ما»',1],['بعد از غذا','نظرسنجی و هدایت به گوگل‌مپ',1]];
+function renderOwner(){$('#kpis').innerHTML=[[fa(members.toLocaleString('en-US').replace(/,/g,'٬')),'عضو باشگاه','+'+fa(S.member?119:118)+' این هفته'],['۴۶','برگشتی با پیامک','از ۳۱۲ پیامک'],['۴٫۶','امتیاز گوگل‌مپ','قبلاً ۴٫۱'],['۲۷','نظر ۵ ستاره‌ی جدید','این ماه']].map(([b,s,e])=>`<div class="kpi"><b class="n">${b}</b><span>${s}</span><br><em>${e}</em></div>`).join('');
+ const mx=Math.max(...H.map(h=>h[1]));$('#hours').innerHTML=H.map(([h,v])=>`<div class="${v<=5?'slow':''}"><i style="height:${v/mx*100}%"></i><span class="n">${fa(h%24||24)}</span></div>`).join('');
+ $('#autos').innerHTML=AU.map(([t,d,on],i)=>`<div class="auto"><div><b>${t}</b><p>${d}</p></div><input type="checkbox" class="sw" ${on?'checked':''} aria-label="${t}" data-i="${i}"></div>`).join('');
+ document.querySelectorAll('#autos .sw').forEach(c=>c.onchange=()=>AU[c.dataset.i][2]=c.checked?1:0);
+ $('#revs').innerHTML=REV.slice(0,4).map(([s,t])=>`<div class="rev"><b>${'★'.repeat(s)}</b>${'☆'.repeat(5-s)} · ${esc(t)}</div>`).join('')}
+$('#blast').onclick=()=>{const n=Math.round(members*0.22);$('#blastMsg').textContent=`زمان‌بندی شد: ${fa(n)} عضوی که معمولاً عصرها میان، شنبه ۱۵:۳۰ پیامک می‌گیرن.`;$('#blast').disabled=true};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));if(b.dataset.v==='kitchen')tick()});
+renderRail();renderOwner();welcome();
+}
+</script>
+</body>
+</html>
