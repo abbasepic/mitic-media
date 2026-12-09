@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
         messages: [{ role: 'system', content: SYS }, { role: 'user', content: (hist.length ? 'گفتگو تا اینجا:\n' + hist.join('\n') + '\n\n' : '') + 'مشتری: ' + q }] })
     });
     const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'gateway', status: r.status });
+    if (!r.ok) return res.status(502).json({ error: 'gateway', status: r.status, detail: String(j?.error?.message || j?.error?.type || '').slice(0, 200) });
     const txt = j.choices?.[0]?.message?.content || '';
     const m = txt.match(/\{[\s\S]*\}/);
     let out = null; try { out = m ? JSON.parse(m[0]) : null } catch {}
