@@ -283,53 +283,40 @@ const S4: React.FC<P> = ({ s }) => {
       <div style={abs({ left: 0, top: (1 - inK) * 300 })}>
         <Phone x={px} y={py} w={272} h={560} rot={rot}>
           <div style={{ padding: '44px 14px', direction: 'rtl', fontFamily: FONT, color: '#fff' }}>
-            <div style={{ fontWeight: 900, fontSize: 22, marginBottom: 12 }}>کیف پول</div>
+            <div style={{ fontWeight: 900, fontSize: 22, marginBottom: 12 }}>کارت مهر من</div>
             <StampCard w={252} filled={filled} />
           </div>
         </Phone>
       </div>
-      <Pill text="بدون اپ" x={470} y={392} k={pop(s, 13.9)} />
       <Pill text="هیچ‌وقت گم نمی‌شه" x={430} y={470} k={pop(s, 14.7)} />
       <Badge n="۱" x={100} y={403} k={pop(s, 9.0)} r={60} />
     </>
   );
 };
 
-// 16.0 – 20.4 : TWO — storefront, she walks by, geofence ring, phone notification 8:05
+// 16.0 – 20.4 : TWO — hasn't come for two weeks → automatic SMS
 const S5: React.FC<P> = ({ s }) => {
-  const wx = K(s, [[16.0, 780], [17.0, 550], [20.4, 500]], easeOut);
-  const ring = easeOut((s - 16.9) / 0.5);
+  const cal = easeOut((s - 16.1) / 0.45);
+  const days = Math.max(1, Math.min(14, Math.floor(1 + (s - 16.6) / 0.07)));
   const ph = easeOut((s - 17.4) / 0.45);
   return (
     <>
-      <div style={abs({ inset: 0, background: '#F3D8A6' })} />
-      <div style={abs({ left: 0, top: 110, width: 720, height: 1280 })}>
-      {Array.from({ length: 6 }).map((_, c) => <div key={c} style={abs({ left: -20 + c * 130, top: -80, width: 82, height: 130, background: 'linear-gradient(160deg,#6FB6E6,#2F6FB0)', border: '7px solid #FFF8EC', boxSizing: 'border-box' })} />)}
-      <div style={abs({ left: 0, top: 230, width: 720, height: 70, background: GREEN, borderTop: '5px solid #FFF8EC', borderBottom: '5px solid #FFF8EC', color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 40, textAlign: 'center', lineHeight: '60px', direction: 'rtl' })}><span style={{ color: GOLDL }}>☕</span> کافه دونه</div>
-      <div style={abs({ left: 0, top: 300, width: 720, height: 40, background: `repeating-linear-gradient(90deg, ${GREEN2} 0 40px, #FFF8EC 40px 80px)`, borderRadius: '0 0 16px 16px' })} />
-      <div style={abs({ left: 30, top: 360, width: 660, height: 420, background: 'linear-gradient(180deg,#F6C46E,#E89A3C)', border: '10px solid #FFF8EC', boxSizing: 'border-box' })}>
-        <div style={abs({ left: 300, top: 0, width: 10, height: 420, background: '#FFF8EC' })} />
-        <div style={abs({ left: 0, top: 250, width: 300, height: 160, background: '#B96A2C' })} />
-      </div>
-      <Person x={150} y={660} h={260} i={21} shirt={GREEN2} />
-      <div style={abs({ left: 420, top: 420, width: 110, height: 140, background: '#fff', borderRadius: 8, padding: 10, boxSizing: 'border-box' })}><QRBlock size={90} seed={8} /></div>
-      <div style={abs({ left: 0, top: 780, width: 720, height: 160, background: '#E6E2DA' })} />
-      <div style={abs({ left: 0, top: 940, width: 720, height: 340, background: '#7C7F86' })} />
-      {Array.from({ length: 8 }).map((_, i) => <div key={i} style={abs({ left: -30 + i * 110, top: 1150, width: 60, height: 10, background: '#F4F4F0' })} />)}
-      <svg style={abs({ left: 0, top: 0 })} width={720} height={1280}>
-        <ellipse cx={wx} cy={875} rx={190 * ring} ry={46 * ring} fill="none" stroke={GOLD} strokeWidth={5} opacity={ring > 0 ? 1 : 0} />
-      </svg>
-      <Person x={wx} y={875} h={330} i={33} shirt="#E85C9A" phone walk={s < 17.0 ? s : 0} />
+      <div style={abs({ inset: 0, background: 'radial-gradient(circle at 50% 30%, #F8E3BC 0%, #F3D8A6 60%, #E9C48C 100%)' })} />
+      <div style={abs({ left: 110, top: 250 + (1 - cal) * -400, width: 500, height: 420, background: '#FFF8EC', borderRadius: 34, boxShadow: '0 30px 60px -30px rgba(0,0,0,.45)', overflow: 'hidden', direction: 'rtl', fontFamily: FONT, opacity: clamp(cal * 2) })}>
+        <div style={abs({ left: 0, top: 0, width: 500, height: 96, background: GREEN, color: '#fff', fontWeight: 900, fontSize: 34, textAlign: 'center', lineHeight: '96px' })}>آخرین بار اومده</div>
+        <div style={abs({ left: 0, top: 120, width: 500, textAlign: 'center', fontFamily: NUM, fontWeight: 900, fontSize: 170, lineHeight: 1, color: '#3A2418' })}>{days.toLocaleString('fa-IR')}</div>
+        <div style={abs({ left: 0, top: 300, width: 500, textAlign: 'center', fontWeight: 800, fontSize: 40, color: '#3A2418' })}>روز پیش</div>
+        <div style={abs({ left: 0, top: 360, width: 500, textAlign: 'center', fontWeight: 700, fontSize: 22, color: '#B96A2C', opacity: clamp((s - 17.6) / 0.3) })}>مریم · مشتری ثابت</div>
       </div>
       <div style={abs({ left: 0, top: (1 - ph) * 900 })}>
-        <Phone x={190} y={390} w={350} h={720} rot={3} screen="linear-gradient(180deg,#2D5BB8,#1D3D86)">
+        <Phone x={190} y={600} w={350} h={680} rot={3} screen="linear-gradient(180deg,#2D5BB8,#1D3D86)">
           <div style={{ direction: 'rtl', fontFamily: FONT, color: '#fff', textAlign: 'center' }}>
             <div style={{ marginTop: 56, fontSize: 18, fontWeight: 700, opacity: 0.9 }}>چهارشنبه، ۱۹ آذر</div>
             <div style={{ fontFamily: NUM, fontSize: 84, fontWeight: 800, lineHeight: 1 }}>۸:۰۵</div>
             <div style={{ margin: '24px 14px 0', opacity: clamp((s - 18.1) / 0.3), transform: `translateY(${(1 - easeOut((s - 18.1) / 0.35)) * -30}px)`, background: 'rgba(255,255,255,.95)', borderRadius: 16, padding: '10px 14px', color: '#1A1A1A', textAlign: 'right' }}>
-              <div style={{ fontSize: 13, opacity: 0.65, display: 'flex', gap: 6 }}><span style={{ background: GOLD, borderRadius: 4, padding: '0 4px' }}>☕</span>کافه دونه<span style={{ flex: 1 }} />الان</div>
-              <div style={{ fontWeight: 900, fontSize: 24, margin: '4px 0 2px' }}>یه قهوه بزنیم؟ ☕</div>
-              <div style={{ fontSize: 14, opacity: 0.6 }}>درست کنار کافه‌ای!</div>
+              <div style={{ fontSize: 13, opacity: 0.65, display: 'flex', gap: 6 }}><span style={{ background: GOLD, borderRadius: 4, padding: '0 4px' }}>✉️</span>پیامک · کافه دونه<span style={{ flex: 1 }} />الان</div>
+              <div style={{ fontWeight: 900, fontSize: 23, margin: '4px 0 2px' }}>مریم جان، دلمون تنگ شده ☕</div>
+              <div style={{ fontSize: 15, opacity: 0.7 }}>یه قهوه بزنیم؟ یه مهر هدیه روی کارتت گذاشتیم</div>
             </div>
           </div>
         </Phone>
@@ -363,7 +350,7 @@ const S6: React.FC<P> = ({ s }) => {
             <div style={{ marginTop: 52, fontSize: 17, fontWeight: 700, opacity: 0.9 }}>چهارشنبه، ۱۹ آذر</div>
             <div style={{ fontFamily: NUM, fontSize: 80, fontWeight: 800, lineHeight: 1 }}>۹:۰۰</div>
             <div style={{ margin: '22px 12px 0', opacity: clamp((s - 23.5) / 0.3), transform: `translateY(${(1 - easeOut((s - 23.5) / 0.35)) * -30}px)`, background: 'rgba(255,255,255,.95)', borderRadius: 16, padding: '10px 12px', color: '#1A1A1A', textAlign: 'right' }}>
-              <div style={{ fontSize: 13, opacity: 0.65, display: 'flex', gap: 6 }}><span style={{ background: GOLD, borderRadius: 4, padding: '0 4px' }}>☕</span>کافه دونه<span style={{ flex: 1 }} />الان</div>
+              <div style={{ fontSize: 13, opacity: 0.65, display: 'flex', gap: 6 }}><span style={{ background: GOLD, borderRadius: 4, padding: '0 4px' }}>✉️</span>پیامک · کافه دونه<span style={{ flex: 1 }} />الان</div>
               <div style={{ fontWeight: 900, fontSize: 22, margin: '4px 0 2px' }}>امروز قهوه‌ت مهمون ما 🎂</div>
               <div style={{ fontSize: 14, opacity: 0.6 }}>تولدت مبارک، سارا!</div>
             </div>
