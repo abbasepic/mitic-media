@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پروپوزال رستوران خودکار میتیک</title>
+<style>
+@font-face{font-family:Estedad;src:url(fonts/Estedad-VF.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:V;src:url(fonts/Vazirmatn-VF.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+:root{--night:#0D0B08;--raised:#1C1811;--ivory:#F5EFE2;--ivsoft:#ADA390;--ivdeep:#E8DFCB;--nsoft:#6B6252;--gold:#F2B33D;--gdeep:#7F520C;--disp:Estedad,V,Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:10.4pt/1.85 V,Tahoma,sans-serif;font-weight:500;color:var(--night);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:0 17mm 16mm;position:relative;page-break-after:always;overflow:hidden;background:var(--ivory)}
+.page:last-child{page-break-after:auto}
+.band{margin:0 -17mm 6mm;background:var(--night);color:var(--ivory);padding:9mm 17mm 7mm;position:relative}
+.logo{display:flex;align-items:center;gap:2.5mm;font-family:var(--disp);font-weight:900;font-size:16pt}
+.logo svg{width:10mm;height:10mm}
+.eyebrow{color:var(--gold);font-weight:700;font-size:9.5pt;margin-top:6mm}
+.band h1{font-family:var(--disp);font-weight:900;font-size:19pt;line-height:1.35;margin:1.5mm 0 1.5mm;max-width:130mm}
+.band p{margin:0;color:var(--ivsoft);font-size:10pt}
+.meta{display:flex;gap:6mm;margin-top:5mm;padding-top:3mm;border-top:1.2px solid var(--raised);font-size:9.3pt;color:var(--ivsoft)}
+.meta b{color:var(--ivory);font-weight:700}
+.stamp{position:absolute;left:17mm;top:24mm;width:31mm;height:31mm;border-radius:50%;border:2.2px solid var(--gold);display:grid;place-items:center;transform:rotate(-14deg);box-shadow:0 0 16mm 0 rgba(242,179,61,.28)}
+.stamp::before{content:"";position:absolute;inset:1.6mm;border-radius:50%;border:.8px solid var(--gold)}
+.stamp span{font-family:var(--disp);font-weight:800;color:var(--gold);font-size:12pt;line-height:1.3;text-align:center}
+.mini{display:flex;justify-content:space-between;align-items:center;border-bottom:1.2px solid var(--night);padding:9mm 0 3mm;margin-bottom:6mm;color:var(--nsoft);font-weight:700;font-size:9.5pt}
+.mini .logo{font-size:12pt;color:var(--night)}.mini .logo svg{width:7mm;height:7mm}
+h2{font-family:var(--disp);font-weight:850;font-size:12.5pt;color:var(--night);margin:4.5mm 0 2mm;display:flex;align-items:baseline;gap:2.5mm;break-after:avoid}
+h2 i{font-style:normal;color:var(--gdeep);font-weight:900;flex:none}
+p{margin:0 0 2mm}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.party{border-top:1.2px solid var(--night);padding:2.5mm 0 0}
+.party b{display:block;color:var(--gdeep);font-size:9.3pt;margin-bottom:1mm}
+.blank{display:inline-block;min-width:42mm;border-bottom:1.2px dotted var(--nsoft);height:5mm;vertical-align:-1mm}
+.blank.s{min-width:26mm}.blank.l{min-width:70mm}
+ol.scope{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm}
+ol.scope li{position:relative;padding:1.6mm 3mm;padding-inline-start:9mm;background:var(--ivdeep);font-size:9.3pt;line-height:1.6;break-inside:avoid}
+ol.scope li::before{content:attr(data-n);position:absolute;inset-inline-start:3mm;top:1.5mm;font-family:var(--disp);font-weight:900;color:var(--gdeep)}
+ul{margin:0 0 2mm;padding:0 5mm 0 0}
+ul li{margin-bottom:1mm}
+ul li::marker{color:var(--gdeep)}
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:4mm;margin:2mm 0 3mm}
+.pbox{padding:4mm 5mm}
+.pbox.main{background:var(--night);color:var(--ivory)}
+.pbox.main small{color:var(--ivsoft)}
+.pbox.main strong{color:var(--gold)}
+.pbox.alt{background:var(--ivdeep);border-top:1.2px solid var(--gdeep)}
+.pbox.alt small{color:var(--nsoft)}
+.pbox small{display:block;font-size:9pt}
+.pbox strong{display:block;font-family:var(--disp);font-weight:900;font-size:17pt;line-height:1.4}
+.pbox .row{display:flex;align-items:baseline;gap:2mm;padding-top:1.5mm;margin-top:1mm;font-size:9.5pt}
+.pbox .row i{flex:1;border-bottom:1px dotted var(--ivsoft);transform:translateY(-1mm)}
+.note{font-size:9pt;color:var(--nsoft)}
+.check{display:flex;gap:6mm;margin-top:2mm}
+.check span::before{content:"";display:inline-block;width:3.6mm;height:3.6mm;border:1.4px solid var(--night);margin-inline-end:2mm;vertical-align:-.6mm}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm}
+.sbox{border-top:2px solid var(--night);background:var(--ivdeep);padding:4mm 5mm;min-height:46mm}
+.sbox b{font-family:var(--disp);font-weight:850}
+.sbox .ln{display:flex;justify-content:space-between;border-bottom:1px dotted var(--nsoft);padding:3.5mm 0 1mm;font-size:9.5pt;color:var(--nsoft)}
+.sbox .ln span:last-child{color:var(--night)}
+.foot{position:absolute;bottom:7mm;left:17mm;right:17mm;display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--nsoft);border-top:1.2px solid var(--night);padding-top:2mm}
+.foot svg{width:5mm;height:5mm}
+.keep{break-inside:avoid}
+
+table.t{width:100%;border-collapse:collapse;font-size:9.4pt;line-height:1.65;margin:1mm 0 2mm}
+table.t th{background:var(--night);color:var(--ivory);font-weight:700;text-align:right;padding:1.8mm 3mm}
+table.t td{padding:1.6mm 3mm;border-bottom:1px solid var(--ivdeep);vertical-align:top}
+table.t tr:nth-child(even) td{background:var(--ivdeep)}
+table.t td:first-child{font-weight:700;white-space:nowrap;width:30%}
+table.t td.n{color:var(--gdeep);font-family:var(--disp);font-weight:900;width:7mm;white-space:nowrap}
+.lead{font-size:11pt;line-height:1.9;margin-bottom:3mm}
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.pain{border-top:1.2px solid var(--night);padding-top:2mm;font-size:9.4pt;line-height:1.7}
+.pain b{display:block;font-family:var(--disp);font-weight:850;font-size:10.5pt}
+.map{display:grid;grid-template-columns:1fr 44mm 1fr;grid-template-rows:auto auto;gap:4mm 5mm;align-items:center;margin:2mm 0 3mm}
+.mod{background:var(--ivdeep);padding:3mm 4mm;font-size:9pt;line-height:1.6;border-right:1.5mm solid var(--gdeep)}
+.mod b{display:block;font-family:var(--disp);font-weight:850;font-size:10.5pt}
+.hub{grid-row:1/3;grid-column:2;background:var(--night);color:var(--ivory);text-align:center;padding:7mm 2mm;position:relative}
+.hub svg{width:9mm;height:9mm;color:var(--gold)}
+.hub b{display:block;font-family:var(--disp);font-weight:900;font-size:12pt;color:var(--gold)}
+.hub span{font-size:8.5pt;color:var(--ivsoft)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:x}
+ol.steps li{position:relative;padding:0 9mm 1.4mm 0;font-size:9.6pt;line-height:1.7}
+ol.steps li::before{content:attr(data-n);position:absolute;right:0;top:0;width:6mm;height:6mm;border-radius:50%;background:var(--night);color:var(--gold);font-family:var(--disp);font-weight:900;font-size:8.5pt;display:grid;place-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.callout{background:var(--night);color:var(--ivory);padding:4mm 5mm;margin-top:3mm;display:flex;justify-content:space-between;align-items:center;gap:5mm}
+.callout b{font-family:var(--disp);font-weight:900;color:var(--gold);font-size:12pt;display:block}
+.callout span{font-size:9.3pt;color:var(--ivsoft)}
+.callout .ph{font-family:var(--disp);font-weight:900;font-size:13pt;color:var(--ivory);white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="crown" viewBox="0 0 40 40"><path d="M5 33V14l8 9 7-13 7 13 8-9v19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/><path d="M20 1.5l3.2 3.8L20 9.1l-3.2-3.8z" fill="currentColor"/><path d="M5 28h30" stroke="currentColor" stroke-width="2"/></symbol>
+</defs></svg>
+<section class="page">
+  <div class="band">
+    <div class="logo"><svg style="color:#F2B33D"><use href="#crown"/></svg>میتیک</div>
+    <div class="eyebrow">پروپوزال · رستوران</div>
+    <h1>رستوران خودکار میتیک<br>باشگاه مشتری، میزها و پرسنل در یک پنل</h1>
+    <p>تهیه‌شده برای آقای شاهین آرین</p>
+    <div class="meta"><span>از طرف <b>میتیک، عباس انصاری</b></span><span>تاریخ <b>۱۸ آذر ۱۴۰۵</b></span></div>
+    <div class="stamp"><span>میتیک<br>شد</span></div>
+  </div>
+  <p class="lead">میتیک برای رستوران شما یک سیستم یکپارچه می‌سازد که سه کار را خودکار می‌کند: مشتری را عضو باشگاه می‌کند و با پیامک برش می‌گرداند، میزها را از لحظه‌ی نشستن تا تسویه مدیریت می‌کند، و کار پرسنل را زمان‌بندی و قابل‌اندازه‌گیری می‌کند. همه از یک پنل روی گوشی شما.</p>
+
+  <h2><i>۱</i>مسئله</h2>
+  <div class="pains">
+    <div class="pain"><b>مشتری یک بار می‌آید و گم می‌شود</b>شماره‌اش را ندارید، تولدش را نمی‌دانید و نمی‌دانید چند بار آمده.</div>
+    <div class="pain"><b>ساعت‌های خلوت خالی می‌ماند</b>برای پر کردنش فقط به اینستاگرام و الگوریتمش وابسته‌اید.</div>
+    <div class="pain"><b>میز و سالن دستی اداره می‌شود</b>مشتری برای سفارش و صورت‌حساب منتظر می‌ماند و معلوم نیست کدام میز معطل شده.</div>
+    <div class="pain"><b>کار پرسنل دیده نمی‌شود</b>شیفت‌ها روی کاغذ است و معلوم نیست کدام گارسون بهترین خدمت را داده.</div>
+  </div>
+
+  <h2><i>۲</i>سیستم در یک نگاه</h2>
+  <div class="map">
+    <div class="mod"><b>باشگاه مشتری</b>QR روی میز و هدیه‌ی عضویت، لیست اعضا و پیامک خودکار</div>
+    <div class="hub"><svg style="color:#F2B33D"><use href="#crown"/></svg><b>پنل مدیر</b><span>روی گوشی شما</span></div>
+    <div class="mod"><b>کمپین‌نویس هوشمند</b>هوش مصنوعی متن را می‌نویسد، شما تأیید می‌کنید و ارسال می‌شود</div>
+    <div class="mod"><b>مدیریت میزها</b>وضعیت زنده‌ی سالن و رزرو، صدا زدن گارسون از روی میز</div>
+    <div class="mod"><b>مدیریت کارمندها</b>شیفت، ورود و خروج، عملکرد هر گارسون</div>
+  </div>
+  <p class="note">مشتری‌ای که با QR عضو می‌شود، همان کسی است که کمپین برایش می‌رود و میزش در نقشه‌ی سالن دیده می‌شود.</p>
+  <div class="foot"><span style="display:flex;gap:2mm;align-items:center"><svg style="color:#7F520C"><use href="#crown"/></svg>میتیک · پروپوزال رستوران خودکار</span><span>صفحه‌ی ۱ از ۳</span></div>
+</section>
+
+<section class="page">
+  <div class="mini"><div class="logo"><svg style="color:#7F520C"><use href="#crown"/></svg>میتیک</div><span>پروپوزال رستوران خودکار · آقای شاهین آرین</span></div>
+  <h2><i>۳</i>باشگاه مشتری: از QR تا پر شدن میزها</h2>
+  <p>هر مهمانی که یک بار می‌آید، به یک عضو ثبت‌شده تبدیل می‌شود که هر وقت لازم بود با یک پیامک برمی‌گردد.</p>
+  <table class="t">
+    <tr><td class="n">۱</td><td>QR روی میز</td><td>استند «عضو باشگاه شو، پیش‌غذا مهمان ما» روی همه‌ی میزها؛ QR هر میز شماره‌ی همان میز را دارد</td></tr>
+    <tr><td class="n">۲</td><td>صفحه‌ی عضویت</td><td>نام، موبایل و تاریخ تولد، با تأیید پیامکی و رضایت دریافت پیام</td></tr>
+    <tr><td class="n">۳</td><td>ثبت در پنل</td><td>هر عضو با دفعات آمدن، آخرین مراجعه و میزان خرید ثبت می‌شود</td></tr>
+    <tr><td class="n">۴</td><td>کد هدیه</td><td>کد اختصاصی پیامک می‌شود؛ گارسون آن را در پنل تأیید می‌کند تا هر کد یک بار مصرف شود</td></tr>
+    <tr><td class="n">۵</td><td>لیست مشتری</td><td>لیست هر روز بزرگ‌تر می‌شود و متعلق به خود رستوران است</td></tr>
+    <tr><td class="n">۶</td><td>ساعت خلوت</td><td>سیستم از روی اسکن‌ها و ورودها خلوت‌ترین روزها و ساعت‌ها را پیدا می‌کند؛ تا جمع شدن داده، از نظر شما شروع می‌کنیم</td></tr>
+    <tr><td class="n">۷</td><td>پیامک گروهی</td><td>در ساعت خلوت، یک پیشنهاد محدود برای اعضا ارسال می‌شود</td></tr>
+    <tr><td class="n">۸</td><td>نتیجه</td><td>پنل نشان می‌دهد چند نفر با آن پیامک آمدند و چه مقدار فروش ساخته شد</td></tr>
+  </table>
+  <p class="note">همیشه روشن: تبریک تولد با هدیه، دعوت عضوی که ۳۰ روز نیامده، یادآوری دو روز قبل از تمام شدن اعتبار هدیه، و نظرسنجی بعد از غذا که نظر ۴ و ۵ ستاره را به گوگل‌مپ و نشان می‌فرستد و نظر منفی را فقط به مدیر.</p>
+
+  <h2><i>۴</i>کمپین‌نویس هوشمند باشگاه</h2>
+  <p>شما فقط می‌گویید چه می‌خواهید؛ هوش مصنوعی کمپین را می‌نویسد، گروه مناسب را انتخاب می‌کند و بعد از تأیید شما ارسال می‌کند.</p>
+  <ol class="steps">
+    <li data-n="۱">هدف را در یک جمله می‌نویسید؛ مثلاً «چهارشنبه عصر سالن را پر کن».</li>
+    <li data-n="۲">هوش مصنوعی سه متن پیامک با پیشنهادهای مختلف می‌نویسد، از روی منوی واقعی رستوران.</li>
+    <li data-n="۳">گروه مخاطب را پیشنهاد می‌دهد: همه‌ی اعضا، مشتری‌های ثابت، کسانی که مدتی نیامده‌اند، یا متولدین این ماه.</li>
+    <li data-n="۴">یکی را انتخاب یا ویرایش می‌کنید و زمان ارسال را تأیید می‌کنید. بدون تأیید شما هیچ پیامکی نمی‌رود.</li>
+    <li data-n="۵">بعد از ارسال، نتیجه گزارش می‌شود: چند کد استفاده شد و چقدر فروش آورد.</li>
+  </ol>
+  <p class="note">تقویم کمپین ماهانه هم خودکار پیشنهاد می‌شود: یلدا، نوروز، ولادت‌ها، مسابقه‌های فوتبال، معرفی غذای جدید و ساعت‌های خلوت هر هفته.</p>
+  <div class="foot"><span style="display:flex;gap:2mm;align-items:center"><svg style="color:#7F520C"><use href="#crown"/></svg>میتیک · پروپوزال رستوران خودکار</span><span>صفحه‌ی ۲ از ۳</span></div>
+</section>
+
+<section class="page">
+  <div class="mini"><div class="logo"><svg style="color:#7F520C"><use href="#crown"/></svg>میتیک</div><span>پروپوزال رستوران خودکار · آقای شاهین آرین</span></div>
+  <div class="cols">
+    <div>
+      <h2><i>۵</i>مدیریت میزها</h2>
+      <p>نقشه‌ی زنده‌ی سالن روی گوشی مدیر و صندوق.</p>
+      <table class="t">
+        <tr><td>وضعیت میز</td><td>خالی، نشسته، سفارش داده، غذا رسیده، صورت‌حساب، آماده‌ی تمیزکاری</td></tr>
+        <tr><td>صدا زدن گارسون</td><td>دکمه‌ی «گارسون» یا «صورت‌حساب» از همان QR؛ گوشی گارسون اطلاع می‌دهد</td></tr>
+        <tr><td>هشدار انتظار</td><td>میزی که بیش از حد منتظر ماند به مدیر خبر داده می‌شود</td></tr>
+        <tr><td>رزرو میز</td><td>رزرو آنلاین با پیامک تأیید و یادآوری یک ساعت قبل</td></tr>
+        <tr><td>گزارش میز</td><td>میانگین زمان نشستن، گردش میز و ساعت‌های شلوغ</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2><i>۶</i>مدیریت کارمندها</h2>
+      <p>هر کارمند با گوشی خودش، فقط بخش خودش.</p>
+      <table class="t">
+        <tr><td>نقش و دسترسی</td><td>مدیر، صندوقدار، گارسون، آشپزخانه</td></tr>
+        <tr><td>ورود و خروج</td><td>ثبت شیفت از گوشی و گزارش ساعت کارکرد ماهانه</td></tr>
+        <tr><td>برنامه‌ی شیفت</td><td>چیدمان شیفت هفتگی و اطلاع به کارمند</td></tr>
+        <tr><td>تقسیم میز</td><td>هر گارسون فقط درخواست‌های میزهای خودش را می‌گیرد</td></tr>
+        <tr><td>عملکرد</td><td>زمان پاسخ، تعداد میز و امتیاز مشتری به هر گارسون</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2><i>۷</i>پنل مدیر و گزارش‌ها</h2>
+  <p>هر صبح با یک نگاه می‌بینید دیروز چه گذشت: اعضای جدید، نتیجه‌ی هر کمپین، شلوغی سالن بر اساس روز و ساعت، وضعیت میزها و کارمندهای حاضر، امتیاز و نظر مشتری‌ها، و یک گزارش هفتگی در بله یا تلگرام.</p>
+
+  <h2><i>۸</i>فازبندی، مبلغ و زمان تحویل</h2>
+  <div class="price">
+    <div class="pbox main"><small>فاز ۱ · باشگاه مشتری، کمپین‌نویس هوشمند، پنل مدیر</small><strong>۳۰٬۰۰۰٬۰۰۰ تومان</strong>
+      <div class="row"><span>تحویل</span><i></i><span>۲۱ روز</span></div>
+      <div class="row"><span>پرداخت</span><i></i><span>۵۰٪ شروع · ۵۰٪ تحویل</span></div></div>
+    <div class="pbox alt"><small>فاز ۲ · مدیریت میزها، رزرو، مدیریت کارمندها</small><strong><span class="blank s"></span> تومان</strong>
+      <span class="note">تحویل ۲۱ روز پس از فاز ۱</span><br>
+      <small style="margin-top:2mm">پشتیبانی ماهانه، از روز راه‌اندازی</small><strong style="font-size:13pt"><span class="blank s"></span> تومان</strong></div>
+  </div>
+  <ul class="note" style="font-size:9pt">
+    <li>پشتیبانی شامل سرور، هزینه‌ی هوش مصنوعی، به‌روزرسانی، رفع اشکال و تقویم کمپین است؛ پرداخت یکجای ۱۲ ماه، ۲ ماه رایگان.</li>
+    <li>هزینه‌ی پیامک‌ها با رستوران است، به قیمت تمام‌شده. اطلاعات مشتری‌ها متعلق به رستوران است و به هیچ شخص دیگری داده نمی‌شود.</li>
+  </ul>
+  <div class="callout"><div><b>قدم بعدی: یک جلسه‌ی ۲۰ دقیقه‌ای</b><span>دموی زنده روی گوشی، تعیین ساعت‌های خلوت و هدیه‌ی عضویت، ثبت تعداد میزها و کارمندها</span></div><div class="ph">۰۹۱۲۷۵۳۰۹۸۴</div></div>
+  <div class="foot"><span style="display:flex;gap:2mm;align-items:center"><svg style="color:#7F520C"><use href="#crown"/></svg>میتیک · پروپوزال رستوران خودکار</span><span>صفحه‌ی ۳ از ۳</span></div>
+</section>
+</body></html>
