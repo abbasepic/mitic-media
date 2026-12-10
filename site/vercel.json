@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "narenj.mitic.ir" }], "destination": "/demo/restaurant/index.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "kaj.mitic.ir" }], "destination": "/demo/barber/index.html" }
+  ]
+}
