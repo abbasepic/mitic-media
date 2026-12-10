@@ -19,3 +19,21 @@ for it in items:
                "videoUrl": it.get("videoUrl"), "audioUrl": it.get("audioUrl") or (it.get("musicInfo") or {}).get("audio_url") or (it.get("musicInfo") or {}).get("uri"), "music": {k: v for k, v in (it.get("musicInfo") or {}).items() if k in ("song_name", "artist_name", "uses_original_audio", "should_mute_audio")}, "fetched": it.get("timestamp")}
 os.makedirs("hunt", exist_ok=True); json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
 print({k: (v["account"], v["views"], v["duration"], bool(v["videoUrl"])) for k, v in out.items() if k in codes})
+
+# Fallback: the post scraper sometimes returns a video-only stream with no audio URL.
+# The reel scraper usually returns a separate audioUrl.
+missing = [c for c in codes if c in out and not out[c].get("audioUrl")]
+if missing:
+    try:
+        body = json.dumps({"username": [f"https://www.instagram.com/reel/{c}/" for c in missing], "resultsLimit": 1}).encode()
+        req = urllib.request.Request("https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items?timeout=280", body,
+                                     {"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
+        for it in json.load(urllib.request.urlopen(req, timeout=300)):
+            sc = it.get("shortCode")
+            if sc in out:
+                out[sc]["audioUrl"] = it.get("audioUrl") or out[sc].get("audioUrl")
+                out[sc]["videoUrl2"] = it.get("videoUrl")
+                print("reel scraper", sc, bool(it.get("audioUrl")), sorted(k for k in it if "url" in k.lower()))
+        json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("reel scraper failed", e)
