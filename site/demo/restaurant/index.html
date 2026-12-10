@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دموی رستوران خودکار · میتیک</title>
+<meta name="theme-color" content="#123B2E">
+<style>
+@font-face{font-family:Estedad;src:url(../fonts/Estedad-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(../fonts/Vazirmatn-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --pine:#123B2E;--pine2:#1C5241;--pine3:#E4EEE8;
+  --narenj:#EE7F1B;--narenj2:#C9650C;--narenj3:#FFF0DF;
+  --cream:#FBF6EC;--paper:#FFFDF8;--ink:#1D1B16;--ink2:#5E594E;--line:#E8E1D2;
+  --red:#D2453B;--blue:#2F6FD0;--violet:#7A4FD0;--amber:#E5A100;
+  --disp:Estedad,Vazirmatn,Tahoma,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.75 Vazirmatn,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-feature-settings:"tnum"}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--pine);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:19px;white-space:nowrap}
+.brand .dot{width:30px;height:30px;border-radius:50%;background:var(--narenj);display:grid;place-items:center;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.brand .dot::after{content:"";width:8px;height:12px;background:#3E8E5E;border-radius:0 8px 0 8px;transform:translate(3px,-11px) rotate(-20deg)}
+.brand small{font-family:Vazirmatn;font-weight:500;font-size:12px;opacity:.7}
+.views{display:flex;gap:6px;margin-inline-start:auto;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
+.views button{border:0;background:transparent;color:#fff;opacity:.75;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.views button.on{background:#fff;color:var(--pine);opacity:1}
+.views button .b[hidden],.side button .b[hidden]{display:none}
+.views button .b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--narenj);color:#fff;font-size:11px;margin-inline-start:6px;padding:0 5px}
+.mitic{font-size:12px;opacity:.65;white-space:nowrap}
+.mitic b{color:#F2B33D;font-weight:800}
+/* stage */
+.stage{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}.view.on{display:block}
+.split{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+.explain h1{font-family:var(--disp);font-weight:900;font-size:34px;line-height:1.35;margin:8px 0 10px;color:var(--pine)}
+.explain p{color:var(--ink2);max-width:52ch;margin:0 0 14px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:.25s}
+.steps li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--pine3);color:var(--pine);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:13px}
+.steps li b{display:block;font-family:var(--disp);font-weight:800;font-size:15px}
+.steps li span{font-size:13.5px;color:var(--ink2)}
+.steps li.now{border-color:var(--narenj);box-shadow:0 6px 24px -12px rgba(238,127,27,.6)}
+.steps li.now i{background:var(--narenj);color:#fff}
+.steps li.done i{background:var(--pine);color:#fff}
+.hint{display:inline-flex;gap:8px;align-items:center;background:var(--narenj3);color:var(--narenj2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+/* phone */
+.phone{width:380px;height:760px;border-radius:46px;background:#0E0E0C;padding:12px;box-shadow:0 40px 80px -30px rgba(18,59,46,.55),0 0 0 1px rgba(0,0,0,.2);position:sticky;top:78px}
+.screen{width:100%;height:100%;border-radius:36px;background:var(--paper);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#0E0E0C;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 4px;font-size:12px;font-weight:700}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.pane{padding:6px 20px 24px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rhead{display:flex;align-items:center;gap:10px;padding:8px 0 14px}
+.rhead .dot{width:38px;height:38px;border-radius:50%;background:var(--narenj);flex:none}
+.rhead b{font-family:var(--disp);font-weight:900;font-size:18px;display:block;line-height:1.3}
+.rhead span{font-size:12px;color:var(--ink2)}
+.rhead .av{color:#fff;font-size:15px}
+.tag{display:inline-block;background:var(--pine3);color:var(--pine);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:var(--pine);color:#fff;font-weight:800;padding:14px 16px;font-size:15.5px;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.o{background:var(--narenj)}
+.btn.g{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.btn.s{padding:9px 12px;font-size:14px;border-radius:11px;width:auto}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;outline:none;transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pine)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink2);margin:4px 0 16px}
+.check input{margin-top:5px;accent-color:var(--pine)}
+.stand{margin:6px auto 18px;width:210px;background:linear-gradient(#fff,#f6efe2);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;box-shadow:0 18px 30px -20px rgba(0,0,0,.35)}
+.stand b{font-family:var(--disp);font-weight:900;color:var(--pine);font-size:17px;line-height:1.4;display:block}
+.stand small{display:block;color:var(--ink2);font-size:12px}
+.qr{width:120px;height:120px;margin:10px auto;background:
+ conic-gradient(from 90deg at 25% 25%,#0000 75%,var(--ink) 0) 0 0/24px 24px,#fff;border:8px solid #fff;outline:2px solid var(--ink);border-radius:6px;position:relative}
+.qr::before,.qr::after{content:"";position:absolute;width:30px;height:30px;border:6px solid var(--ink);background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 12px var(--ink)}
+.qr::before{top:-2px;right:-2px}.qr::after{bottom:-2px;left:-2px}
+.scanline{position:absolute;left:6px;right:6px;height:3px;background:var(--narenj);box-shadow:0 0 10px var(--narenj);animation:scan 1.6s ease-in-out infinite;top:0}
+@keyframes scan{50%{top:calc(100% - 3px)}}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr;margin:16px 0}
+.otp input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.otp input:focus{border-color:var(--pine)}
+.sms{background:#EDEBE6;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:13.5px;margin:10px 0;position:relative}
+.sms small{display:block;color:var(--ink2);font-size:11px;margin-bottom:2px}
+.gift{border-radius:20px;background:var(--pine);color:#fff;padding:20px;position:relative;overflow:hidden;margin:4px 0 14px}
+.gift::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--narenj);opacity:.9;left:-50px;top:-70px}
+.gift>*{position:relative}
+.gift small{opacity:.8;font-size:12px}
+.gift b{display:block;font-family:var(--disp);font-weight:900;font-size:23px;line-height:1.35;margin:4px 0 10px}
+.code{display:inline-block;direction:ltr;background:#fff;color:var(--pine);font-family:var(--disp);font-weight:900;letter-spacing:2px;border-radius:10px;padding:6px 14px;font-size:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.mcard{border-radius:20px;background:linear-gradient(135deg,var(--pine),var(--pine2));color:#fff;padding:18px;margin-bottom:14px}
+.mcard .t{display:flex;justify-content:space-between;align-items:center}
+.mcard b{font-family:var(--disp);font-weight:900;font-size:18px}
+.stamps{display:flex;gap:7px;margin-top:12px}
+.stamps span{width:26px;height:26px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.5)}
+.stamps span.f{background:var(--narenj);border:0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.act{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;text-align:center;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
+.act svg{width:26px;height:26px;color:var(--narenj)}
+.act.sent{background:var(--pine3);border-color:var(--pine);color:var(--pine)}
+.menu-cat{font-family:var(--disp);font-weight:800;margin:14px 0 6px;color:var(--pine)}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mi b{font-weight:700;font-size:14.5px}.mi span{font-size:12px;color:var(--ink2);display:block}
+.mi em{font-style:normal;font-weight:800;font-size:14px;white-space:nowrap}
+.stars{display:flex;gap:8px;justify-content:center;direction:ltr;margin:14px 0}
+.stars button{border:0;background:none;font-size:36px;color:#D9D2C2;padding:0;line-height:1;transition:transform .15s}
+.stars button.on{color:var(--amber);transform:scale(1.08)}
+.toastc{position:absolute;top:50px;left:12px;right:12px;z-index:9;display:grid;gap:8px;pointer-events:none}
+.ntf{background:rgba(30,30,28,.92);backdrop-filter:blur(6px);color:#fff;border-radius:18px;padding:10px 13px;font-size:13px;animation:drop .4s ease;display:flex;gap:10px}
+.ntf i{flex:none;width:30px;height:30px;border-radius:8px;background:#3BB273;display:grid;place-items:center;font-style:normal;font-size:16px}
+.ntf b{display:block;font-size:12px;opacity:.75;font-weight:600}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+/* waiter */
+.wq{display:grid;gap:10px;margin-top:6px}
+.req{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;animation:in .35s}
+.req.new{border-color:var(--narenj);box-shadow:0 8px 24px -16px rgba(238,127,27,.9)}
+.req .tn{flex:none;width:46px;height:46px;border-radius:12px;background:var(--narenj3);color:var(--narenj2);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:18px}
+.req b{display:block;font-size:14.5px}.req span{font-size:12px;color:var(--ink2)}
+.req .btn{margin-inline-start:auto}
+.empty{text-align:center;color:var(--ink2);font-size:13.5px;padding:26px 10px;border:1.5px dashed var(--line);border-radius:16px}
+.mytables{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mt{border-radius:12px;padding:8px 4px;text-align:center;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:700}
+.mt b{display:block;font-family:var(--disp);font-size:18px;font-weight:900}
+.sec-t{font-family:var(--disp);font-weight:800;font-size:15px;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+/* status colors */
+.s-free{--c:#8C877B;--bg:#F3F1EC}.s-seated{--c:var(--blue);--bg:#EAF1FC}.s-ordered{--c:var(--violet);--bg:#F1ECFB}
+.s-served{--c:#2E8B57;--bg:#E6F4EC}.s-bill{--c:var(--narenj2);--bg:var(--narenj3)}.s-clean{--c:#A07A00;--bg:#FFF6D6}
+.mt[class*=s-],.tb[class*=s-]{border-color:var(--c);background:var(--bg)}
+.mt[class*=s-] b,.tb[class*=s-] .st{color:var(--c)}
+/* manager */
+.mgr{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:78px;background:var(--pine);color:#fff;border-radius:20px;padding:14px;display:grid;gap:4px}
+.side .who{display:flex;gap:10px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.side .who .dot{width:36px;height:36px;border-radius:50%;background:var(--narenj)}
+.side .who b{display:block;font-family:var(--disp);font-weight:900;line-height:1.3}
+.side .who span{font-size:12px;opacity:.65}
+.side button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;opacity:.72;padding:10px 12px;border-radius:12px;font-weight:700;text-align:right}
+.side button svg{width:19px;height:19px;flex:none}
+.side button.on{background:rgba(255,255,255,.12);opacity:1}
+.side button .b{margin-inline-start:auto;background:var(--narenj);border-radius:9px;font-size:11px;padding:0 7px}
+.mp{display:none;animation:in .3s}.mp.on{display:block}
+.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.mh h2{font-family:var(--disp);font-weight:900;font-size:26px;margin:0;line-height:1.3;color:var(--pine)}
+.mh p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi span{font-size:13px;color:var(--ink2);font-weight:600}
+.kpi b{display:block;font-family:var(--disp);font-weight:900;font-size:28px;line-height:1.3;margin-top:4px}
+.kpi small{font-size:12px;color:#2E8B57;font-weight:700}
+.kpi.hl{background:var(--pine);color:#fff;border-color:var(--pine)}
+.kpi.hl span{color:rgba(255,255,255,.7)}.kpi.hl small{color:#FFC58A}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h3{font-family:var(--disp);font-weight:800;font-size:16px;margin:0 0 4px}
+.panel .sub{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:24px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.bar i{display:block;width:100%;border-radius:7px 7px 0 0;background:var(--pine3);transition:height .5s}
+.bar.slow i{background:var(--narenj)}
+.bar.slow.x::before{content:none}
+.bar.slow::before{content:"خلوت";position:absolute;top:-2px;font-size:11px;font-weight:800;color:var(--narenj2)}
+.xl{display:flex;gap:6px;font-size:11px;color:var(--ink2);margin-top:6px}.xl span{flex:1;text-align:center}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--ink2)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.callout{margin-top:12px;background:var(--narenj3);border-radius:14px;padding:12px 14px;font-size:13.5px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.callout b{color:var(--narenj2)}
+.feed{display:grid;gap:2px;max-height:330px;overflow:auto}
+.fe{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #F2EEE5;font-size:13.5px;animation:in .3s}
+.fe i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:15px;background:var(--pine3)}
+.fe time{margin-inline-start:auto;color:var(--ink2);font-size:12px;white-space:nowrap}
+/* tables */
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--bg);border:2px solid var(--c)}
+.zone{margin-top:16px}
+.zone h4{font-family:var(--disp);font-weight:800;margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.floor{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tb{position:relative;border:2px solid var(--line);border-radius:18px;padding:12px;min-height:112px;background:#fff;text-align:right;transition:.2s;display:flex;flex-direction:column}
+.tb:hover{transform:translateY(-2px)}
+.tb .n{font-family:var(--disp);font-weight:900;font-size:22px;line-height:1}
+.tb .st{font-weight:800;font-size:13px;margin-top:6px}
+.tb .meta{font-size:11.5px;color:var(--ink2);margin-top:auto}
+.tb.late{animation:pulse 1.4s infinite}
+.tb.late::after{content:"!";position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(210,69,59,.18)}}
+.pop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.3);padding:8px;display:grid;gap:2px;min-width:190px}
+.pop button{border:0;background:none;text-align:right;padding:8px 10px;border-radius:10px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.pop button:hover{background:var(--cream)}
+.pop button::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+/* staff */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:11px 10px;border-bottom:1px solid #F2EEE5;vertical-align:middle}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;color:#fff;font-size:14px;vertical-align:middle;margin-inline-end:8px}
+.role{font-size:12px;color:var(--ink2)}
+.sw{width:44px;height:26px;border-radius:13px;background:#D9D3C5;border:0;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:#2E8B57}.sw.on::after{right:21px}
+.rate{color:var(--amber);letter-spacing:1px}
+.shift{display:grid;grid-template-columns:120px repeat(7,1fr);gap:6px;font-size:12.5px;align-items:center}
+.shift .h{font-weight:800;color:var(--ink2);text-align:center}
+.shift .nm{font-weight:700}
+.shift button{border:0;border-radius:9px;padding:7px 2px;font-weight:700;font-size:12px}
+.sh-m{background:#FFF3D1;color:#8A6400}.sh-e{background:#E4EEE8;color:var(--pine)}.sh-o{background:#F3F1EC;color:#B3AC9C}
+/* campaigns */
+.cw{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.presets button{border:1px dashed var(--line);background:var(--cream);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.aud{display:grid;gap:8px;margin-bottom:14px}
+.aud label{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.aud label:has(input:checked){border-color:var(--pine);background:var(--pine3)}
+.aud input{accent-color:var(--pine);margin-inline-end:8px}
+.aud em{font-style:normal;font-size:12.5px;color:var(--ink2)}
+.vars{display:grid;gap:12px}
+.var{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;cursor:pointer;transition:.2s;position:relative}
+.var.on{border-color:var(--narenj);box-shadow:0 10px 30px -18px rgba(238,127,27,.9)}
+.var .lb{font-size:12px;font-weight:800;color:var(--narenj2)}
+.var p{margin:6px 0 8px;font-size:14px;white-space:pre-line}
+.var .meta{font-size:11.5px;color:var(--ink2);display:flex;gap:12px}
+.shimmer{height:92px;border-radius:16px;background:linear-gradient(90deg,#F3EEE4 25%,#FBF7EF 50%,#F3EEE4 75%);background-size:200% 100%;animation:sh 1.1s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.hist{display:grid;gap:10px;margin-top:6px}
+.hi{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;background:#fff}
+.hi b{font-weight:800}
+.hi .r{display:flex;gap:14px;color:var(--ink2);font-size:12.5px}
+.hi .r strong{color:var(--ink)}
+.cal{display:grid;gap:8px}
+.cal div{display:flex;justify-content:space-between;align-items:center;border-radius:12px;background:var(--cream);padding:9px 12px;font-size:13.5px}
+.cal b{font-weight:800}
+.cal button{border:0;background:var(--pine);color:#fff;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:700}
+/* club */
+.autos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.auto{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.auto b{display:block;font-weight:800}
+.auto span{font-size:13px;color:var(--ink2)}
+.auto .sms{margin:8px 0 0;font-size:12.5px}
+.auto .sw{margin-top:2px}
+.search{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;width:240px;outline:none;background:#fff}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(14,20,16,.45);z-index:80;display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.mbox{background:#fff;border-radius:22px;padding:22px;max-width:420px;width:100%;animation:in .25s}
+.mbox h3{font-family:var(--disp);font-weight:900;margin:0 0 8px;font-size:20px}
+.mbox p{color:var(--ink2);margin:0 0 16px;font-size:14px}
+.mbox .bb{display:flex;gap:10px}
+.gtoast{position:fixed;bottom:22px;left:22px;z-index:90;display:grid;gap:8px}
+.gt{background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;animation:in .3s;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.gt b{color:#FFC58A}
+.foot{text-align:center;font-size:13px;color:var(--ink2);padding:10px 0 30px}
+.foot b{color:var(--pine)}
+/* responsive */
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.cw{grid-template-columns:1fr}.floor{grid-template-columns:repeat(4,1fr)}.autos{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .split{grid-template-columns:1fr;gap:18px}.explain{order:-1}.explain .steps,.explain p{display:none}
+  .phone{width:100%;max-width:400px;margin:0 auto;height:auto;min-height:720px;position:static}
+  .mgr{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;padding:8px;gap:4px;border-radius:16px}
+  .side .who{display:none}.side button{white-space:nowrap;padding:8px 12px}
+  .top{flex-wrap:wrap;padding:10px 14px}.views{order:3;width:100%;margin:0;justify-content:space-between}.views button{flex:1;padding:7px 6px;font-size:13px}
+  .mitic{display:none}
+  .stage{padding:18px 12px 50px}.explain h1{font-size:26px}
+  .floor{grid-template-columns:repeat(3,1fr)}.shift{grid-template-columns:80px repeat(7,1fr);font-size:11px}
+  table.t .hm{display:none}.search{width:100%}
+}
+@media (max-width:480px){.phone{border-radius:0;padding:0;background:none;box-shadow:none;max-width:none}.screen{border-radius:24px;border:1px solid var(--line)}.notch{display:none}.kpis{gap:10px}.kpi b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><div>رستوران نارنج<br><small>نسخه‌ی نمایشی سیستم</small></div></div>
+  <nav class="views" role="tablist">
+    <button class="on" data-v="guest">مشتری سر میز</button>
+    <button data-v="waiter">گارسون<span class="b" id="wBadge" hidden>۰</span></button>
+    <button data-v="manager">پنل مدیر</button>
+  </nav>
+  <div class="mitic">ساخته‌ی <b>میتیک</b></div>
+</header>
+
+<main class="stage">
+<!-- ============ GUEST ============ -->
+<section class="view on" id="v-guest">
+  <div class="split">
+    <div class="phone"><div class="screen">
+      <div class="notch"></div>
+      <div class="sbar"><span class="num" data-clock></span><span>۵G ▮▮▮</span></div>
+      <div class="toastc" id="gToasts"></div>
+      <div class="scr" id="gScr"></div>
+    </div></div>
+    <div class="explain">
+      <span class="hint">این دمو کاملاً کار می‌کند؛ روی گوشی بزنید</span>
+      <h1>مشتری با یک اسکن عضو باشگاه شما می‌شود</h1>
+      <p>QR روی هر میز، مشتری را عضو باشگاه رستوران می‌کند و یک هدیه به او می‌دهد. از همین لحظه شماره، تولد و دفعات آمدنش را دارید و هر وقت رستوران خلوت بود، با یک پیامک برش می‌گردانید.</p>
+      <ol class="steps" id="gSteps">
+        <li data-s="scan"><i>۱</i><div><b>اسکن QR میز</b><span>استند «عضو باشگاه شو، پیش‌غذا مهمان ما» روی همه‌ی میزها</span></div></li>
+        <li data-s="join"><i>۲</i><div><b>عضویت در ۲۰ ثانیه</b><span>نام، موبایل و تولد، با رضایت دریافت پیام</span></div></li>
+        <li data-s="otp"><i>۳</i><div><b>تأیید پیامکی</b><span>شماره‌ی واقعی، نه شماره‌ی الکی</span></div></li>
+        <li data-s="gift"><i>۴</i><div><b>کد هدیه‌ی اختصاصی</b><span>گارسون کد را تأیید می‌کند تا فقط یک بار مصرف شود</span></div></li>
+        <li data-s="home"><i>۵</i><div><b>صدا زدن گارسون و صورت‌حساب</b><span>درخواست مستقیم روی گوشی گارسون همان میز</span></div></li>
+        <li data-s="review"><i>۶</i><div><b>نظرسنجی بعد از غذا</b><span>۴ و ۵ ستاره به گوگل‌مپ، نظر منفی فقط به مدیر</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAITER ============ -->
+<section class="view" id="v-waiter">
+  <div class="split">
+    <div class="phone"><div class="screen">
+      <div class="notch"></div>
+      <div class="sbar"><span class="num" data-clock></span><span>۵G ▮▮▮</span></div>
+      <div class="toastc" id="wToasts"></div>
+      <div class="scr" id="wScr"></div>
+    </div></div>
+    <div class="explain">
+      <span class="hint">درخواست‌های مشتری سر میز اینجا می‌رسد</span>
+      <h1>هر گارسون فقط میزهای خودش را می‌بیند</h1>
+      <p>وقتی مشتری دکمه‌ی «گارسون» یا «صورت‌حساب» را می‌زند، گوشی همان گارسون خبر می‌دهد. کد هدیه هم همین‌جا تأیید می‌شود و وضعیت هر میز با یک لمس عوض می‌شود.</p>
+      <p>برای امتحان: در تب «مشتری سر میز» عضو شوید و گارسون را صدا بزنید، بعد به این تب برگردید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANAGER ============ -->
+<section class="view" id="v-manager">
+  <div class="mgr">
+    <aside class="side" id="side">
+      <div class="who"><span class="dot"></span><div><b>رستوران نارنج</b><span>پنل مدیر</span></div></div>
+      <button class="on" data-p="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>داشبورد</button>
+      <button data-p="tables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>میزها<span class="b" id="lateBadge" hidden></span></button>
+      <button data-p="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.6c1.8.7 3 2.4 3.5 5.4"/></svg>کارمندها</button>
+      <button data-p="camp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4l11 5V5L4 10zM15 9h2a3 3 0 010 6h-2M7 14l1 5h3"/></svg>کمپین‌نویس هوشمند</button>
+      <button data-p="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18v12H3zM3 8l2-4h14l2 4M12 8v12M8 8c0-2 4-4 4 0 0-4 4-2 4 0"/></svg>باشگاه مشتری</button>
+    </aside>
+
+    <div>
+      <!-- dash -->
+      <div class="mp on" id="p-dash">
+        <div class="mh"><div><h2>سلام، آقای مدیر</h2><p id="dashDate"></p></div><span class="hint">همه‌ی عددها نمایشی‌اند</span></div>
+        <div class="kpis">
+          <div class="kpi hl"><span>اعضای باشگاه</span><b class="num" id="kMembers"></b><small id="kNew"></small></div>
+          <div class="kpi"><span>میزهای پر الان</span><b class="num" id="kTables"></b><small id="kTablesSub" style="color:var(--ink2)"></small></div>
+          <div class="kpi"><span>فروش از کمپین‌ها این ماه</span><b class="num" id="kCamp"></b><small>تومان</small></div>
+          <div class="kpi"><span>امتیاز مشتری‌ها</span><b class="num" id="kRate"></b><small id="kRateSub"></small></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>شلوغی سالن بر اساس ساعت</h3>
+            <p class="sub">سیستم از روی اسکن‌ها و ورودها، ساعت‌های خلوت را پیدا می‌کند.</p>
+            <div class="days" id="days"></div>
+            <div class="chart" id="chart"></div>
+            <div class="xl" id="xl"></div>
+            <div class="callout"><span>خلوت‌ترین ساعت این روز: <b id="slowTxt"></b></span><button class="btn o s" data-goto="camp" id="fillSlow">برای همین ساعت کمپین بنویس</button></div>
+          </div>
+          <div class="panel">
+            <h3>همین الان در رستوران</h3>
+            <p class="sub">رویدادهای زنده‌ی سیستم</p>
+            <div class="feed" id="feed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- tables -->
+      <div class="mp" id="p-tables">
+        <div class="mh"><div><h2>نقشه‌ی زنده‌ی سالن</h2><p>روی هر میز بزنید تا وضعیتش را عوض کنید. میزی که بیش از ۱۵ دقیقه معطل بماند قرمز می‌شود.</p></div>
+          <div class="legend" id="legend"></div></div>
+        <div class="zone"><h4>سالن اصلی</h4><div class="floor" id="floorA"></div></div>
+        <div class="zone"><h4>تراس</h4><div class="floor" id="floorB"></div></div>
+        <div class="kpis" style="margin-top:20px">
+          <div class="kpi"><span>میانگین زمان نشستن</span><b class="num">۵۲ دقیقه</b></div>
+          <div class="kpi"><span>گردش هر میز امروز</span><b class="num">۳٫۴ بار</b></div>
+          <div class="kpi"><span>میانگین پاسخ به «گارسون»</span><b class="num">۱ دقیقه ۴۰ ثانیه</b></div>
+          <div class="kpi"><span>رزروهای امشب</span><b class="num">۹ میز</b></div>
+        </div>
+      </div>
+
+      <!-- staff -->
+      <div class="mp" id="p-staff">
+        <div class="mh"><div><h2>کارمندها</h2><p>ورود و خروج از گوشی خود کارمند، تقسیم میز و عملکرد هر نفر.</p></div><span class="hint" id="onShift"></span></div>
+        <div class="panel" style="overflow-x:auto">
+          <table class="t"><thead><tr><th>نام</th><th>در شیفت</th><th class="hm">ورود</th><th class="hm">میزها</th><th>پاسخ به درخواست</th><th>امتیاز مشتری</th></tr></thead><tbody id="staffT"></tbody></table>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3>برنامه‌ی شیفت این هفته</h3><p class="sub">روی هر خانه بزنید: صبح، عصر یا آف. کارمند روی گوشی خودش باخبر می‌شود.</p>
+          <div class="shift" id="shift"></div>
+        </div>
+      </div>
+
+      <!-- campaigns -->
+      <div class="mp" id="p-camp">
+        <div class="mh"><div><h2>کمپین‌نویس هوشمند</h2><p>هدف را بگویید؛ سیستم سه متن پیامک می‌نویسد، شما انتخاب و تأیید می‌کنید.</p></div></div>
+        <div class="cw">
+          <div class="panel">
+            <div class="field"><label>چه می‌خواهید؟</label><textarea id="goal" rows="3" placeholder="مثلاً: چهارشنبه عصر سالن را پر کن"></textarea></div>
+            <div class="presets" id="presets"></div>
+            <div class="field"><label>برای چه کسانی؟</label></div>
+            <div class="aud" id="aud"></div>
+            <button class="btn o" id="gen">سه متن پیشنهادی بنویس</button>
+            <h3 style="margin-top:22px">پیشنهاد تقویم کمپین</h3><p class="sub">مناسبت‌های پیش رو</p>
+            <div class="cal" id="cal"></div>
+          </div>
+          <div>
+            <div class="panel"><h3>متن‌های پیشنهادی</h3><p class="sub" id="varSub">هنوز متنی نوشته نشده.</p><div class="vars" id="vars"></div>
+              <div id="sendBox" hidden style="margin-top:14px">
+                <div class="row2"><div class="field"><label>زمان ارسال</label><select id="when"><option>همین الان</option><option>امروز ساعت ۱۵:۳۰</option><option>فردا ساعت ۱۲</option><option>چهارشنبه ساعت ۱۵:۳۰</option></select></div>
+                <div class="field"><label>هزینه‌ی تقریبی</label><input id="cost" readonly></div></div>
+                <button class="btn" id="send">تأیید و ارسال</button>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:18px"><h3>نتیجه‌ی کمپین‌ها</h3><p class="sub">بعد از هر ارسال: چند کد استفاده شد و چقدر فروش آورد</p><div class="hist" id="hist"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- club -->
+      <div class="mp" id="p-club">
+        <div class="mh"><div><h2>باشگاه مشتری</h2><p>پیامک‌های خودکار همیشه روشن، و لیست اعضا که مال خود رستوران است.</p></div></div>
+        <div class="autos" id="autos"></div>
+        <div class="panel" style="overflow-x:auto">
+          <div class="mh" style="margin-bottom:8px"><h3 style="margin:0">اعضا <span class="tag num" id="mCount"></span></h3><input class="search" id="q" placeholder="جستجوی نام یا شماره"></div>
+          <table class="t"><thead><tr><th>نام</th><th class="hm">موبایل</th><th>دفعات آمدن</th><th>آخرین مراجعه</th><th class="hm">تولد</th><th>هدیه</th></tr></thead><tbody id="memT"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="foot">این یک نسخه‌ی نمایشی است و پیامکی واقعاً ارسال نمی‌شود. طراحی و ساخت: <b>میتیک</b></p>
+</main>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><p id="mP"></p><div class="bb"><button class="btn" id="mOk">تأیید</button><button class="btn g" id="mNo">انصراف</button></div></div></div>
+<div class="gtoast" id="gt"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const money=n=>fa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>{const d=new Date();return fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))};
+const icon={bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg>',bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>',menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM9 9h6M9 13h6"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'};
+
+/* ---------- state ---------- */
+const firsts=['مریم','علی','سارا','رضا','نگار','امیر','الهام','حسین','زهرا','محمد','پریا','کاوه','نازنین','مهدی','یاسمن','آرش'];
+const lasts=['احمدی','کریمی','رضایی','موسوی','حسینی','نوری','صادقی','جعفری','کاظمی','رستمی','یزدانی','شریفی'];
+const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const S={members:[],tables:[],staff:[],reqs:[],camps:[],feed:[],me:null,gstate:'scan',joined:0,baseMembers:1240,campSales:38600000};
+for(let i=0;i<14;i++){S.members.push({name:firsts[i%16]+' '+lasts[(i*5)%12],phone:'۰۹'+fa(String(120000000+Math.floor(rnd()*799999999)).slice(0,9)),visits:1+Math.floor(rnd()*14),last:1+Math.floor(rnd()*45),bd:fa(1+Math.floor(rnd()*29))+' '+months[Math.floor(rnd()*12)],gift:rnd()>.4?'مصرف شد':'فعال'})}
+const ST={free:'خالی',seated:'نشسته',ordered:'سفارش داده',served:'غذا رسیده',bill:'صورت‌حساب',clean:'آماده‌ی تمیزکاری'};
+const order=['free','seated','ordered','served','bill','clean'];
+const waiters=['علی','سمیرا','جواد'];
+for(let i=1;i<=16;i++){const st=[ 'served','ordered','free','seated','bill','served','free','ordered','free','served','clean','seated','free','ordered','served','free'][i-1];S.tables.push({n:i,st,since:Date.now()-((i*7)%40)*60000-(i===4?18*60000:0),w:waiters[i<=8?(i<=4?0:1):2],g:2+(i%4)})}
+S.staff=[
+ {n:'علی کاظمی',r:'گارسون · میز ۱ تا ۴',c:'#2F6FD0',on:true,in:'۱۱:۵۸',t:'۱–۴',resp:'۱:۲۰',rate:4.9},
+ {n:'سمیرا نوری',r:'گارسون · میز ۵ تا ۸',c:'#7A4FD0',on:true,in:'۱۲:۰۴',t:'۵–۸',resp:'۱:۴۵',rate:4.8},
+ {n:'جواد رستمی',r:'گارسون · تراس',c:'#2E8B57',on:true,in:'۱۷:۰۱',t:'۹–۱۶',resp:'۲:۳۰',rate:4.5},
+ {n:'مینا صادقی',r:'صندوق‌دار',c:'#EE7F1B',on:true,in:'۱۱:۵۰',t:'—',resp:'—',rate:4.9},
+ {n:'بهزاد یزدانی',r:'سرآشپز',c:'#123B2E',on:true,in:'۱۰:۳۰',t:'—',resp:'—',rate:4.7},
+ {n:'کیان شریفی',r:'گارسون · عصرها',c:'#D2453B',on:false,in:'—',t:'—',resp:'۲:۱۰',rate:4.6}];
+const shifts=S.staff.map((_,i)=>[0,1,2,3,4,5,6].map(d=>['m','e','o','m','e','m','e','o'][(i+d)%8]));
+const menu=[['پیش‌غذا',[['سوپ جو','با شیر و قارچ',185],['سالاد نارنج','کاهو، پرتقال، گردو',240]]],['غذای اصلی',[['چلوکباب برگ','۲۸۰ گرم فیله‌ی گوسفندی',890],['جوجه زعفرانی','با برنج ایرانی',620],['ماهی قزل‌آلا','کبابی، با سبزی پلو',710]]],['نوشیدنی',[['دوغ محلی','',75],['شربت بهارنارنج','خانگی',120]]]];
+
+function feed(ic,txt){S.feed.unshift({ic,txt,t:now()});S.feed=S.feed.slice(0,30);renderFeed()}
+['🧾|میز ۵ صورت‌حساب خواست','⭐|ریحانه امتیاز ۵ داد و به گوگل‌مپ رفت','🎂|پیامک تبریک تولد برای ۳ عضو ارسال شد','👋|نگار رضایی عضو باشگاه شد','🍽️|میز ۲ سفارش داد'].forEach(x=>{const[a,b]=x.split('|');S.feed.push({ic:a,txt:b,t:fa('1'+(9-S.feed.length)+':'+(10+S.feed.length*7))})});
+
+/* ---------- global ---------- */
+function toast(html){const el=document.createElement('div');el.className='gt';el.innerHTML=html;$('#gt').appendChild(el);setTimeout(()=>el.remove(),3600)}
+function phoneNtf(box,title,body,ic='💬'){const el=document.createElement('div');el.className='ntf';el.innerHTML=`<i>${ic}</i><div><b>${title} · الان</b>${body}</div>`;$(box).appendChild(el);setTimeout(()=>el.remove(),4200)}
+function confirmBox(t,p,ok){$('#mT').textContent=t;$('#mP').innerHTML=p;$('#modal').classList.add('on');$('#mOk').onclick=()=>{$('#modal').classList.remove('on');ok()};$('#mNo').onclick=()=>$('#modal').classList.remove('on')}
+setInterval(()=>$$('[data-clock]').forEach(e=>e.textContent=now()),1000);$$('[data-clock]').forEach(e=>e.textContent=now());
+
+$$('.views button').forEach(b=>b.onclick=()=>{$$('.views button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='waiter'){renderWaiter()}if(b.dataset.v==='manager'){renderAll()}window.scrollTo({top:0,behavior:'smooth'})});
+function gotoView(v){$(`.views button[data-v=${v}]`).click()}
+$$('.side button').forEach(b=>b.onclick=()=>pane(b.dataset.p));
+function pane(p){$$('.side button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));$$('.mp').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){pane(g.dataset.goto);if(g.id==='fillSlow'){$('#goal').value=`${slowLabel()} سالن را پر کن`;}}});
+
+/* ---------- GUEST ---------- */
+function gSteps(){const ord=['scan','join','otp','gift','home','review'];const ci=ord.indexOf(S.gstate==='done'?'review':S.gstate);$$('#gSteps li').forEach((li,i)=>{li.classList.toggle('now',i===ci);li.classList.toggle('done',i<ci||S.gstate==='done')})}
+function G(html){$('#gScr').innerHTML=`<div class="pane">${html}</div>`;$('#gScr').scrollTop=0;gSteps()}
+const head=`<div class="rhead"><span class="dot"></span><div><b>رستوران نارنج</b><span>میز ۷ · سالن اصلی</span></div><span class="tag" style="margin-inline-start:auto">باشگاه نارنج</span></div>`;
+function guest(){
+ const s=S.gstate;
+ if(s==='scan'){G(`${head}<div class="stand"><small>میز ۷</small><b>عضو باشگاه نارنج شو<br>پیش‌غذا مهمان ما</b><div class="qr"><div class="scanline"></div></div><small>با دوربین گوشی اسکن کنید</small></div><button class="btn o" id="scanBtn">اسکن QR میز ۷</button><p style="text-align:center;font-size:12px;color:var(--ink2);margin-top:10px">مشتری فقط دوربین گوشی را جلوی استند می‌گیرد</p>`);$('#scanBtn').onclick=()=>{S.gstate='join';guest()}}
+ if(s==='join'){G(`${head}<h3 style="font-family:var(--disp);font-weight:900;font-size:22px;margin:0 0 4px;line-height:1.4">به باشگاه نارنج خوش آمدید</h3><p style="font-size:13.5px;color:var(--ink2);margin:0 0 14px">با عضویت، یک پیش‌غذای رایگان همین الان و هدیه‌ی روز تولدتان را می‌گیرید.</p>
+ <div class="field"><label>نام و نام خانوادگی</label><input id="jn" value="سارا محمدی"></div>
+ <div class="field"><label>شماره موبایل</label><input id="jp" inputmode="numeric" value="۰۹۱۲۳۴۵۶۷۸۹" style="direction:ltr;text-align:right"></div>
+ <div class="row2"><div class="field"><label>روز تولد</label><select id="jd">${Array.from({length:31},(_,i)=>`<option ${i===23?'selected':''}>${fa(i+1)}</option>`).join('')}</select></div><div class="field"><label>ماه تولد</label><select id="jm">${months.map((m,i)=>`<option ${i===8?'selected':''}>${m}</option>`).join('')}</select></div></div>
+ <label class="check"><input type="checkbox" id="jc" checked>پیشنهادهای ویژه‌ی رستوران نارنج را پیامک کنید (هر وقت خواستید لغو می‌شود)</label>
+ <button class="btn" id="jBtn">دریافت کد تأیید</button>`);
+ $('#jBtn').onclick=()=>{const n=$('#jn').value.trim()||'مهمان';S.me={name:n,phone:$('#jp').value,bd:$('#jd').value+' '+$('#jm').value,code:'NJ-'+(4000+Math.floor(Math.random()*5999)),visits:1,stamps:1,gift:'فعال',consent:$('#jc').checked};S.gstate='otp';guest();setTimeout(()=>phoneNtf('#gToasts','پیامک · نارنج',`کد تأیید شما: ${fa(4821)}`),700)}}
+ if(s==='otp'){G(`${head}<h3 style="font-family:var(--disp);font-weight:900;font-size:22px;margin:4px 0">کد تأیید را وارد کنید</h3><p style="font-size:13.5px;color:var(--ink2);margin:0">به شماره‌ی <span class="num">${esc(S.me.phone)}</span> پیامک شد.</p>
+ <div class="otp">${[0,1,2,3].map(i=>`<input maxlength="1" inputmode="numeric" data-i="${i}">`).join('')}</div>
+ <button class="btn g" id="auto" style="margin-bottom:10px">پر کردن خودکار کد نمایشی (۴۸۲۱)</button><button class="btn" id="oBtn">تأیید و عضویت</button><p id="oErr" style="color:var(--red);font-size:13px;text-align:center;min-height:20px"></p>`);
+ const ins=$$('.otp input');ins.forEach((el,i)=>el.oninput=()=>{if(el.value&&ins[i+1])ins[i+1].focus()});ins[0].focus();
+ $('#auto').onclick=()=>{'۴۸۲۱'.split('').forEach((c,i)=>ins[i].value=c)};
+ $('#oBtn').onclick=()=>{const v=ins.map(i=>i.value).join('').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));if(v!=='4821'){$('#oErr').textContent='کد درست نیست؛ در دمو کد ۴۸۲۱ است.';return}
+  S.gstate='gift';S.joined++;S.members.unshift({name:S.me.name,phone:S.me.phone,visits:1,last:0,bd:S.me.bd,gift:'فعال',me:true});feed('👋',`${esc(S.me.name)} از میز ۷ عضو باشگاه شد`);toast(`<b>عضو جدید:</b> ${esc(S.me.name)} از میز ۷`);guest();setTimeout(()=>phoneNtf('#gToasts','پیامک · نارنج',`${esc(S.me.name.split(' ')[0])} جان، به باشگاه نارنج خوش آمدید! پیش‌غذای رایگان شما با کد ${S.me.code}`,'🎁'),600)}}
+ if(s==='gift'){G(`${head}<div class="gift"><small>هدیه‌ی عضویت شما</small><b>یک پیش‌غذای رایگان<br>مهمان رستوران نارنج</b><span class="code">${S.me.code}</span><p style="font-size:12.5px;margin:12px 0 0;opacity:.85">این کد را به گارسون نشان دهید. فقط یک بار قابل استفاده است.</p></div>
+ <div class="sms"><small>پیامک · رستوران نارنج</small>${esc(S.me.name.split(' ')[0])} جان، به باشگاه نارنج خوش آمدید! پیش‌غذای رایگان شما با کد ${S.me.code} آماده است. روز تولدتان هم یک هدیه منتظر شماست.</div>
+ <button class="btn" id="gBtn">ادامه: منو و خدمات میز</button>`);$('#gBtn').onclick=()=>{S.gstate='home';guest()}}
+ if(s==='home'){const m=S.me;G(`${head}<div class="mcard"><div class="t"><div><small style="opacity:.7;font-size:12px">کارت عضویت</small><br><b>${esc(m.name)}</b></div><span class="tag" style="background:var(--narenj);color:#fff">عضو</span></div><div class="stamps">${Array.from({length:8},(_,i)=>`<span class="${i<m.stamps?'f':''}"></span>`).join('')}</div><small style="display:block;margin-top:8px;opacity:.75;font-size:12px">هر ۸ بار آمدن، یک غذای اصلی مهمان ما</small></div>
+ <div class="acts"><button class="act ${S.called?'sent':''}" id="aCall">${icon.bell}${S.called?'گارسون در راه است':'صدا زدن گارسون'}</button><button class="act ${S.billed?'sent':''}" id="aBill">${icon.bill}${S.billed?'صورت‌حساب در راه است':'درخواست صورت‌حساب'}</button><button class="act" id="aMenu">${icon.menu}منو</button><button class="act" id="aRev">${icon.star}نظر بدهید</button></div>
+ <div id="menuBox"></div>`);
+ $('#aCall').onclick=()=>{if(S.called)return;S.called=true;addReq('call');guest()};
+ $('#aBill').onclick=()=>{if(S.billed)return;S.billed=true;addReq('bill');guest()};
+ $('#aMenu').onclick=()=>{$('#menuBox').innerHTML=menu.map(([c,items])=>`<div class="menu-cat">${c}</div>`+items.map(([n,d,p])=>`<div class="mi"><div><b>${n}</b>${d?`<span>${d}</span>`:''}</div><em>${money(p*1000)}</em></div>`).join('')).join('');$('#menuBox').scrollIntoView({behavior:'smooth'})};
+ $('#aRev').onclick=()=>{S.gstate='review';guest()}}
+ if(s==='review'){G(`${head}<h3 style="font-family:var(--disp);font-weight:900;font-size:22px;margin:6px 0;text-align:center">امشب چطور بود؟</h3><p style="text-align:center;font-size:13.5px;color:var(--ink2);margin:0">نظر شما مستقیم به مدیر رستوران می‌رسد.</p><div class="stars">${[1,2,3,4,5].map(i=>`<button data-r="${i}">★</button>`).join('')}</div><div id="rBox"></div>`);
+ $$('.stars button').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;$$('.stars button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));
+  if(r>=4){$('#rBox').innerHTML=`<div class="card" style="text-align:center"><b style="font-family:var(--disp);font-size:17px">ممنون از لطف شما!</b><p style="font-size:13.5px;color:var(--ink2);margin:6px 0 12px">اگر وقت دارید، همین نظر را در گوگل‌مپ هم بنویسید تا بقیه هم نارنج را پیدا کنند.</p><button class="btn o" id="toMap">نوشتن نظر در گوگل‌مپ</button></div>`;$('#toMap').onclick=()=>{feed('⭐',`${esc(S.me.name)} امتیاز ${fa(r)} داد و به گوگل‌مپ رفت`);S.gstate='done';doneScreen('رفتید به صفحه‌ی رستوران در گوگل‌مپ (در دمو باز نمی‌شود).')}}
+  else{$('#rBox').innerHTML=`<div class="field"><label>چه چیزی بهتر می‌شد؟</label><textarea id="rTxt" rows="3">غذا کمی دیر رسید</textarea></div><button class="btn" id="rSend">ارسال برای مدیر</button>`;$('#rSend').onclick=()=>{feed('⚠️',`نظر ${fa(r)} ستاره از میز ۷: «${esc($('#rTxt').value)}» (فقط برای مدیر)`);toast(`<b>نظر خصوصی:</b> ${fa(r)} ستاره از میز ۷`);S.gstate='done';doneScreen('نظر شما فقط برای مدیر رستوران ارسال شد و جایی منتشر نمی‌شود.')}}})}
+}
+function doneScreen(t){G(`${head}<div style="text-align:center;padding:30px 6px"><div style="font-size:54px">🍊</div><h3 style="font-family:var(--disp);font-weight:900;font-size:22px;margin:8px 0">ممنون که آمدید</h3><p style="font-size:14px;color:var(--ink2)">${t}</p><div class="sms" style="text-align:right"><small>پیامک · ۳۰ روز بعد اگر نیامدید</small>${esc(S.me.name.split(' ')[0])} جان، دلمان برایتان تنگ شده! این هفته یک دسر مهمان نارنج باشید.</div><button class="btn g" id="again" style="margin-top:14px">شروع دوباره‌ی دمو</button></div>`);$('#again').onclick=()=>{S.gstate='scan';S.called=S.billed=false;S.me=null;guest()}}
+
+/* ---------- WAITER ---------- */
+function addReq(type){S.reqs.unshift({id:Date.now(),t:7,type,at:Date.now(),name:S.me?S.me.name:'',st:'new'});feed(type==='call'?'🔔':'🧾',`میز ۷ ${type==='call'?'گارسون را صدا زد':'صورت‌حساب خواست'}`);toast(`<b>میز ۷:</b> ${type==='call'?'گارسون را صدا زد':'صورت‌حساب خواست'} · روی گوشی سمیرا`);const t=S.tables.find(x=>x.n===7);if(type==='bill'){t.st='bill';t.since=Date.now()}else if(t.st==='free'){t.st='seated';t.since=Date.now()}badge();if($('#v-waiter').classList.contains('on'))renderWaiter()}
+function badge(){const n=S.reqs.filter(r=>r.st==='new').length;$('#wBadge').hidden=!n;$('#wBadge').textContent=fa(n)}
+function renderWaiter(){
+ const mine=S.tables.filter(t=>[5,6,7,8].includes(t.n));
+ const reqs=S.reqs.filter(r=>r.st!=='done');
+ $('#wScr').innerHTML=`<div class="pane"><div class="rhead"><span class="av" style="background:#7A4FD0;margin:0">س</span><div><b>سمیرا · گارسون</b><span>سالن اصلی · میزهای ۵ تا ۸</span></div><span class="tag" style="margin-inline-start:auto;background:#E6F4EC;color:#2E8B57">در شیفت</span></div>
+ <div class="sec-t">درخواست‌ها <span class="tag num">${fa(reqs.length)}</span></div>
+ <div class="wq">${reqs.length?reqs.map(r=>`<div class="req ${r.st==='new'?'new':''}"><span class="tn">${fa(r.t)}</span><div><b>${r.type==='call'?'گارسون را صدا زد':'صورت‌حساب می‌خواهد'}</b><span>${r.name?esc(r.name)+' · ':''}${fa(Math.max(0,Math.round((Date.now()-r.at)/60000)))} دقیقه پیش</span></div><button class="btn ${r.st==='new'?'o':''} s" data-rq="${r.id}">${r.st==='new'?'می‌روم':'انجام شد'}</button></div>`).join(''):'<div class="empty">درخواستی ندارید.<br>از تب «مشتری سر میز» گارسون را صدا بزنید.</div>'}</div>
+ <div class="sec-t">تأیید کد هدیه</div>
+ <div class="card"><div class="row2" style="grid-template-columns:1fr auto;align-items:end"><div class="field" style="margin:0"><label>کد مشتری</label><input id="gc" placeholder="${S.me?S.me.code:'NJ-0000'}" style="direction:ltr;text-align:right"></div><button class="btn s" id="gcBtn">بررسی</button></div><p id="gcMsg" style="font-size:13px;margin:8px 0 0;min-height:20px"></p></div>
+ <div class="sec-t">میزهای من</div>
+ <div class="mytables">${mine.map(t=>`<button class="mt s-${t.st}" data-mt="${t.n}"><b>${fa(t.n)}</b>${ST[t.st]}</button>`).join('')}</div>
+ <p style="font-size:12px;color:var(--ink2);text-align:center;margin-top:10px">برای مرحله‌ی بعد، روی میز بزنید</p></div>`;
+ $$('[data-rq]').forEach(b=>b.onclick=()=>{const r=S.reqs.find(x=>x.id==b.dataset.rq);if(r.st==='new'){r.st='going';feed('🏃',`سمیرا به میز ${fa(r.t)} رفت`)}else{r.st='done';feed('✅',`درخواست میز ${fa(r.t)} انجام شد`)}badge();renderWaiter()});
+ $('#gcBtn').onclick=()=>{const v=$('#gc').value.trim().toUpperCase();if(!v&&S.me){$('#gc').value=S.me.code}const code=($('#gc').value||'').trim().toUpperCase();
+  if(S.me&&code===S.me.code){if(S.me.gift==='مصرف شد'){$('#gcMsg').innerHTML='<span style="color:var(--red)">این کد قبلاً استفاده شده است.</span>';return}S.me.gift='مصرف شد';const mm=S.members.find(x=>x.me);if(mm)mm.gift='مصرف شد';$('#gcMsg').innerHTML=`<span style="color:#2E8B57;font-weight:800">✓ معتبر است. پیش‌غذای رایگان برای ${esc(S.me.name)} ثبت شد.</span>`;feed('🎁',`هدیه‌ی ${esc(S.me.name)} تحویل شد`)}
+  else $('#gcMsg').innerHTML='<span style="color:var(--red)">کد پیدا نشد. اول در تب مشتری عضو شوید.</span>'};
+ $$('[data-mt]').forEach(b=>b.onclick=()=>{const t=S.tables.find(x=>x.n==b.dataset.mt);t.st=order[(order.indexOf(t.st)+1)%order.length];t.since=Date.now();renderWaiter()});
+}
+
+/* ---------- MANAGER ---------- */
+const dayNames=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const hours=[12,13,14,15,16,17,18,19,20,21,22,23];
+const traffic=dayNames.map((d,di)=>hours.map(h=>{let v=h<15?60+(h===13?35:0):h<19?18+(h===17?-6:0)+(h===16?-4:0):70+(h>=20&&h<=21?28:0);if(di>=5)v+=22;if(di===4&&h>=16&&h<=17)v-=8;return Math.max(6,v+((di*7+h*3)%11))}));
+let selDay=4;
+function slowIdx(){const r=traffic[selDay];let m=0;r.forEach((v,i)=>{if(v<r[m])m=i});return m}
+function slowLabel(){const i=slowIdx();return `${dayNames[selDay]} ساعت ${fa(hours[i])} تا ${fa(hours[i]+2)}`}
+function renderDash(){
+ const d=new Date();$('#dashDate').textContent='امروز، '+new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(d);
+ $('#kMembers').textContent=money(S.baseMembers+S.joined);$('#kNew').textContent=`+${fa(17+S.joined)} عضو جدید امروز`;
+ const busy=S.tables.filter(t=>t.st!=='free').length;$('#kTables').textContent=`${fa(busy)} از ${fa(16)}`;const late=lateCount();$('#kTablesSub').textContent=late?`${fa(late)} میز معطل مانده`:'همه‌چیز روبه‌راه است';$('#kTablesSub').style.color=late?'var(--red)':'var(--ink2)';
+ $('#kCamp').textContent=money(S.campSales);$('#kRate').textContent='۴٫۷';$('#kRateSub').textContent='۸۶ نظر جدید در گوگل‌مپ';
+ $('#days').innerHTML=dayNames.map((n,i)=>`<button class="chip ${i===selDay?'on':''}" data-d="${i}">${n}</button>`).join('');
+ $$('#days .chip').forEach(c=>c.onclick=()=>{selDay=+c.dataset.d;renderDash()});
+ const r=traffic[selDay],mx=Math.max(...r),si=slowIdx();
+ $('#chart').innerHTML=r.map((v,i)=>`<div class="bar ${i===si||i===si+1?'slow':''}" title="${fa(v)} مهمان"><i style="height:${v/mx*100}%"></i></div>`).join('');
+ $$('#chart .bar.slow').forEach((b,i)=>{if(i)b.classList.add('x')});
+ $('#xl').innerHTML=hours.map(h=>`<span>${fa(h)}</span>`).join('');$('#slowTxt').textContent=slowLabel();
+ renderFeed();
+}
+function renderFeed(){if(!$('#feed'))return;$('#feed').innerHTML=S.feed.map(f=>`<div class="fe"><i>${f.ic}</i><span>${f.txt}</span><time>${f.t}</time></div>`).join('')}
+function lateCount(){return S.tables.filter(isLate).length}
+function isLate(t){return['seated','ordered'].includes(t.st)&&Date.now()-t.since>15*60000}
+function renderTables(){
+ $('#legend').innerHTML=order.map(s=>`<span class="s-${s}">${ST[s]}</span>`).join('');
+ const card=t=>{const m=Math.round((Date.now()-t.since)/60000);return `<button class="tb s-${t.st} ${isLate(t)?'late':''}" data-tb="${t.n}"><span class="n">${fa(t.n)}</span><span class="st">${ST[t.st]}</span><span class="meta">${t.st==='free'?'آماده‌ی پذیرش':`${fa(t.g)} نفر · ${fa(m)} دقیقه`}<br>${t.w}</span></button>`};
+ $('#floorA').innerHTML=S.tables.filter(t=>t.n<=8).map(card).join('');$('#floorB').innerHTML=S.tables.filter(t=>t.n>8).map(card).join('');
+ const l=lateCount();$('#lateBadge').hidden=!l;$('#lateBadge').textContent=fa(l);
+ $$('[data-tb]').forEach(b=>b.onclick=e=>{e.stopPropagation();openPop(b,S.tables.find(t=>t.n==b.dataset.tb))});
+}
+function openPop(el,t){closePop();const p=document.createElement('div');p.className='pop';p.id='pop';p.innerHTML=`<div style="font-weight:800;padding:4px 10px 6px;font-family:var(--disp)">میز ${fa(t.n)}</div>`+order.map(s=>`<button class="s-${s}" data-s="${s}">${ST[s]}</button>`).join('');document.body.appendChild(p);const r=el.getBoundingClientRect();p.style.top=Math.min(window.innerHeight-p.offsetHeight-10,r.bottom+6)+'px';p.style.left=Math.max(10,Math.min(window.innerWidth-p.offsetWidth-10,r.left))+'px';
+ p.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.st=b.dataset.s;t.since=Date.now();if(t.st==='seated')t.g=2+Math.floor(Math.random()*4);feed('🪑',`میز ${fa(t.n)}: ${ST[t.st]}`);closePop();renderTables();renderDash()})}
+function closePop(){const p=$('#pop');if(p)p.remove()}
+document.addEventListener('click',e=>{if(!e.target.closest('#pop'))closePop()});
+function renderStaff(){
+ $('#onShift').textContent=`${fa(S.staff.filter(s=>s.on).length)} نفر در شیفت`;
+ $('#staffT').innerHTML=S.staff.map((s,i)=>`<tr><td><span class="av" style="background:${s.c}">${s.n[0]}</span><b>${s.n}</b><br><span class="role" style="margin-inline-start:42px">${s.r}</span></td><td><button class="sw ${s.on?'on':''}" data-sw="${i}" aria-label="در شیفت"></button></td><td class="hm num">${s.in}</td><td class="hm num">${s.t}</td><td class="num">${s.resp==='—'?'—':s.resp+' دقیقه'}</td><td><span class="rate">${'★'.repeat(Math.round(s.rate))}</span> <span class="num">${fa(String(s.rate).replace('.','٫'))}</span></td></tr>`).join('');
+ $$('[data-sw]').forEach(b=>b.onclick=()=>{const s=S.staff[b.dataset.sw];s.on=!s.on;s.in=s.on?now():'—';feed(s.on?'🟢':'⚪',`${s.n} ${s.on?'وارد شیفت شد':'از شیفت خارج شد'}`);toast(`<b>${s.n}</b> ${s.on?'ورود ثبت شد':'خروج ثبت شد'}`);renderStaff()});
+ const lab={m:'صبح',e:'عصر',o:'آف'};
+ $('#shift').innerHTML=`<span></span>${dayNames.map(d=>`<span class="h">${d}</span>`).join('')}`+S.staff.map((s,i)=>`<span class="nm">${s.n.split(' ')[0]}</span>`+shifts[i].map((v,d)=>`<button class="sh-${v}" data-sh="${i},${d}">${lab[v]}</button>`).join('')).join('');
+ $$('[data-sh]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.sh.split(',').map(Number);const c=['m','e','o'];shifts[i][d]=c[(c.indexOf(shifts[i][d])+1)%3];renderStaff()});
+}
+/* campaigns */
+const auds=[['all','همه‌ی اعضا',()=>S.baseMembers+S.joined],['loyal','مشتری‌های ثابت (۳ بار به بالا)',()=>412],['lost','۳۰ روز است نیامده‌اند',()=>286],['bday','متولدین این ماه',()=>97]];
+const presets=['چهارشنبه عصر سالن را پر کن','غذای جدید را معرفی کن','مشتری‌هایی که نیامده‌اند را برگردان','برای شب یلدا رزرو بگیر'];
+function renderCamp(){
+ $('#presets').innerHTML=presets.map(p=>`<button>${p}</button>`).join('');$$('#presets button').forEach(b=>b.onclick=()=>{$('#goal').value=b.textContent;if(/نیامده/.test(b.textContent))$('#aud input[value=lost]').checked=true;if(/یلدا/.test(b.textContent))$('#aud input[value=all]').checked=true});
+ if(!$('#aud').children.length)$('#aud').innerHTML=auds.map(([v,l,f],i)=>`<label><span><input type="radio" name="aud" value="${v}" ${i===0?'checked':''}>${l}</span><em class="num">${money(f())} نفر</em></label>`).join('');
+ $('#cal').innerHTML=[['شب یلدا','۳۰ آذر','برای شب یلدا رزرو بگیر'],['ولادت حضرت علی (ع)','۱۲ دی','برای روز پدر میز خانوادگی پیشنهاد بده'],['بازی ایران در جام جهانی','خرداد','برای تماشای بازی با تلویزیون بزرگ دعوت کن'],['هر چهارشنبه عصر','هفتگی','چهارشنبه عصر سالن را پر کن']].map(([a,b,g])=>`<div><span><b>${a}</b> · ${b}</span><button data-g="${g}">بنویس</button></div>`).join('');
+ $$('#cal button').forEach(b=>b.onclick=()=>{$('#goal').value=b.dataset.g;$('#gen').click()});
+ renderHist();
+}
+let chosen=null,vars=[];
+function writeVars(goal,aud){
+ const g=goal||'سالن را پر کن';const when=(g.match(/(شنبه|یکشنبه|دوشنبه|سه‌شنبه|چهارشنبه|پنجشنبه|جمعه)[^،.]*?(عصر|ظهر|شب)?/)||[''])[0].trim()||'امروز';
+ const yalda=/یلدا/.test(g),newf=/جدید|معرفی/.test(g),lost=aud==='lost'||/نیامده|برگردان/.test(g),bday=aud==='bday';
+ let v;
+ if(yalda)v=[['صمیمی','{n} جان، شب یلدا را با خانواده کنار نارنج بگذرانید 🍉 برای میزهای یلدا یک دیس آجیل و انار مهمان ما. رزرو: پاسخ «۱»'],['فوریت','فقط ۱۲ میز برای شب یلدا مانده! {n} جان، اگر می‌خواهید کنار هم باشید، همین امروز با پاسخ «۱» رزرو کنید. نارنج'],['ارزش','منوی ویژه‌ی یلدا در نارنج: چلوکباب + دسر انار + چای زعفرانی. {n} جان، برای رزرو «۱» بفرستید.']];
+ else if(newf)v=[['کنجکاوی','{n} جان، یک غذای تازه به منوی نارنج اضافه شد: ماهی قزل‌آلا با سبزی پلو. این هفته برای اعضا با سالاد مهمان ما.'],['صمیمی','{n} جان، سرآشپز نارنج یک غذای جدید پخته و دوست دارد اول شما امتحانش کنید. تا جمعه، سالاد نارنج مهمان ما.'],['کوتاه','غذای جدید نارنج رسید! {n} جان، تا جمعه برای اعضا با سالاد رایگان. کد: NEW']];
+ else if(lost)v=[['دلتنگی','{n} جان، دلمان برایتان تنگ شده! این هفته یک دسر مهمان نارنج باشید. کد: BACK'],['هدیه','{n} جان، مدتی است ندیده‌ایمتان. تا آخر هفته ۲۰٪ تخفیف روی غذای اصلی، فقط برای شما. کد: BACK20'],['کوتاه','نارنج منتظر شماست، {n} جان! این هفته شربت بهارنارنج مهمان ما.']];
+ else if(bday)v=[['تولد','{n} جان، تولدتان مبارک! 🎂 این ماه یک دسر و شمع تولد مهمان نارنج. کد: BDAY'],['خانوادگی','{n} جان، تولدتان را در نارنج جشن بگیرید؛ برای میزهای ۴ نفر به بالا کیک کوچک هدیه ماست.'],['کوتاه','تولدتان مبارک {n} جان! هدیه‌تان در نارنج منتظر است. کد: BDAY']];
+ else v=[['فوریت',`فقط ${when}! {n} جان، هر چلوکباب برگ = یک جوجه نصف قیمت. این پیام را به گارسون نشان دهید. نارنج`],['صمیمی',`{n} جان، ${when} نارنج آرام‌تر است و جای دنج کنار پنجره منتظر شماست. سوپ و دوغ مهمان ما.`],['ارزش',`${when} در نارنج: ۲ غذای اصلی + ۲ نوشیدنی با ۲۵٪ تخفیف ویژه‌ی اعضا. کد: NJ25`]];
+ return v.map(([l,t])=>({l,t}));
+}
+$('#gen').onclick=()=>{const aud=$('#aud input:checked').value;$('#vars').innerHTML='<div class="shimmer"></div><div class="shimmer"></div><div class="shimmer"></div>';$('#varSub').textContent='در حال نوشتن از روی منوی رستوران…';$('#sendBox').hidden=true;
+ setTimeout(()=>{vars=writeVars($('#goal').value,aud);chosen=0;showVars()},1300)};
+function parts(t){return Math.ceil(t.length/67)}
+function showVars(){const aud=auds.find(a=>a[0]===$('#aud input:checked').value);$('#varSub').textContent=`برای «${aud[1]}» · به جای «سارا» اسم هر مشتری می‌نشیند`;
+ $('#vars').innerHTML=vars.map((v,i)=>`<div class="var ${i===chosen?'on':''}" data-v="${i}"><span class="lb">پیشنهاد ${fa(i+1)} · ${v.l}</span><p>${esc(v.t.replace('{n}','سارا'))}</p><div class="meta"><span>${fa(v.t.length)} حرف</span><span>${fa(parts(v.t))} پارت پیامک</span></div></div>`).join('');
+ $$('#vars .var').forEach(el=>el.onclick=()=>{chosen=+el.dataset.v;showVars()});
+ const n=aud[2]();$('#cost').value=`حدود ${money(n*parts(vars[chosen].t)*350)} تومان`;$('#sendBox').hidden=false}
+$('#send').onclick=()=>{const aud=auds.find(a=>a[0]===$('#aud input:checked').value),n=aud[2](),v=vars[chosen];
+ confirmBox('ارسال کمپین؟',`این پیامک برای <b>${money(n)} نفر</b> (${aud[1]}) ${$('#when').value} ارسال می‌شود.<br><br>«${esc(v.t.replace('{n}','سارا'))}»`,()=>{const c={goal:$('#goal').value||'کمپین',aud:aud[1],n,when:$('#when').value,sent:0,used:0,sales:0};S.camps.unshift(c);renderHist();toast(`<b>کمپین ثبت شد</b> · ${money(n)} گیرنده`);feed('📣',`کمپین «${esc(c.goal)}» برای ${money(n)} نفر ارسال شد`);
+ let k=0;const iv=setInterval(()=>{k++;c.sent=Math.min(n,Math.round(n*k/4));if(k>=4){c.used=Math.round(n*0.052);c.sales=c.used*1.9*890000/2;S.campSales+=c.sales;clearInterval(iv);toast(`<b>نتیجه:</b> ${fa(c.used)} نفر با کد کمپین آمدند`);renderDash()}renderHist()},900)})};
+function renderHist(){const base=[{goal:'سه‌شنبه ظهر سالن را پر کن',aud:'همه‌ی اعضا',n:1180,sent:1180,used:64,sales:27400000},{goal:'تبریک تولد آبان',aud:'متولدین این ماه',n:91,sent:91,used:23,sales:11200000}];
+ $('#hist').innerHTML=[...S.camps,...base].map(c=>`<div class="hi"><b>${esc(c.goal)}</b><span class="tag">${c.sent<c.n?'در حال ارسال…':'ارسال شد'}</span><div class="r"><span>گیرنده: <strong class="num">${money(c.sent)}</strong></span><span>استفاده از کد: <strong class="num">${c.used?money(c.used):'—'}</strong></span><span>فروش: <strong class="num">${c.sales?money(c.sales):'—'}</strong></span></div></div>`).join('')}
+/* club */
+const autos=[['تبریک تولد','روز تولد، با یک دسر هدیه','{n} جان، تولدتان مبارک! این هفته یک دسر مهمان نارنج.',true],['برگرداندن مشتری','عضوی که ۳۰ روز نیامده','{n} جان، دلمان برایتان تنگ شده! این هفته شربت بهارنارنج مهمان ما.',true],['یادآوری هدیه','۲ روز قبل از تمام شدن اعتبار کد','{n} جان، پیش‌غذای رایگان شما فقط تا پنجشنبه اعتبار دارد.',true],['نظرسنجی بعد از غذا','۲ ساعت بعد از صورت‌حساب','{n} جان، امشب چطور بود؟ با یک لمس نظر بدهید.',false]];
+function renderClub(){
+ $('#autos').innerHTML=autos.map((a,i)=>`<div class="auto"><button class="sw ${a[3]?'on':''}" data-au="${i}" aria-label="${a[0]}"></button><div><b>${a[0]}</b><span>${a[1]}</span><div class="sms"><small>نمونه‌ی پیامک</small>${a[2].replace('{n}','مریم')}</div></div></div>`).join('');
+ $$('[data-au]').forEach(b=>b.onclick=()=>{autos[b.dataset.au][3]=!autos[b.dataset.au][3];renderClub()});
+ const q=($('#q').value||'').trim();const list=S.members.filter(m=>!q||m.name.includes(q)||m.phone.includes(q));
+ $('#mCount').textContent=money(S.baseMembers+S.joined)+' نفر';
+ $('#memT').innerHTML=list.map(m=>`<tr ${m.me?'style="background:var(--narenj3)"':''}><td><b>${esc(m.name)}</b>${m.me?' <span class="tag">همین الان</span>':''}</td><td class="hm num" style="direction:ltr;text-align:right">${m.phone}</td><td class="num">${fa(m.visits)} بار</td><td>${m.last===0?'امروز':fa(m.last)+' روز پیش'}</td><td class="hm">${m.bd}</td><td><span class="tag" style="${m.gift==='فعال'?'background:var(--narenj3);color:var(--narenj2)':''}">${m.gift}</span></td></tr>`).join('');
+}
+$('#q').oninput=renderClub;
+function renderAll(){renderDash();renderTables();renderStaff();renderCamp();renderClub()}
+setInterval(()=>{if($('#v-manager').classList.contains('on')&&$('#p-tables').classList.contains('on'))renderTables()},30000);
+
+guest();renderAll();badge();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دموی سیستم اختصاصی آرایشگاه · میتیک</title>
+<meta name="theme-color" content="#15233F">
+<style>
+@font-face{font-family:Estedad;src:url(../fonts/Estedad-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(../fonts/Vazirmatn-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --navy:#15233F;--navy2:#22355C;--navy3:#E7EBF3;
+  --red:#C42B32;--red2:#9E1F25;--red3:#FBE9EA;
+  --bone:#F5F2EC;--paper:#FFFEFB;--ink:#16181D;--ink2:#5A5E68;--line:#E3DFD6;
+  --brass:#B88A3E;--green:#2E8B57;
+  --disp:Estedad,Vazirmatn,Tahoma,sans-serif;--r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bone);color:var(--ink);font:15px/1.75 Vazirmatn,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.num{font-feature-settings:"tnum"}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:19px;white-space:nowrap;line-height:1.3}
+.brand small{display:block;font-family:Vazirmatn;font-weight:500;font-size:12px;opacity:.7}
+.pole{width:16px;height:34px;border-radius:8px;background:repeating-linear-gradient(135deg,#fff 0 5px,var(--red) 5px 10px,#fff 10px 15px,#3B6FD4 15px 20px);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.views{display:flex;gap:6px;margin-inline-start:auto;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
+.views button{border:0;background:transparent;color:#fff;opacity:.75;padding:7px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.views button.on{background:#fff;color:var(--navy);opacity:1}
+.views .b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;margin-inline-start:6px;padding:0 5px}
+.views .b[hidden]{display:none}
+.mitic{font-size:12px;opacity:.65;white-space:nowrap}.mitic b{color:#F2B33D;font-weight:800}
+.stage{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}.view.on{display:block}
+.split{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+.explain h1{font-family:var(--disp);font-weight:900;font-size:34px;line-height:1.35;margin:8px 0 10px;color:var(--navy)}
+.explain p{color:var(--ink2);max-width:52ch;margin:0 0 14px}
+.hint{display:inline-flex;gap:8px;align-items:center;background:var(--red3);color:var(--red2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.feat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.feat b{display:block;font-family:var(--disp);font-weight:800;font-size:15.5px;margin:6px 0 2px}
+.feat span{font-size:13.5px;color:var(--ink2)}
+.feat svg{width:26px;height:26px;color:var(--red)}
+.phone{width:380px;height:760px;border-radius:46px;background:#0D0F14;padding:12px;box-shadow:0 40px 80px -30px rgba(21,35,63,.55);position:sticky;top:78px}
+.screen{width:100%;height:100%;border-radius:36px;background:var(--paper);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#0D0F14;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 4px;font-size:12px;font-weight:700}
+.scr{flex:1;overflow-y:auto;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.pane{padding:6px 20px 24px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.shop{border-radius:22px;background:var(--navy);color:#fff;padding:20px 18px;position:relative;overflow:hidden;margin-bottom:14px}
+.shop::after{content:"";position:absolute;left:-30px;top:-20px;width:120px;height:200px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,rgba(196,43,50,.35) 10px 20px);transform:rotate(12deg)}
+.shop>*{position:relative;z-index:1}
+.shop b{font-family:var(--disp);font-weight:900;font-size:24px;display:block;line-height:1.3}
+.shop span{font-size:12.5px;opacity:.75}
+.shop .rt{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;font-size:12px;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;padding:14px 16px;font-size:15.5px;transition:transform .1s}
+.btn:active{transform:scale(.98)}.btn.r{background:var(--red)}.btn.g{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.s{padding:8px 12px;font-size:13.5px;border-radius:10px;width:auto}
+.btn:disabled{opacity:.4;cursor:default}
+.back{border:0;background:none;color:var(--ink2);font-weight:700;font-size:13.5px;padding:4px 0 8px}
+.ttl{font-family:var(--disp);font-weight:900;font-size:21px;margin:2px 0 2px;line-height:1.4}
+.sub{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.prog{display:flex;gap:5px;margin:0 0 14px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--red)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:9px;transition:.15s}
+.opt:hover{border-color:var(--navy2)}
+.opt.on{border-color:var(--red);background:var(--red3)}
+.opt b{display:block;font-size:15px}.opt span{font-size:12.5px;color:var(--ink2)}
+.opt em{font-style:normal;font-weight:800;margin-inline-start:auto;white-space:nowrap;font-size:14px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-family:var(--disp);font-size:18px}
+.dayrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.day{flex:none;width:62px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 0;text-align:center;font-size:12px;color:var(--ink2)}
+.day b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink);font-weight:900;line-height:1.3}
+.day.on{background:var(--navy);border-color:var(--navy);color:#fff}.day.on b{color:#fff}
+.day.off{opacity:.4;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 0;font-weight:800;font-size:13.5px}
+.slot.on{background:var(--red);border-color:var(--red);color:#fff}
+.slot:disabled{background:#F1EEE7;color:#B9B4A8;text-decoration:line-through;cursor:default}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--ink2)}
+.field input,.field select{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;outline:none}
+.field input:focus{border-color:var(--navy)}
+.sum{background:var(--navy3);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum span{color:var(--ink2)}
+.ok{text-align:center;padding:6px 0 4px}
+.ok .c{width:74px;height:74px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:4px auto 10px;font-size:36px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.sms{background:#ECEBE8;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:13.5px;margin:10px 0;text-align:right}
+.sms small{display:block;color:var(--ink2);font-size:11px;margin-bottom:2px}
+.card10{border-radius:22px;background:linear-gradient(140deg,var(--navy),var(--navy2));color:#fff;padding:18px;margin-bottom:14px}
+.card10 .t{display:flex;justify-content:space-between;align-items:center}
+.card10 b{font-family:var(--disp);font-weight:900;font-size:18px}
+.st10{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 8px}
+.st10 span{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:18px}
+.st10 span.f{background:#fff;border:0;color:var(--red)}
+.st10 span.g{border:1.5px solid #F2B33D;color:#F2B33D;font-size:11px;font-weight:800}
+.st10 span.new{animation:pop .5s}
+.list{display:grid;gap:8px}
+.li{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:13.5px}
+.li span{color:var(--ink2);font-size:12.5px}
+.toastc{position:absolute;top:50px;left:12px;right:12px;z-index:9;display:grid;gap:8px;pointer-events:none}
+.ntf{background:rgba(22,24,29,.92);color:#fff;border-radius:18px;padding:10px 13px;font-size:13px;animation:drop .4s;display:flex;gap:10px}
+.ntf i{flex:none;width:30px;height:30px;border-radius:8px;background:#3BB273;display:grid;place-items:center;font-style:normal}
+.ntf b{display:block;font-size:12px;opacity:.75;font-weight:600}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+/* owner */
+.mgr{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:78px;background:var(--navy);color:#fff;border-radius:20px;padding:14px;display:grid;gap:4px}
+.side .who{display:flex;gap:10px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.side .who b{display:block;font-family:var(--disp);font-weight:900;line-height:1.3}.side .who span{font-size:12px;opacity:.65}
+.side button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;opacity:.72;padding:10px 12px;border-radius:12px;font-weight:700;text-align:right}
+.side button svg{width:19px;height:19px;flex:none}
+.side button.on{background:rgba(255,255,255,.12);opacity:1}
+.mp{display:none;animation:in .3s}.mp.on{display:block}
+.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.mh h2{font-family:var(--disp);font-weight:900;font-size:26px;margin:0;line-height:1.3;color:var(--navy)}
+.mh p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi span{font-size:13px;color:var(--ink2);font-weight:600}
+.kpi b{display:block;font-family:var(--disp);font-weight:900;font-size:28px;line-height:1.3;margin-top:4px}
+.kpi small{font-size:12px;color:var(--green);font-weight:700}
+.kpi.hl{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.hl span{color:rgba(255,255,255,.7)}.kpi.hl small{color:#FFB3B6}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h3{font-family:var(--disp);font-weight:800;font-size:16px;margin:0 0 4px}
+.panel .sub{margin-bottom:12px}
+.sched{display:grid;grid-template-columns:58px repeat(3,1fr);border-top:1px solid var(--line)}
+.sched .hd{position:sticky;top:0;background:#fff;padding:10px 8px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.sched .hd .av{width:30px;height:30px;font-size:13px}
+.sched .tm{font-size:12px;color:var(--ink2);padding:0 6px;height:56px;border-bottom:1px dashed #EEEAE1;display:flex;align-items:flex-start;padding-top:2px}
+.col{position:relative;border-inline-start:1px solid #EEEAE1}
+.col .cell{height:56px;border-bottom:1px dashed #EEEAE1}
+.bk{position:absolute;inset-inline:5px;border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.45;overflow:hidden;border-inline-start:4px solid var(--c);background:var(--bg)}
+.bk b{display:block;font-size:12.5px}
+.bk.new{animation:glow 1.4s 3}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(196,43,50,.25)}}
+.nowline{position:absolute;inset-inline:0;height:2px;background:var(--red);z-index:2}
+.nowline::before{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:11px 10px;border-bottom:1px solid #F1EEE7;vertical-align:middle}
+.tag{display:inline-block;background:var(--navy3);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tag.r{background:var(--red3);color:var(--red2)}.tag.gr{background:#E6F4EC;color:var(--green)}
+.mini10{display:inline-flex;gap:3px;vertical-align:middle}.mini10 i{width:9px;height:9px;border-radius:50%;background:var(--line)}.mini10 i.f{background:var(--red)}
+.autos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.auto{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.auto .h{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.auto b{font-family:var(--disp);font-weight:800;font-size:15.5px}
+.auto .when{font-size:13px;color:var(--ink2);margin:2px 0 8px}
+.auto .sms{margin:0 0 10px}
+.auto .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);border-top:1px solid #F1EEE7;padding-top:10px}
+.sw{width:44px;height:26px;border-radius:13px;background:#D6D2C8;border:0;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--green)}.sw.on::after{right:21px}
+.search{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;width:240px;outline:none;background:#fff}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid var(--line);padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11.5px;color:var(--ink2)}
+.bars i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--navy3)}
+.bars div.hi i{background:var(--navy)}
+.xl{display:flex;gap:10px;font-size:11.5px;color:var(--ink2);margin-top:6px}.xl span{flex:1;text-align:center}
+.feed{display:grid;max-height:300px;overflow:auto}
+.fe{display:flex;gap:10px;padding:9px 2px;border-bottom:1px solid #F1EEE7;font-size:13.5px;animation:in .3s}
+.fe i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;background:var(--navy3)}
+.fe time{margin-inline-start:auto;color:var(--ink2);font-size:12px}
+.gtoast{position:fixed;bottom:22px;left:22px;z-index:90;display:grid;gap:8px}
+.gt{background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;animation:in .3s}
+.gt b{color:#FFB3B6}
+.foot{text-align:center;font-size:13px;color:var(--ink2);padding:10px 0 30px}.foot b{color:var(--navy)}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.autos{grid-template-columns:1fr}}
+@media (max-width:860px){
+ .split{grid-template-columns:1fr;gap:18px}.explain{order:-1}.explain p,.feats{display:none}
+ .phone{width:100%;max-width:400px;margin:0 auto;height:auto;min-height:720px;position:static}
+ .mgr{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;padding:8px;border-radius:16px}.side .who{display:none}.side button{white-space:nowrap;padding:8px 12px}
+ .top{flex-wrap:wrap;padding:10px 14px}.views{order:3;width:100%;margin:0}.views button{flex:1}.mitic{display:none}
+ .stage{padding:18px 12px 50px}.explain h1{font-size:26px}.search{width:100%}table.t .hm{display:none}
+ .sched{grid-template-columns:44px repeat(3,minmax(110px,1fr));overflow-x:auto}
+}
+@media (max-width:480px){.phone{border-radius:0;padding:0;background:none;box-shadow:none;max-width:none}.screen{border-radius:24px;border:1px solid var(--line)}.notch{display:none}.kpi b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="pole"></span><div>باربرشاپ کاج<small>نسخه‌ی نمایشی سیستم اختصاصی</small></div></div>
+  <nav class="views">
+    <button class="on" data-v="cust">مشتری</button>
+    <button data-v="owner">پنل آرایشگاه<span class="b" id="oBadge" hidden>۰</span></button>
+  </nav>
+  <div class="mitic">ساخته‌ی <b>میتیک</b></div>
+</header>
+
+<main class="stage">
+<section class="view on" id="v-cust">
+  <div class="split">
+    <div class="phone"><div class="screen"><div class="notch"></div>
+      <div class="sbar"><span class="num" data-clock></span><span>۵G ▮▮▮</span></div>
+      <div class="toastc" id="pT"></div><div class="scr" id="scr"></div></div></div>
+    <div class="explain">
+      <span class="hint">این دمو کاملاً کار می‌کند؛ روی گوشی بزنید</span>
+      <h1>آرایشگاه شما، با اسم و برند خودتان</h1>
+      <p>مشتری از لینک اختصاصی آرایشگاه شما نوبت می‌گیرد، یادآوری پیامکی می‌گیرد و کارت مهرش همیشه توی گوشی خودش است. شما فقط پنل را نگاه می‌کنید.</p>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>نوبت‌دهی آنلاین</b><span>انتخاب خدمت، آرایشگر و ساعت خالی، شبانه‌روز</span></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg><b>یادآوری پیامکی</b><span>یک روز قبل و دو ساعت قبل از نوبت</span></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="17" cy="12" r="2.5"/><rect x="2" y="6" width="20" height="12" rx="3"/></svg><b>کارت مهر دیجیتال</b><span>هر ۱۰ اصلاح، یکی مهمان آرایشگاه</span></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><b>برگرداندن مشتری</b><span>مشتری‌ای که چند هفته نیامده، خودکار دعوت می‌شود</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-owner">
+  <div class="mgr">
+    <aside class="side">
+      <div class="who"><span class="pole"></span><div><b>باربرشاپ کاج</b><span>پنل صاحب آرایشگاه</span></div></div>
+      <button class="on" data-p="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>نوبت‌های امروز</button>
+      <button data-p="cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.6c1.8.7 3 2.4 3.5 5.4"/></svg>مشتری‌ها</button>
+      <button data-p="sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>پیامک‌های خودکار</button>
+      <button data-p="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>گزارش</button>
+    </aside>
+    <div>
+      <div class="mp on" id="p-today">
+        <div class="mh"><div><h2>نوبت‌های امروز</h2><p id="tDate"></p></div><span class="hint">نوبت جدید از تب «مشتری» اینجا ظاهر می‌شود</span></div>
+        <div class="kpis">
+          <div class="kpi hl"><span>نوبت‌های امروز</span><b class="num" id="kToday"></b><small id="kTodaySub"></small></div>
+          <div class="kpi"><span>جای خالی باقی‌مانده</span><b class="num" id="kFree"></b><small style="color:var(--ink2)">از ساعت ۱۰ تا ۲۱</small></div>
+          <div class="kpi"><span>یادآوری‌های ارسال‌شده</span><b class="num">۱۴</b><small>برای نوبت‌های امروز و فردا</small></div>
+          <div class="kpi"><span>کارت مهر تکمیل‌شده</span><b class="num">۳</b><small>این ماه، یک اصلاح مهمان</small></div>
+        </div>
+        <div class="panel" style="padding:0;overflow:hidden"><div class="sched" id="sched"></div></div>
+      </div>
+
+      <div class="mp" id="p-cust">
+        <div class="mh"><div><h2>مشتری‌ها</h2><p>هر کسی که یک بار نوبت گرفته، با دفعات آمدن و کارت مهرش اینجاست. این لیست مال خود آرایشگاه است.</p></div><input class="search" id="q" placeholder="جستجوی نام یا شماره"></div>
+        <div class="panel" style="overflow-x:auto"><table class="t"><thead><tr><th>نام</th><th class="hm">موبایل</th><th>آخرین مراجعه</th><th>کارت مهر</th><th class="hm">آرایشگر</th><th>وضعیت</th></tr></thead><tbody id="cT"></tbody></table></div>
+      </div>
+
+      <div class="mp" id="p-sms">
+        <div class="mh"><div><h2>پیامک‌های خودکار</h2><p>یک بار روشن کنید؛ بقیه‌اش خودکار است. متن‌ها با اسم آرایشگاه و مشتری فرستاده می‌شوند.</p></div></div>
+        <div class="autos" id="autos"></div>
+      </div>
+
+      <div class="mp" id="p-rep">
+        <div class="mh"><div><h2>گزارش این ماه</h2><p>همه‌ی عددها نمایشی‌اند.</p></div></div>
+        <div class="kpis">
+          <div class="kpi hl"><span>نوبت‌های این ماه</span><b class="num">۳۱۲</b><small>+۴۱ نسبت به ماه قبل</small></div>
+          <div class="kpi"><span>مشتری برگشتی با پیامک</span><b class="num">۲۷ نفر</b><small>از ۸۴ پیامک برگشت</small></div>
+          <div class="kpi"><span>نوبت‌های لغوشده</span><b class="num">۹</b><small>همه قبل از نوبت خبر دادند</small></div>
+          <div class="kpi"><span>اعضای کارت مهر</span><b class="num">۴۶۸</b><small>+۵۸ این ماه</small></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h3>نوبت‌ها بر اساس روز هفته</h3><p class="sub">پرکارترین و کم‌کارترین روزها</p><div class="bars" id="bars"></div><div class="xl" id="bx"></div></div>
+          <div class="panel"><h3>آخرین اتفاق‌ها</h3><p class="sub">رویدادهای زنده‌ی سیستم</p><div class="feed" id="feed"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="foot">این یک نسخه‌ی نمایشی است و پیامکی واقعاً ارسال نمی‌شود. طراحی و ساخت: <b>میتیک</b></p>
+</main>
+<div class="gtoast" id="gt"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const money=n=>fa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hhmm=m=>fa(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+const nowT=()=>{const d=new Date();return hhmm(d.getHours()*60+d.getMinutes())};
+setInterval(()=>$$('[data-clock]').forEach(e=>e.textContent=nowT()),1000);$$('[data-clock]').forEach(e=>e.textContent=nowT());
+
+const services=[['اصلاح مو','۴۵ دقیقه',45,250],['اصلاح مو و ریش','۶۰ دقیقه',60,350],['اصلاح صورت و خط ریش','۳۰ دقیقه',30,150],['رنگ مو','۹۰ دقیقه',90,600],['اصلاح کودک','۳۰ دقیقه',30,180]];
+const barbers=[['سهیل','۸ سال سابقه · فید و کلاسیک','#C42B32'],['آرمان','۵ سال سابقه · ریش و صورت','#22355C'],['پویا','۳ سال سابقه · مدل‌های جدید','#B88A3E']];
+const wd=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const fmtD=d=>new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'}).format(d);
+const wdOf=d=>wd[(d.getDay()+1)%7];
+const days=Array.from({length:8},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const names=['مهدی کریمی','امیر رضایی','سینا موسوی','پارسا نوری','کیان صادقی','آرش جعفری','بردیا کاظمی','نیما رستمی','یاسین شریفی','محمد یزدانی','رضا حسینی','علی احمدی','پوریا قاسمی','حامد زارعی'];
+let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const S={step:'home',bk:{},stamps:6,custs:[],today:[],feed:[],mine:null};
+names.forEach((n,i)=>S.custs.push({n,ph:'۰۹'+fa(String(100000000+Math.floor(rnd()*899999999)).slice(0,9)),last:[3,9,12,16,21,24,29,33,35,41,45,52,8,19][i],st:1+Math.floor(rnd()*9),b:barbers[i%3][0]}));
+// today's schedule: [barberIdx,startMin,dur,name,service]
+[[0,600,45,'مهدی کریمی','اصلاح مو'],[0,660,60,'سینا موسوی','مو و ریش'],[0,780,45,'آرش جعفری','اصلاح مو'],[0,900,30,'نیما رستمی','صورت'],[0,1020,60,'کیان صادقی','مو و ریش'],[0,1140,45,'رضا حسینی','اصلاح مو'],
+ [1,630,30,'امیر رضایی','صورت'],[1,720,90,'بردیا کاظمی','رنگ مو'],[1,870,45,'پوریا قاسمی','اصلاح مو'],[1,1080,60,'حامد زارعی','مو و ریش'],
+ [2,600,30,'یاسین شریفی','کودک'],[2,690,45,'پارسا نوری','اصلاح مو'],[2,840,60,'علی احمدی','مو و ریش'],[2,1050,45,'محمد یزدانی','اصلاح مو']].forEach(a=>S.today.push({b:a[0],s:a[1],d:a[2],n:a[3],sv:a[4]}));
+function feed(ic,t){S.feed.unshift({ic,t,at:nowT()});renderFeed()}
+[['✅','کیان صادقی نوبت ۱۷:۰۰ را با سهیل گرفت'],['🔔','یادآوری نوبت فردا برای ۸ نفر ارسال شد'],['🎂','پیامک تبریک تولد برای بردیا کاظمی ارسال شد'],['↩️','نیما رستمی بعد از پیامک برگشت، نوبت گرفت'],['⭐','کارت مهر پوریا قاسمی کامل شد']].forEach(([a,b],i)=>S.feed.push({ic:a,t:b,at:fa((18-i*2)+':'+(10+i*9))}));
+function toast(h){const e=document.createElement('div');e.className='gt';e.innerHTML=h;$('#gt').appendChild(e);setTimeout(()=>e.remove(),3600)}
+function ntf(t,b,ic='💬'){const e=document.createElement('div');e.className='ntf';e.innerHTML=`<i>${ic}</i><div><b>${t} · الان</b>${b}</div>`;$('#pT').appendChild(e);setTimeout(()=>e.remove(),4300)}
+$$('.views button').forEach(b=>b.onclick=()=>{$$('.views button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='owner'){$('#oBadge').hidden=true;renderOwner()}window.scrollTo({top:0,behavior:'smooth'})});
+$$('.side button').forEach(b=>b.onclick=()=>{$$('.side button').forEach(x=>x.classList.toggle('on',x===b));$$('.mp').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))});
+
+/* ---------- customer ---------- */
+function P(h){$('#scr').innerHTML=`<div class="pane">${h}</div>`;$('#scr').scrollTop=0}
+const prog=n=>`<div class="prog">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const shopHead=`<div class="shop"><span>رزرو آنلاین</span><b>باربرشاپ کاج</b><span>خیابان کاج، پلاک ۲۴ · ۱۰ صبح تا ۹ شب</span><br><span class="rt">★ ۴٫۹ · ۳۱۲ نوبت این ماه</span></div>`;
+function cust(){const s=S.step,B=S.bk;
+ if(s==='home'){P(`${shopHead}<button class="btn r" id="h1">رزرو نوبت</button><div style="height:10px"></div><button class="btn g" id="h2">کارت مهر من</button>
+  <div class="sms" style="margin-top:18px"><small>پیامک · باربرشاپ کاج</small>مهدی جان، ۴ هفته از اصلاح آخرت گذشته ✂️ این هفته برای نوبت آنلاین، خط ریش مهمان ما.</div>
+  <p style="font-size:12px;color:var(--ink2);text-align:center;margin:6px 0 0">مشتری این صفحه را از لینک پیامک یا بیوی اینستاگرام باز می‌کند</p>`);
+  $('#h1').onclick=()=>{S.step='svc';S.bk={};cust()};$('#h2').onclick=()=>{S.step='card';cust()}}
+ if(s==='svc'){P(`<button class="back" id="bk">→ برگشت</button>${prog(1)}<div class="ttl">چه خدمتی می‌خواهید؟</div><p class="sub">قیمت‌ها به تومان</p>${services.map((v,i)=>`<button class="opt ${B.sv===i?'on':''}" data-i="${i}"><div><b>${v[0]}</b><span>${v[1]}</span></div><em>${money(v[3]*1000)}</em></button>`).join('')}`);
+  $('#bk').onclick=()=>{S.step='home';cust()};$$('.opt').forEach(o=>o.onclick=()=>{B.sv=+o.dataset.i;S.step='brb';cust()})}
+ if(s==='brb'){P(`<button class="back" id="bk">→ برگشت</button>${prog(2)}<div class="ttl">با کدام آرایشگر؟</div><p class="sub">${services[B.sv][0]}</p>${barbers.map((b,i)=>`<button class="opt" data-i="${i}"><span class="av" style="background:${b[2]}">${b[0][0]}</span><div><b>${b[0]}</b><span>${b[1]}</span></div></button>`).join('')}<button class="opt" data-i="-1"><span class="av" style="background:#8A8F99">؟</span><div><b>فرقی نمی‌کند</b><span>اولین ساعت خالی</span></div></button>`);
+  $('#bk').onclick=()=>{S.step='svc';cust()};$$('.opt').forEach(o=>o.onclick=()=>{B.br=+o.dataset.i;if(B.br<0)B.br=0;B.day=B.day??0;S.step='time';cust()})}
+ if(s==='time'){const d=days[B.day];const dur=services[B.sv][2];
+  const busy=t=>B.day===0?S.today.some(x=>x.b===B.br&&t<x.s+x.d&&t+dur>x.s)||(t<new Date().getHours()*60+new Date().getMinutes()):((t/15+B.day*3+B.br)%5===0);
+  const slots=[];for(let t=600;t+dur<=1260;t+=30)slots.push(t);
+  P(`<button class="back" id="bk">→ برگشت</button>${prog(3)}<div class="ttl">کی بیایید؟</div><p class="sub">${services[B.sv][0]} با ${barbers[B.br][0]}</p>
+  <div class="dayrow">${days.map((x,i)=>`<button class="day ${i===B.day?'on':''} ${wdOf(x)==='جمعه'?'off':''}" data-d="${i}">${i===0?'امروز':wdOf(x)}<b>${fa(new Intl.DateTimeFormat('fa-IR-u-nu-latn',{day:'numeric'}).format(x))}</b></button>`).join('')}</div>
+  <div class="slots">${slots.map(t=>`<button class="slot ${B.t===t?'on':''}" data-t="${t}" ${busy(t)?'disabled':''}>${hhmm(t)}</button>`).join('')}</div>
+  <div style="height:14px"></div><button class="btn r" id="nx" ${B.t==null||busy(B.t)?'disabled':''}>ادامه</button>`);
+  $('#bk').onclick=()=>{S.step='brb';cust()};$$('.day').forEach(x=>x.onclick=()=>{B.day=+x.dataset.d;B.t=null;cust()});$$('.slot').forEach(x=>x.onclick=()=>{B.t=+x.dataset.t;cust()});$('#nx').onclick=()=>{S.step='info';cust()}}
+ if(s==='info'){const d=days[B.day];P(`<button class="back" id="bk">→ برگشت</button>${prog(4)}<div class="ttl">تأیید نوبت</div>
+  <div class="sum"><div><span>خدمت</span><b>${services[B.sv][0]}</b></div><div><span>آرایشگر</span><b>${barbers[B.br][0]}</b></div><div><span>زمان</span><b>${B.day===0?'امروز':wdOf(d)} ${fmtD(d)} · ${hhmm(B.t)}</b></div><div><span>مبلغ</span><b>${money(services[B.sv][3]*1000)} تومان</b></div></div>
+  <div class="field"><label>نام و نام خانوادگی</label><input id="nm" value="مهدی کریمی"></div>
+  <div class="field"><label>شماره موبایل</label><input id="ph" value="۰۹۱۲۳۴۵۶۷۸۹" style="direction:ltr;text-align:right"></div>
+  <button class="btn r" id="cf">ثبت نوبت</button><p style="font-size:12px;color:var(--ink2);text-align:center">یک روز قبل و دو ساعت قبل از نوبت پیامک یادآوری می‌گیرید.</p>`);
+  $('#bk').onclick=()=>{S.step='time';cust()};
+  $('#cf').onclick=()=>{B.n=$('#nm').value.trim()||'مشتری';B.ph=$('#ph').value;S.step='ok';
+   if(B.day===0){S.today.push({b:B.br,s:B.t,d:services[B.sv][2],n:B.n,sv:services[B.sv][0],nw:true})}
+   S.mine={...B};const c=S.custs.find(x=>x.n===B.n);if(c){c.last=0;c.nw=true}else S.custs.unshift({n:B.n,ph:B.ph,last:0,st:1,b:barbers[B.br][0],nw:true});
+   feed('✅',`${esc(B.n)} نوبت ${hhmm(B.t)} ${B.day===0?'امروز':wdOf(days[B.day])} را با ${barbers[B.br][0]} گرفت`);toast(`<b>نوبت جدید:</b> ${esc(B.n)} · ${hhmm(B.t)} با ${barbers[B.br][0]}`);
+   $('#oBadge').hidden=false;$('#oBadge').textContent='۱';cust();setTimeout(()=>ntf('پیامک · باربرشاپ کاج',`${esc(B.n.split(' ')[0])} جان، نوبت شما ${B.day===0?'امروز':wdOf(days[B.day])} ساعت ${hhmm(B.t)} با ${barbers[B.br][0]} ثبت شد.`),600)}}
+ if(s==='ok'){const d=days[B.day];P(`<div class="ok"><div class="c">✓</div><div class="ttl">نوبت شما ثبت شد</div><p class="sub">${services[B.sv][0]} با ${barbers[B.br][0]} · ${B.day===0?'امروز':wdOf(d)} ${fmtD(d)} ساعت ${hhmm(B.t)}</p></div>
+  <div class="sms"><small>پیامک · همین الان</small>${esc(B.n.split(' ')[0])} جان، نوبت شما ${B.day===0?'امروز':wdOf(d)} ساعت ${hhmm(B.t)} با ${barbers[B.br][0]} ثبت شد. برای لغو یا جابه‌جایی: kaj.mitic.ir/n</div>
+  <div class="sms"><small>پیامک · ۲ ساعت قبل از نوبت</small>یادتون نره! امروز ساعت ${hhmm(B.t)} منتظرتون هستیم ✂️ باربرشاپ کاج</div>
+  <div class="sms"><small>پیامک · بعد از اصلاح</small>ممنون که آمدید! یک مهر به کارت شما اضافه شد: ${fa(S.stamps+1)} از ۱۰.</div>
+  <button class="btn" id="cd" style="margin-top:12px">دیدن کارت مهر</button><div style="height:8px"></div><button class="btn g" id="again">نوبت دیگر</button>`);
+  $('#cd').onclick=()=>{S.step='card';S.addStamp=true;cust()};$('#again').onclick=()=>{S.step='home';cust()}}
+ if(s==='card'){if(S.addStamp){S.stamps=Math.min(10,S.stamps+1);S.addStamp=false;S.justAdded=true}const n=S.stamps;
+  P(`<button class="back" id="bk">→ برگشت</button><div class="card10"><div class="t"><div><small style="opacity:.7;font-size:12px">کارت مهر</small><br><b>مهدی کریمی</b></div><span class="pole"></span></div>
+  <div class="st10">${Array.from({length:10},(_,i)=>i===9?`<span class="${i<n?'f':'g'}">${i<n?'✂':'هدیه'}</span>`:`<span class="${i<n?'f':''} ${S.justAdded&&i===n-1?'new':''}">${i<n?'✂':''}</span>`).join('')}</div>
+  <div style="font-size:13.5px;opacity:.85">${n>=10?'تبریک! اصلاح بعدی مهمان ما.':`${fa(10-n)} اصلاح دیگر، یکی مهمان باربرشاپ کاج`}</div></div>
+  <div class="ttl" style="font-size:17px">سابقه‌ی شما</div><div class="list" style="margin-top:8px">${[['اصلاح مو','سهیل','۲۸ روز پیش'],['اصلاح مو و ریش','سهیل','۹ هفته پیش'],['اصلاح مو','آرمان','۱۴ هفته پیش']].map(x=>`<div class="li"><div><b>${x[0]}</b><br><span>با ${x[1]}</span></div><span>${x[2]}</span></div>`).join('')}</div>
+  <div style="height:14px"></div><button class="btn r" id="bkn">رزرو نوبت بعدی</button>`);S.justAdded=false;
+  $('#bk').onclick=()=>{S.step='home';cust()};$('#bkn').onclick=()=>{S.step='svc';S.bk={};cust()}}
+}
+
+/* ---------- owner ---------- */
+function renderToday(){
+ $('#tDate').textContent='امروز، '+new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ const n=S.today.length;$('#kToday').textContent=fa(n);$('#kTodaySub').textContent=S.today.some(x=>x.nw)?'یک نوبت جدید همین الان آنلاین ثبت شد':'۹ نوبت آنلاین گرفته شده';
+ const used=S.today.reduce((a,x)=>a+x.d,0);$('#kFree').textContent=fa(Math.max(0,Math.round((3*660-used)/45)))+' نوبت';
+ const H0=600,H1=1260,ph=56/60;
+ let h=`<div class="hd"></div>`+barbers.map(b=>`<div class="hd"><span class="av" style="background:${b[2]}">${b[0][0]}</span>${b[0]}</div>`).join('');
+ let times='';for(let t=H0;t<H1;t+=60)times+=`<div class="tm">${hhmm(t)}</div>`;
+ h+=`<div>${times}</div>`;
+ const nm=new Date().getHours()*60+new Date().getMinutes();
+ barbers.forEach((b,bi)=>{let cells='';for(let t=H0;t<H1;t+=60)cells+='<div class="cell"></div>';
+  const bks=S.today.filter(x=>x.b===bi).map(x=>`<div class="bk ${x.nw?'new':''}" style="--c:${b[2]};--bg:${x.nw?'#FBE9EA':'#F6F4EF'};top:${(x.s-H0)*ph+2}px;height:${x.d*ph-4}px"><b>${esc(x.n)}</b>${hhmm(x.s)} · ${x.sv}</div>`).join('');
+  const line=nm>H0&&nm<H1?`<div class="nowline" style="top:${(nm-H0)*ph}px"></div>`:'';
+  h+=`<div class="col">${cells}${bks}${line}</div>`});
+ $('#sched').innerHTML=h;
+}
+function renderCust(){const q=($('#q').value||'').trim();
+ $('#cT').innerHTML=S.custs.filter(c=>!q||c.n.includes(q)||c.ph.includes(q)).sort((a,b)=>a.last-b.last).map(c=>{const st=c.last===0?'<span class="tag r">نوبت جدید</span>':c.last>=28?'<span class="tag">پیامک برگشت می‌گیرد</span>':'<span class="tag gr">فعال</span>';
+ return `<tr ${c.nw?'style="background:var(--red3)"':''}><td><b>${esc(c.n)}</b></td><td class="hm num" style="direction:ltr;text-align:right">${c.ph}</td><td>${c.last===0?'امروز':fa(c.last)+' روز پیش'}</td><td><span class="mini10">${Array.from({length:10},(_,i)=>`<i class="${i<c.st?'f':''}"></i>`).join('')}</span> <span class="num" style="font-size:12px;color:var(--ink2)">${fa(c.st)}/۱۰</span></td><td class="hm">${c.b}</td><td>${st}</td></tr>`}).join('')}
+$('#q').oninput=renderCust;
+const autos=[
+ ['یادآوری نوبت','یک روز قبل، ساعت ۲۰ · و دو ساعت قبل از نوبت','{n} جان، فردا ساعت ۱۷:۰۰ با سهیل نوبت دارید. اگر نمی‌رسید، از همین لینک جابه‌جا کنید: kaj.mitic.ir/n',true,'۱۴ پیامک برای امروز و فردا'],
+ ['برگرداندن مشتری','۴ هفته بعد از آخرین اصلاح','{n} جان، ۴ هفته از اصلاح آخرتان گذشته ✂️ این هفته برای نوبت آنلاین، خط ریش مهمان ما.',true,'این هفته برای ۶ نفر می‌رود'],
+ ['تبریک تولد','روز تولد، ساعت ۱۰ صبح','{n} جان، تولدتان مبارک! 🎂 این ماه اصلاح شما با ۳۰٪ تخفیف.',true,'این ماه: ۱۱ نفر'],
+ ['کارت مهر کامل شد','بعد از دهمین اصلاح','{n} جان، کارت مهر شما کامل شد! اصلاح بعدی مهمان باربرشاپ کاج.',true,'این ماه: ۳ نفر'],
+ ['بعد از اصلاح','۳ ساعت بعد از نوبت','{n} جان، از اصلاح امروز راضی بودید؟ با یک لمس امتیاز بدهید.',false,'خاموش'],
+ ['جای خالی امروز','وقتی یک نوبت لغو شد','یک نوبت ساعت ۱۸:۰۰ امروز خالی شد! اولین نفر از همین لینک بگیرد: kaj.mitic.ir',false,'خاموش']];
+function renderAutos(){$('#autos').innerHTML=autos.map((a,i)=>`<div class="auto"><div class="h"><b>${a[0]}</b><button class="sw ${a[3]?'on':''}" data-a="${i}" aria-label="${a[0]}"></button></div><div class="when">${a[1]}</div><div class="sms"><small>نمونه‌ی پیامک</small>${a[2].replace('{n}','مهدی')}</div><div class="ft"><span>${a[3]?a[4]:'خاموش'}</span><span>${fa(Math.ceil(a[2].length/67))} پارت</span></div></div>`).join('');
+ $$('[data-a]').forEach(b=>b.onclick=()=>{const a=autos[b.dataset.a];a[3]=!a[3];if(a[4]==='خاموش'&&a[3])a[4]='از امروز فعال شد';toast(`<b>${a[0]}</b> ${a[3]?'روشن شد':'خاموش شد'}`);renderAutos()})}
+function renderRep(){const v=[38,44,41,47,58,71,0];const mx=Math.max(...v);$('#bars').innerHTML=v.map((x,i)=>`<div class="${x===mx?'hi':''}">${x?fa(x):'تعطیل'}<i style="height:${x/mx*100}%"></i></div>`).join('');$('#bx').innerHTML=wd.map(d=>`<span>${d}</span>`).join('');renderFeed()}
+function renderFeed(){if($('#feed'))$('#feed').innerHTML=S.feed.map(f=>`<div class="fe"><i>${f.ic}</i><span>${f.t}</span><time>${f.at}</time></div>`).join('')}
+function renderOwner(){renderToday();renderCust();renderAutos();renderRep()}
+cust();renderOwner();
+})();
+</script>
+</body>
+</html>
