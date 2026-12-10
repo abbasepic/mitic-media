@@ -13,32 +13,32 @@ const GOLD = '#F2B33D';
 type Cam = { t: number; p: number[]; l: number[]; fov?: number };
 // camera keyframes in SOURCE seconds (pairs of keys 0.02 s apart make a cut)
 const CAMS: Cam[] = [
-  { t: 0, p: [12.5, 24, 12.5], l: [-1.5, 0, -4.5] },
-  { t: 3.2, p: [3.4, 18.0, 5.6], l: [0, 0, -3.8] },
-  { t: 8.65, p: [1.4, 12.0, 2.4], l: [0, 0.4, -3.0] },
+  { t: 0, p: [-1.6, 13.6, 15.6], l: [0.4, 0, -4.4] },
+  { t: 3.2, p: [-1.4, 12.9, 14.6], l: [0.4, 0, -4.4] },
+  { t: 8.65, p: [-1.2, 12.0, 13.4], l: [0.4, 0, -4.4] },
   { t: 8.67, p: [2.7, 4.2, 3.4], l: [0.2, 0.9, -1.2] },
   { t: 9.15, p: [2.4, 3.9, 3.1], l: [0.2, 0.9, -1.2] },
-  { t: 9.17, p: [0.95, 3.15, 3.35], l: [-0.15, 0.9, -1.1] },
-  { t: 18.35, p: [0.75, 2.95, 2.95], l: [-0.15, 0.9, -1.1] },
-  { t: 18.37, p: [0.5, 15.5, 4.8], l: [0, 0, -3.4] },
-  { t: 24.0, p: [0.1, 13.5, 3.8], l: [0, 0, -3.2] },
-  { t: 24.02, p: [0.05, 2.15, 1.95], l: [0, 1.15, -0.4] },
-  { t: 36.98, p: [0.4, 2.0, 2.3], l: [0, 1.15, -0.4] },
+  { t: 9.17, p: [1.05, 3.6, 4.1], l: [-0.3, 0.9, -1.1] },
+  { t: 18.35, p: [0.85, 3.4, 3.7], l: [-0.3, 0.9, -1.1] },
+  { t: 18.37, p: [0, 8.6, 8.8], l: [0, 0, -5] },
+  { t: 24.0, p: [0, 7.3, 7.8], l: [0, 0, -5] },
+  { t: 24.02, p: [0.7, 3.1, 3.0], l: [0, 1.1, -0.9] },
+  { t: 36.98, p: [0.9, 3.0, 3.2], l: [0, 1.1, -0.9] },
   { t: 37.0, p: [-2.2, 6.6, 4.6], l: [0.3, 0.6, -1.6] },
   { t: 41.0, p: [-1.6, 6.3, 5.0], l: [0.3, 0.6, -1.6] },
-  { t: 41.02, p: [0.0, 3.6, -3.4], l: [0, 1.2, -11.5] },
-  { t: 42.3, p: [0.0, 3.4, -5.6], l: [0, 2.6, -11.5] },
-  { t: 46.0, p: [0.0, 3.3, -7.2], l: [0, 3.0, -11.5] },
-  { t: 46.02, p: [0.4, 2.0, 2.3], l: [0, 1.15, -0.4] },
-  { t: 51.98, p: [0.6, 2.1, 2.6], l: [0, 1.15, -0.4] },
+  { t: 41.02, p: [-3.4, 4.4, -3.4], l: [2.2, 2.6, -12] },
+  { t: 43.2, p: [-2.9, 4.2, -4.4], l: [2.0, 2.7, -12] },
+  { t: 46.0, p: [-2.7, 4.1, -4.8], l: [2.0, 2.7, -12] },
+  { t: 46.02, p: [0.9, 3.0, 3.2], l: [0, 1.1, -0.9] },
+  { t: 51.98, p: [1.0, 3.1, 3.4], l: [0, 1.1, -0.9] },
   { t: 52.0, p: [0.0, 2.8, -5.0], l: [0, 1.4, -11.5] },
   { t: 62.2, p: [0.0, 2.7, -5.6], l: [0, 1.4, -11.5] },
   { t: 62.22, p: [2.4, 7.4, 3.6], l: [0, 0, -1.6] },
   { t: 63.0, p: [2.0, 7.0, 3.2], l: [0, 0, -1.6] },
-  { t: 63.02, p: [0.4, 2.0, 2.3], l: [0, 1.15, -0.4] },
-  { t: 71.98, p: [0.6, 2.1, 2.6], l: [0, 1.15, -0.4] },
-  { t: 72.0, p: [2.0, 9.0, 5.0], l: [0, 0, -2.5] },
-  { t: 73.0, p: [1.4, 13.0, 6.0], l: [0, 0, -2.5] },
+  { t: 63.02, p: [0.9, 3.0, 3.2], l: [0, 1.1, -0.9] },
+  { t: 71.98, p: [1.0, 3.1, 3.4], l: [0, 1.1, -0.9] },
+  { t: 72.0, p: [0, 10.0, 5.6], l: [0, 0, -3] },
+  { t: 73.0, p: [0, 12.5, 6.6], l: [0, 0, -3] },
 ];
 const ease = (x: number) => x * x * (3 - 2 * x);
 const camAt = (t: number) => {
@@ -48,6 +48,13 @@ const camAt = (t: number) => {
   const k = b.t > a.t ? ease(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)))) : 0;
   const mix = (u: number[], v: number[]) => u.map((x, j) => x + (v[j] - x) * k);
   return { p: mix(a.p, b.p), l: mix(a.l, b.l) };
+};
+
+const PCAM = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 120);
+/** screen position (px) of a world point at source time t */
+export const project = (t: number, p: number[]) => {
+  const c = camAt(t); PCAM.position.set(c.p[0], c.p[1], c.p[2]); PCAM.lookAt(c.l[0], c.l[1], c.l[2]); PCAM.updateMatrixWorld(); PCAM.updateProjectionMatrix();
+  const v = new THREE.Vector3(p[0], p[1], p[2]).project(PCAM); return { x: (v.x + 1) * 540, y: (1 - v.y) * 960 };
 };
 
 /* ---------------- builders ---------------- */
@@ -118,7 +125,7 @@ const build = (canvas: HTMLCanvasElement): W => {
   for (let i = 0; i < 4; i++) {
     const c = person('#f4f4f4', '#e8c39e', false); c.position.set(-5 + i * 3.3, 0, -12.5); scene.add(c);
     const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.32, 18), new THREE.MeshStandardMaterial({ color: '#ffffff' }));
-    hat.position.set(-5 + i * 3.3, 2.2, -12.5); scene.add(hat);
+    hat.position.set(-5 + i * 3.3, 1.84, -12.5); scene.add(hat);
   }
   // pendant lamps over the pass
   for (let i = 0; i < 6; i++) {
@@ -129,8 +136,8 @@ const build = (canvas: HTMLCanvasElement): W => {
     const pl = new THREE.PointLight('#ffd9a0', 6, 6, 2); pl.position.set(x, 3.7, -10.6); scene.add(pl);
   }
   // kitchen screen on the wall
-  const scr = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.8, 0.08), new THREE.MeshStandardMaterial({ color: '#0b0d1c', emissive: '#141a3a', emissiveIntensity: 0.8 }));
-  scr.position.set(0, 3.2, -13.0); scene.add(scr);
+  const scr = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.8, 0.08), new THREE.MeshStandardMaterial({ color: '#0b0d1c', emissive: '#2a3570', emissiveIntensity: 1.0 }));
+  scr.position.set(3.2, 3.3, -13.0); scr.visible = false; scene.add(scr);
 
   const gray: any[] = []; const rings: any[] = []; const qrs: any[] = [];
   const tableM = new THREE.MeshStandardMaterial({ color: '#f2efe9', roughness: 0.5 });
@@ -164,7 +171,7 @@ const build = (canvas: HTMLCanvasElement): W => {
   const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 24), new THREE.MeshStandardMaterial({ color: '#2a2a30' })); tray.position.set(0.45, 1.55, 0); waiter.add(tray);
   scene.add(waiter);
   const walkers: any[] = [];
-  for (let i = 0; i < 3; i++) { const w = person(i === 0 ? '#f6f6f6' : SHIRTS[i + 4], '#111', false); scene.add(w); walkers.push(w); }
+  for (let i = 0; i < 2; i++) { const w = person(SHIRTS[i * 3 + 4], '#111', false); scene.add(w); walkers.push(w); }
   return { renderer, scene, camera, gray, rings, qrs, waiter, focusGuest, walkers };
 };
 
@@ -185,13 +192,30 @@ const update = (w: W, t: number) => {
   });
   const qrOn = t >= 21.7;
   w.qrs.forEach((q) => q.scale.setScalar(qrOn ? pop(t, 21.75 + q.order * 0.11) : 0.0001));
-  // waiter: tray walk in the traditional scene, then walks to the focus table when called (38–40)
-  if (t < 18.37) { w.waiter.position.set(-1.2 + Math.sin(t * 0.6) * 0.2, 0, -0.2 + 0.1 * Math.sin(t)); w.waiter.rotation.y = 0.6; }
-  else if (t < 37.9) { w.waiter.position.set(-6, 0, -9); }
-  else { const k = ease(clamp((t - 37.9) / 2.0)); w.waiter.position.set(-3.4 + 2.2 * k, 0, 1.6 - 0.9 * k); w.waiter.rotation.y = -0.9; }
-  // a few walkers in the hall for the overview shots
-  w.walkers.forEach((wk, i) => { const u = (t * 0.35 + i * 0.33) % 1; wk.position.set(-2.1 + i * 4.2 * 0.5, 0, -9 + u * 16); wk.rotation.y = 0; });
-  w.focusGuest && (w.focusGuest.visible = !(t >= 24.02 && t < 24.9) || true);
+  // waiter walks only in the aisle (x = -2.1), never through tables
+  const AISLE = 2.1;
+  const pingpong = (u: number) => { const f = u - Math.floor(u); return f < 0.5 ? f * 2 : 2 - f * 2; };
+  const bob = (wk: any, sp: number) => { wk.position.y = Math.abs(Math.sin(t * sp)) * 0.06; wk.rotation.z = Math.sin(t * sp) * 0.05; };
+  if (t < 18.37) {
+    const u = ease(pingpong(t / 9)); w.waiter.visible = false;
+    w.waiter.position.set(-AISLE, 0, -3.2 + u * 4.0); w.waiter.rotation.y = 0; bob(w.waiter, 7);
+  } else { w.waiter.visible = false; }
+  if (false) {
+    w.waiter.visible = true;
+    const k1 = ease(clamp((t - 37.9) / 1.4)), k2 = ease(clamp((t - 39.3) / 0.8));
+    w.waiter.position.set(-AISLE + 1.2 * k2, 0, -4.5 + 5.4 * k1); w.waiter.rotation.y = 0;
+    if (t < 40.1) bob(w.waiter, 7); else { w.waiter.position.y = 0; w.waiter.rotation.z = 0; }
+  }
+  // diners walking in the two aisles, turning at the ends; hidden when too close to the camera
+  const cp = w.camera.position;
+  w.walkers.forEach((wk: any, i: number) => {
+    const x = i === 0 ? AISLE : -AISLE;
+    const u = ease(pingpong(t / 14 + i * 0.37));
+    wk.position.set(x, 0, -9.6 + u * 16.6); bob(wk, 6 + i);
+    const d = Math.hypot(wk.position.x - cp.x, wk.position.z - cp.z);
+    wk.visible = d > 3.2 && cp.y > 7;
+  });
+  w.waiter.visible = w.waiter.visible && Math.hypot(w.waiter.position.x - cp.x, w.waiter.position.z - cp.z) > 3.5;
   w.renderer.render(w.scene, w.camera);
 };
 

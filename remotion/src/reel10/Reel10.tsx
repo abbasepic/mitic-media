@@ -21,15 +21,17 @@ const QRImg: React.FC<{ size: number }> = ({ size }) => {
 
 /** Everything in SOURCE seconds. */
 export const Film: React.FC<{ s: number; capT: number }> = ({ s, capT }) => {
+  const frame = useCurrentFrame();
   useMiticFonts();
   const t = s;
   const phoneScene = inWin(t, 24.9, 37) || inWin(t, 46, 52) || inWin(t, 63, 72);
   const ownerScene = inWin(t, 52, 62.2);
-  const holo = t >= 72.5;
+  const holo = t >= 72.3;
   const blur = phoneScene ? 6 : ownerScene ? 7 : inWin(t, 43.2, 46) ? 8 * ease((t - 43.2) / 0.5) : 0;
   return (
     <AbsoluteFill style={{ background: '#0d1030', overflow: 'hidden' }}>
       {t < 73.4 && <Hall3D t={t} blur={blur} />}
+      <div key={frame} style={{ position: 'absolute', inset: 0 }}>
       {/* top & bottom vignette like the source */}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(6,8,26,.85) 0%,rgba(6,8,26,0) 26%,rgba(6,8,26,0) 78%,rgba(6,8,26,.55) 100%)' }} />
 
@@ -117,7 +119,8 @@ export const Film: React.FC<{ s: number; capT: number }> = ({ s, capT }) => {
         </div>
       )}
       {inWin(t, 41.9, 43.2) && <Pill x={290} y={1600} s={popIn(t, 41.9)} icon="➜" color="#2fa865">مستقیم به آشپزخونه</Pill>}
-      {inWin(t, 42.6, 46.02) && <KitchenScreen t={t} x={540} y={t < 43.6 ? 760 : 960} s={t < 43.6 ? 0.34 : 0.34 + 0.72 * ease((t - 43.6) / 0.6)} />}
+      {inWin(t, 41.02, 46.02) && (() => { const k = ease((t - 43.0) / 0.7);
+        return <KitchenScreen t={t} x={770 + (540 - 770) * k} y={560 + (800 - 560) * k} s={0.36 + 0.7 * k} />; })()}
 
       {/* bill */}
       {inWin(t, 46.02, 52) && (
@@ -139,7 +142,7 @@ export const Film: React.FC<{ s: number; capT: number }> = ({ s, capT }) => {
       {/* owner panel + notifications */}
       {ownerScene && <div style={{ opacity: ease((t - 52) / 0.35) }}><OwnerPanel t={t} /></div>}
       {inWin(t, 60.4, 63.0) && <>
-        <Notif x={540} y={430} s={popIn(t, 60.4)} title="بله · همین الان" body="سفارش جدید · میز ۵ · ۲٬۰۶۵ هزار" icon="💬" c="#2fa865" />
+        <Notif x={540} y={430} s={popIn(t, 60.4)} title="تلگرام · همین الان" body="سفارش جدید · میز ۵ · ۲٬۰۶۵ هزار" icon="✈️" c="#2AABEE" />
         <Notif x={540} y={580} s={popIn(t, 61.2)} title="گزارش خودکار" body="بستن صندوق امروز · ۱۴۲ سفارش" icon="📄" c={GOLD} />
       </>}
 
@@ -168,6 +171,8 @@ export const Film: React.FC<{ s: number; capT: number }> = ({ s, capT }) => {
       {holo && <Hologram t={t} />}
 
       <Captions t={capT} beats={WORDS} />
+      </div>
+      <div style={{ position: 'absolute', inset: 0, background: `rgba(0,0,0,${(frame % 2) * 0.002})` }} />
     </AbsoluteFill>
   );
 };

@@ -193,8 +193,8 @@ export const Notif: React.FC<{ x: number; y: number; s: number; title: string; b
 
 /* ---------- hologram outro ---------- */
 export const Hologram: React.FC<{ t: number }> = ({ t }) => {
-  const k = ease((t - 72.5) / 0.8);
-  const glitch = (Math.sin(t * 37) > 0.75 ? 6 : 0) * (t < 78.5 ? 1 : 0);
+  const k = ease((t - 72.3) / 0.35);
+  const glitch = 0;
   const pills: [string, string, string][] = [['سالن', '📶', '#3a7bd5'], ['آشپزخونه', '🍳', GOLD], ['صندوق', '💳', '#2fa865'], ['صاحب رستوران', '📊', '#8a55c9']];
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(120% 70% at 50% 30%,#1b2150 0%,#0b0d22 55%,#07081a 100%)', opacity: k }}>
@@ -204,7 +204,7 @@ export const Hologram: React.FC<{ t: number }> = ({ t }) => {
         <ellipse cx="540" cy="1180" rx="170" ry="34" fill="none" stroke={GOLD_L} strokeWidth="10" />
         <ellipse cx="540" cy="1200" rx="190" ry="40" fill={GOLD} opacity=".55" />
       </svg>
-      <div style={{ position: 'absolute', top: 700, width: '100%', textAlign: 'center', transform: `translateX(${glitch}px) scaleX(${t > 77.2 && t < 78.2 ? -1 : 1})`, fontFamily: disp, fontWeight: 900, fontSize: 150,
+      <div style={{ position: 'absolute', top: 700, width: '100%', textAlign: 'center', transform: `translateX(${glitch}px)`, fontFamily: disp, fontWeight: 900, fontSize: 150,
         color: GOLD_L, textShadow: `0 0 30px ${GOLD}, 0 0 80px ${GOLD}88`, opacity: 0.92, letterSpacing: 2 }}>سیستم QR</div>
       <div style={{ position: 'absolute', top: 900, width: '100%', textAlign: 'center', fontFamily: text, fontWeight: 800, fontSize: 30, color: '#d9dcf0', letterSpacing: 1 }}>سفارش با QR · برای رستوران‌ها</div>
       {pills.map((p, i) => {
