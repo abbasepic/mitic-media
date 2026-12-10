@@ -1,6 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "narenj.mitic.ir" }], "destination": "/demo/restaurant/index.html" },
-    { "source": "/", "has": [{ "type": "host", "value": "kaj.mitic.ir" }], "destination": "/demo/barber/index.html" }
+  "routes": [
+    { "src": "/", "has": [{ "type": "host", "value": "narenj.mitic.ir" }], "dest": "/demo/restaurant/index.html" },
+    { "src": "/", "has": [{ "type": "host", "value": "kaj.mitic.ir" }], "dest": "/demo/barber/index.html" }
   ]
 }
