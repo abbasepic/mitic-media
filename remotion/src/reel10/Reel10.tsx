@@ -106,7 +106,6 @@ export const Film: React.FC<{ s: number; capT: number }> = ({ s, capT }) => {
         <div style={{ position: 'absolute', left: 520, top: 596, width: 260, height: 260, marginLeft: -130, marginTop: -130, borderRadius: '50%', border: `4px solid ${GOLD}`, opacity: clamp(1 - (t - 37.9) / 1.2), transform: `scale(${0.4 + (t - 37.9) * 0.8})` }} />
         <Pill x={520} y={596} s={popIn(t, 37.9)} icon="🔔">صدا زدن گارسون</Pill>
       </>}
-      {inWin(t, 39.1, 41.02) && <Pill x={470} y={642} s={popIn(t, 39.1)} icon="📶" color="#3a7bd5">وای‌فای · رمز: Miz5-1405</Pill>}
 
       {/* kitchen */}
       {inWin(t, 41.8, 43.75) && (

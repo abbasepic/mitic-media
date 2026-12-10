@@ -199,7 +199,7 @@ export const Hall3D: React.FC<{ t: number; blur?: number; opacity?: number }> = 
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const h = delayRender('hall3d');
-    if (!WORLD || WORLD.renderer.domElement !== ref.current) WORLD = build(ref.current!);
+    if (!WORLD || WORLD.renderer.domElement !== ref.current) { if (WORLD) { try { WORLD.renderer.dispose(); WORLD.renderer.forceContextLoss(); } catch (e) {} } WORLD = build(ref.current!); }
     update(WORLD, t);
     continueRender(h);
   }, [t]);

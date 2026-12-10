@@ -24,7 +24,7 @@ jobs:
         env: {COMP: "${{ inputs.comp }}", OUT: "${{ inputs.out }}", PROPS: "${{ inputs.props }}", FRAMES: "${{ inputs.frames }}"}
         run: |
           case "$OUT" in out/*) ;; *) echo "out must be under out/"; exit 1;; esac
-          npx remotion render src/index.ts "$COMP" "../$OUT" --props="$PROPS" --concurrency=2 --gl=swiftshader ${FRAMES:+--frames=$FRAMES}
+          npx remotion render src/index.ts "$COMP" "../$OUT" --props="$PROPS" --concurrency=2 --gl=${GL:-swangle} ${FRAMES:+--frames=$FRAMES}
       - name: Commit
         env: {OUT: "${{ inputs.out }}"}
         run: |
