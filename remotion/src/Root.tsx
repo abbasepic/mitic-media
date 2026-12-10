@@ -1,4 +1,5 @@
 import { Composition } from 'remotion';
+import { Reel10, R10Src, REEL10_DURATION, SRC10 } from './reel10/Reel10';
 import { Test } from './Test';
 import { Reel04, REEL04_DURATION } from './reel04/Reel04';
 import { Reel06, R06Src, REEL06_DURATION, SRC_DURATION } from './reel06/Reel06';
@@ -17,5 +18,7 @@ export const Root = () => (
     <Composition id="R08Src" component={R08Src} durationInFrames={Math.round(SRC8 * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Reel09" component={Reel09} durationInFrames={Math.round(REEL09_DURATION * 30)} fps={30} width={1080} height={1920} />
     <Composition id="R09Src" component={R09Src} durationInFrames={Math.round(SRC9 * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Reel10" component={Reel10} durationInFrames={Math.round(REEL10_DURATION * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="R10Src" component={R10Src} durationInFrames={Math.round(SRC10 * 30)} fps={30} width={1080} height={1920} />
   </>
 );

@@ -5,6 +5,7 @@ on:
       comp: {description: "Composition id", required: true, default: "Test"}
       out: {description: "Output path under out/", required: true, default: "out/test.mp4"}
       props: {description: "Input props JSON", required: false, default: "{}"}
+      frames: {description: "Frame range a-b (optional)", required: false, default: ""}
 permissions:
   contents: write
 jobs:
@@ -20,10 +21,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Render
         working-directory: remotion
-        env: {COMP: "${{ inputs.comp }}", OUT: "${{ inputs.out }}", PROPS: "${{ inputs.props }}"}
+        env: {COMP: "${{ inputs.comp }}", OUT: "${{ inputs.out }}", PROPS: "${{ inputs.props }}", FRAMES: "${{ inputs.frames }}"}
         run: |
           case "$OUT" in out/*) ;; *) echo "out must be under out/"; exit 1;; esac
-          npx remotion render src/index.ts "$COMP" "../$OUT" --props="$PROPS" --concurrency=2 --gl=swiftshader
+          npx remotion render src/index.ts "$COMP" "../$OUT" --props="$PROPS" --concurrency=2 --gl=swiftshader ${FRAMES:+--frames=$FRAMES}
       - name: Commit
         env: {OUT: "${{ inputs.out }}"}
         run: |
