@@ -4,6 +4,7 @@ Owner: Abbas Ansari (آقای انصاری). Talk to him in Persian, short and d
 Goal: a Torna Club (tornaclub.com) style **digital loyalty card startup for Iran** — monthly subscription, high volume, fully automated, sold through daily Instagram reels.
 
 Read these first:
+- `docs/STATUS_2026-12-11.md` — LATEST full status (business model, prices, proposals, demos, reels, Metricool, open tasks)
 - `docs/LOYALTY_APP_HANDOFF.md` — where we are, every decision made, the app spec, infra, next steps
 - `docs/torna_research.md` — full reverse-engineering of Torna (product, site, funnel, pricing, Iran localization)
 - `.claude/skills/reverse-engineer-competitor/SKILL.md` — the method for studying competitors
