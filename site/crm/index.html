@@ -261,7 +261,7 @@ async function openLead(id){const l=L.find(x=>x.id===id);if(!l)return;
   const b=l.brief||null;
   sheet(`<div class="row"><div class="grow"><h2>${esc(l.name||l.ig_username||l.phone)}</h2><div class="meta">${SEGS[l.segment]||''} · ${esc(l.source||'')} ${l.phone?'· <span dir="ltr">'+l.phone+'</span>':''}</div></div>${tempChip(l)}</div>
    <div class="acts">${l.phone?`<a class="btn gold" href="tel:${l.phone}" onclick="dialed('${l.id}')">📞 تماس</a><button class="btn" onclick="msg('${l.id}','whatsapp')">واتس‌اپ</button><button class="btn" onclick="msg('${l.id}','sms')">پیامک</button>`:''}${l.ig_username?`<a class="btn" href="https://ig.me/m/${esc(l.ig_username)}" target="_blank">دایرکت</a>`:''}</div>
-   <button class="btn" style="width:100%;margin-top:7px" onclick="outcome('${l.id}')">ثبت نتیجه‌ی تماس</button>
+   <div class="acts"><button class="btn" onclick="outcome('${l.id}')">ثبت نتیجه‌ی تماس</button>${l.next_at?`<button class="btn" onclick="addCal('${l.id}')">📅 به تقویم</button>`:''}</div>
    ${b?`<div class="brief"><h3>برگه‌ی قبل از تماس</h3>${b.summary?`<div>${esc(b.summary)}</div>`:''}
      ${b.opener?`<div style="margin-top:6px"><b>جمله‌ی اول:</b> «${esc(b.opener)}»</div>`:''}
      ${b.questions?.length?`<div style="margin-top:6px"><b>بپرسید:</b><ul>${b.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`:''}
@@ -338,6 +338,7 @@ async function logOut(id,o,extra={}){const l=L.find(x=>x.id===id);const now=new 
   await api('crm_events',{method:'POST',body:{lead_id:id,kind:['proposal','won'].includes(o)?'stage':'call',outcome:o,body:extra.note||null}});
   const [u]=await api('crm_leads?id=eq.'+id,{method:'PATCH',body:p,prefer:'return=representation'});Object.assign(l,u);EV7.unshift({lead_id:id,at:now.toISOString(),kind:'call',outcome:o});
   closeSheet();toast(OUT[o]+' ثبت شد'+(next?' · بعدی: '+when(next):''));
+  if(o==='meeting'||o==='callback'){sheet(`<h2>${o==='meeting'?'جلسه ثبت شد':'یادآوری ثبت شد'}</h2><div class="meta">${when(next)}</div><button class="btn gold" style="width:100%;margin-top:12px" onclick="addCal('${id}')">📅 افزودن به تقویم آیفون (با یادآور ۱۵ دقیقه قبل)</button>${o==='meeting'&&l.phone?`<button class="btn" style="width:100%;margin-top:8px" onclick="msg('${id}','whatsapp','meeting')">پیام تأیید جلسه</button>`:''}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeSheet();render()">بستن</button>`);return}
   if(o==='no_answer'&&p.no_answer<=2&&l.phone){setTimeout(()=>msg(id,'whatsapp','noanswer'),400)}else if(o==='talked'){setTimeout(()=>openLead(id),300)}else render()}
 function pickTime(id,o){const d=new Date(Date.now()+2*3600e3);sheet(`<h2>${o==='meeting'?'زمان جلسه':'کِی دوباره زنگ بزنم؟'}</h2><input class="f" type="datetime-local" id="pt" value="${dtl(d)}" style="margin-top:10px"><label class="l">یادداشت</label><input class="f" id="pn"><button class="btn gold" style="width:100%;margin-top:12px" onclick="logOut('${id}','${o}',{at:new Date($('#pt').value).toISOString(),note:$('#pn').value||null})">ثبت</button>${o==='meeting'?`<div class="small" style="margin-top:8px">بعد از ثبت، پیام «تأیید جلسه» رو بفرستید.</div>`:''}`)}
 function talkForm(id){const l=L.find(x=>x.id===id);sheet(`<h2>چی گفت؟</h2><div class="meta">کوتاه بنویسید؛ بقیه‌اش رو از ضبط/ویس درمیارم.</div>
@@ -362,6 +363,15 @@ function sendText(id,ch,body,kind){if(!body)return;const l=L.find(x=>x.id===id);
   api('crm_events',{method:'POST',body:{lead_id:id,kind:ch,outcome:'sent',body:(kind?'['+kind+'] ':'')+body.slice(0,500)}}).catch(()=>{});
   if(l.followup_text&&body===l.followup_text)api('crm_leads?id=eq.'+id,{method:'PATCH',body:{followup_text:null}}).then(()=>l.followup_text=null);
   closeSheet();location.href=url}
+
+/* ---------- calendar (.ics, opens in iPhone Calendar) ---------- */
+function icsDate(d){return new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function addCal(id){const l=L.find(x=>x.id===id);if(!l.next_at){toast('اول زمان رو مشخص کنید');return}
+  const st=new Date(l.next_at),en=new Date(st.getTime()+(l.stage==='meeting'?45:15)*6e4);
+  const title=(l.stage==='meeting'?'جلسه با ':'تماس با ')+(l.name||l.phone||'')+(l.business_name?' — '+l.business_name:'');
+  const desc=[l.phone?'شماره: '+l.phone:'',l.pains?'دغدغه: '+l.pains:'','CRM: https://crm.mitic.ir'].filter(Boolean).join('\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mitic//CRM//FA','BEGIN:VEVENT','UID:'+id+'-'+st.getTime()+'@mitic.ir','DTSTAMP:'+icsDate(Date.now()),'DTSTART:'+icsDate(st),'DTEND:'+icsDate(en),'SUMMARY:'+title,'DESCRIPTION:'+desc,'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mitic.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
 
 /* ---------- audio ---------- */
 let MR=null,CH=[],RT=0;
