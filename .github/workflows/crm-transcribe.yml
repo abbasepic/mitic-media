@@ -1,0 +1,64 @@
+name: crm-transcribe
+# Turns call recordings / voice notes uploaded in crm.mitic.ir into text.
+# Needs the repo secret CRM_WORKER_KEY (any random string, 32+ chars). The first run registers it.
+# Never prints audio or transcript text: this repo is public.
+on:
+  schedule: [{cron: "*/10 * * * *"}]
+  workflow_dispatch: {}
+concurrency: {group: crm-transcribe, cancel-in-progress: false}
+jobs:
+  stt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SB: https://xuudcaqfphbudlmhibhn.supabase.co
+      KEY: sb_publishable_-DXrwmsHpd8FAW-Pr3YiLw_eGNG2AIG
+      WK: ${{ secrets.CRM_WORKER_KEY }}
+    steps:
+      - name: Check queue
+        id: q
+        run: |
+          if [ -z "$WK" ]; then echo "CRM_WORKER_KEY secret missing"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
+          python3 - <<'PY'
+          import os, json, urllib.request
+          def rpc(fn, body):
+              r = urllib.request.Request(os.environ["SB"]+"/rest/v1/rpc/"+fn, data=json.dumps(body).encode(), headers={"apikey":os.environ["KEY"],"Authorization":"Bearer "+os.environ["KEY"],"Content-Type":"application/json"})
+              try: return urllib.request.urlopen(r, timeout=60).read().decode()
+              except urllib.error.HTTPError as e: return "ERR "+str(e.code)+" "+e.read().decode()[:200]
+          print("register:", rpc("crm_worker_register", {"p_key": os.environ["WK"]})[:80])
+          PY
+          echo "go=1" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.go == '1'
+        with: {python-version: "3.11"}
+      - name: Transcribe pending calls
+        if: steps.q.outputs.go == '1'
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, subprocess, urllib.request, tempfile
+          def rpc(fn, body):
+              r = urllib.request.Request(os.environ["SB"]+"/rest/v1/rpc/"+fn, data=json.dumps(body).encode(), headers={"apikey":os.environ["KEY"],"Authorization":"Bearer "+os.environ["KEY"],"Content-Type":"application/json"})
+              return json.loads(urllib.request.urlopen(r, timeout=120).read().decode() or "null")
+          model = None
+          for _ in range(6):
+              jobs = rpc("crm_worker_take", {"p_key": os.environ["WK"]})
+              if not jobs: print("queue empty"); break
+              j = jobs[0]; print("job", j["id"])
+              try:
+                  if model is None:
+                      subprocess.run(["pip","install","-q","faster-whisper"], check=True)
+                      from faster_whisper import WhisperModel
+                      model = WhisperModel("large-v3", device="cpu", compute_type="int8")
+                  ext = ".m4a" if "mp4" in (j.get("mime") or "") or "m4a" in (j.get("mime") or "") else ".webm" if "webm" in (j.get("mime") or "") else ".audio"
+                  f = tempfile.mktemp(suffix=ext); open(f,"wb").write(base64.b64decode(j["audio_b64"]))
+                  segs, info = model.transcribe(f, language="fa", vad_filter=True, beam_size=5)
+                  lines = []
+                  for s in segs:
+                      m, sec = divmod(int(s.start), 60)
+                      lines.append(f"[{m:02d}:{sec:02d}] {s.text.strip()}")
+                  rpc("crm_worker_put", {"p_key": os.environ["WK"], "p_id": j["id"], "p_transcript": "\n".join(lines) or "(صدایی شناسایی نشد)"})
+                  print("done", j["id"], len(lines), "segments")
+              except Exception as e:
+                  rpc("crm_worker_put", {"p_key": os.environ["WK"], "p_id": j["id"], "p_transcript": None, "p_error": "transcribe failed: "+str(e)[:300]})
+                  print("failed", j["id"], type(e).__name__)
+          PY
