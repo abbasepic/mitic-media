@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CRM میتیک">
+<meta name="theme-color" content="#0D0B08">
+<link rel="manifest" href="/crm/manifest.json">
+<link rel="apple-touch-icon" href="/crm/icon.png">
+<title>CRM میتیک</title>
+<style>
+@font-face{font-family:Estedad;src:url(/demo/fonts/Estedad-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:V;src:url(/demo/fonts/Vazirmatn-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#0D0B08;--raised:#1C1811;--line:#2B251B;--ivory:#F5EFE2;--soft:#ADA390;--deep:#E8DFCB;--nsoft:#6B6252;--gold:#F2B33D;--glight:#FFE1A0;--gdeep:#7F520C;--ongold:#1A1205;--red:#E5735B;--green:#7BC47F;--blue:#7FB2E5;--disp:Estedad,V,Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--ivory);font:15px/1.7 V,Tahoma,sans-serif;font-weight:500}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold)}
+.hide{display:none!important}
+header.top{position:sticky;top:0;z-index:5;background:rgba(13,11,8,.92);backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+header.top h1{font-family:var(--disp);font-weight:900;font-size:19px;margin:0;flex:1}
+.crown{width:24px;height:24px;color:var(--gold)}
+main{padding:12px 14px 20px;max-width:720px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#14110C;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:9px 0 8px;color:var(--soft);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button b{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--gold)}
+.sec{font-family:var(--disp);font-weight:850;font-size:15px;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+.sec .n{background:var(--raised);color:var(--soft);font-size:12px;padding:0 8px;border-radius:20px;font-family:V}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:9px;position:relative}
+.card.hot{border-color:#5a3d10;box-shadow:inset 3px 0 0 var(--gold)}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.name{font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--soft);font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:#2A2418;color:var(--deep);white-space:nowrap}
+.chip.g{background:var(--gold);color:var(--ongold);font-weight:700}
+.chip.r{background:#3a1d16;color:#f3b2a3}
+.chip.b{background:#16283a;color:#b9d6f3}
+.chip.gr{background:#1a2e1c;color:#b8e3bb}
+.acts{display:flex;gap:6px;margin-top:10px}
+.btn{border:1px solid var(--line);background:#25201A;border-radius:11px;padding:8px 10px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:var(--ivory);flex:1}
+.btn.gold{background:var(--gold);color:var(--ongold);border-color:var(--gold);font-weight:800}
+.btn.ghost{background:none}
+.btn.sm{padding:5px 9px;font-size:13px;flex:0}
+.btn.red{border-color:#5a2a20;color:#f3b2a3}
+.next{font-size:12.5px;color:var(--glight);margin-top:6px}
+.next.late{color:var(--red)}
+.bar{height:8px;background:#2A2418;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.kpi{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.kpi b{display:block;font-family:var(--disp);font-size:21px;font-weight:900;color:var(--gold);line-height:1.3}
+.kpi span{font-size:12px;color:var(--soft)}
+input.f,select.f,textarea.f{width:100%;background:#120F0B;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--gdeep)}
+textarea.f{min-height:70px;resize:vertical}
+label.l{display:block;font-size:12.5px;color:var(--soft);margin:10px 2px 4px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:#15120D;border-top:1px solid var(--gdeep);border-radius:20px 20px 0 0;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--nsoft);margin:0 auto 10px}
+.sheet h2{font-family:var(--disp);font-weight:900;font-size:19px;margin:2px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.out{border:1px solid var(--line);background:#201B14;border-radius:12px;padding:10px 6px;text-align:center;font-size:13.5px}
+.out b{display:block;font-size:20px}
+.brief{background:#1E1810;border:1px solid #3d2c0f;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.brief h3{margin:0 0 4px;font-family:var(--disp);font-size:14px;color:var(--gold)}
+.brief ul{margin:2px 0 6px;padding-right:18px}
+.tl{border-right:2px solid var(--line);margin:8px 6px 0 0;padding-right:12px}
+.ev{position:relative;padding:4px 0 8px;font-size:13.5px}
+.ev::before{content:"";position:absolute;right:-17px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--gdeep)}
+.ev .t{color:var(--nsoft);font-size:11.5px}
+.seg{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin:8px 0}
+.seg button{border:1px solid var(--line);background:none;border-radius:20px;padding:4px 12px;font-size:13px;white-space:nowrap;color:var(--soft)}
+.seg button.on{background:var(--gold);color:var(--ongold);border-color:var(--gold);font-weight:700}
+table.fn{width:100%;border-collapse:collapse;font-size:13px}
+table.fn td,table.fn th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+table.fn th{color:var(--soft);font-weight:600;font-size:12px}
+table.fn td:first-child,table.fn th:first-child{text-align:right}
+.pct{font-size:11px;color:var(--glight);display:block}
+.hours{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:8px}
+.hours div{flex:1;background:#2A2418;border-radius:4px 4px 0 0;position:relative}
+.hours div i{position:absolute;bottom:0;left:0;right:0;background:var(--gold);border-radius:4px 4px 0 0}
+.hl{display:flex;gap:3px;font-size:10px;color:var(--nsoft)}
+.hl span{flex:1;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--gold);color:var(--ongold);font-weight:800;padding:9px 16px;border-radius:12px;z-index:40;font-size:14px}
+.empty{color:var(--soft);text-align:center;padding:24px 10px;font-size:14px}
+.login{max-width:380px;margin:12vh auto 0;padding:0 18px;text-align:center}
+.login h1{font-family:var(--disp);font-weight:900;font-size:26px;margin:10px 0 4px}
+.rec{display:flex;align-items:center;gap:10px;margin-top:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+.pre{white-space:pre-wrap;font-size:14px;line-height:1.85}
+.fab{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--ongold);border:0;font-size:28px;font-weight:900;z-index:7;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.small{font-size:12px;color:var(--nsoft)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="crown" viewBox="0 0 40 40"><path d="M5 33V14l8 9 7-13 7 13 8-9v19z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 1.5l3.2 3.8L20 9.1l-3.2-3.8z" fill="currentColor"/><path d="M5 28h30" stroke="currentColor" stroke-width="2"/></symbol></defs></svg>
+
+<div id="login" class="login hide">
+  <svg class="crown" style="width:46px;height:46px"><use href="#crown"/></svg>
+  <h1>CRM میتیک</h1>
+  <p class="meta">فقط برای آقای انصاری</p>
+  <input class="f" id="em" type="email" placeholder="ایمیل" dir="ltr" autocomplete="username" style="margin-top:14px">
+  <input class="f" id="pw" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password" style="margin-top:8px">
+  <button class="btn gold" style="width:100%;margin-top:12px;padding:11px" onclick="login()">ورود</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="signup()">بار اول؟ ساخت حساب با همین ایمیل و رمز</button>
+  <p id="lmsg" class="meta" style="margin-top:12px"></p>
+</div>
+
+<div id="app" class="hide">
+  <header class="top"><svg class="crown"><use href="#crown"/></svg><h1 id="ttl">امروز</h1><span id="sync" class="small"></span></header>
+  <main id="view"></main>
+  <button class="fab" onclick="newLead()" aria-label="لید جدید">+</button>
+  <nav class="tabs">
+    <button data-t="today" class="on" onclick="go('today')"><b>☀︎</b>امروز</button>
+    <button data-t="leads" onclick="go('leads')"><b>☰</b>لیدها</button>
+    <button data-t="funnel" onclick="go('funnel')"><b>▽</b>قیف</button>
+    <button data-t="more" onclick="go('more')"><b>✎</b>گزارش و متن‌ها</button>
+  </nav>
+</div>
+<div id="sheet"></div>
+
+<script>
+const SB='https://xuudcaqfphbudlmhibhn.supabase.co', KEY='sb_publishable_-DXrwmsHpd8FAW-Pr3YiLw_eGNG2AIG';
+const OWNER='it.abbas2007@gmail.com';
+let S=null, L=[], T=[], R=[], REP=[], EV7=[], tab='today', filt={stage:'all',seg:'all',q:''};
+const STAGES={comment:'کامنت',dm:'دایرکت',replied:'جواب داد',number:'شماره داد',contacted:'تماس گرفتم',talked:'صحبت کردیم',meeting:'جلسه',proposal:'پروپوزال',won:'قرارداد ✓',lost:'از دست رفت',nurture:'بعداً'};
+const SEGS={barber:'آرایشگاه',restaurant:'رستوران',cafe:'کافه',salon:'سالن',clinic:'کلینیک',other:'سایر'};
+const BIZ={barber:'آرایشگاه',restaurant:'رستوران',cafe:'کافه',salon:'سالن',clinic:'مطب',other:'کسب‌وکار'};
+const OUT={no_answer:'جواب نداد',busy:'اشغال/رد تماس',callback:'گفت بعداً زنگ بزن',talked:'صحبت کردیم',meeting:'جلسه گذاشتیم',proposal:'پروپوزال فرستادم',won:'قرارداد بستیم',not_now:'فعلاً نه',rejected:'رد کرد',wrong_number:'شماره اشتباه',sent:'پیام رفت'};
+const fa=n=>(n??0).toLocaleString('fa-IR');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---------- auth + api (no external libraries) ---------- */
+function saveS(s){S=s;try{localStorage.setItem('crm_s',JSON.stringify(s))}catch(e){}}
+function loadS(){try{return JSON.parse(localStorage.getItem('crm_s')||'null')}catch(e){return null}}
+async function authReq(path,body){const r=await fetch(SB+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('خطا '+r.status));return j}
+function keep(j){saveS({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,email:j.user?.email})}
+async function login(){const em=$('#em').value.trim(),pw=$('#pw').value;$('#lmsg').textContent='...';try{keep(await authReq('token?grant_type=password',{email:em,password:pw}));start()}catch(e){$('#lmsg').textContent=e.message.includes('confirm')?'حساب ساخته شده ولی هنوز فعال نشده؛ به Claude بگید فعالش کنه.':'ورود نشد: '+e.message}}
+async function signup(){const em=$('#em').value.trim(),pw=$('#pw').value;if(pw.length<8){$('#lmsg').textContent='رمز حداقل ۸ حرف باشه';return}try{const j=await authReq('signup',{email:em,password:pw});if(j.access_token){keep(j);start()}else $('#lmsg').textContent='حساب ساخته شد. اگه ایمیل تأیید اومد بزنید؛ وگرنه به Claude بگید فعالش کنه، بعد وارد شید.'}catch(e){$('#lmsg').textContent=e.message}}
+async function token(){if(!S)throw new Error('auth');if(Date.now()>S.exp){const j=await authReq('token?grant_type=refresh_token',{refresh_token:S.rt});keep(j)}return S.at}
+async function api(path,{method='GET',body,prefer}={}){const h={apikey:KEY,Authorization:'Bearer '+await token(),'Content-Type':'application/json'};if(prefer)h.Prefer=prefer;const r=await fetch(SB+'/rest/v1/'+path,{method,headers:h,body:body?JSON.stringify(body):undefined});if(r.status==401){saveS(null);showLogin();throw new Error('auth')}const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null}
+function showLogin(){$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#em').value=S?.email||OWNER}
+function logout(){saveS(null);showLogin()}
+
+/* ---------- data ---------- */
+async function loadAll(){$('#sync').textContent='در حال بارگذاری…';
+  const since=new Date(Date.now()-14*864e5).toISOString();
+  [L,T,R,REP,EV7]=await Promise.all([api('crm_leads?select=*&order=score.desc,number_at.desc.nullslast&limit=5000'),api('crm_templates?select=*&order=kind,segment'),api('crm_reels?select=*&order=published_at.desc'),api('crm_reports?select=*&order=created_at.desc&limit=30'),api('crm_events?select=lead_id,at,kind,outcome&at=gte.'+since+'&order=at.desc&limit=5000')]);
+  $('#sync').textContent='';}
+async function start(){$('#login').classList.add('hide');$('#app').classList.remove('hide');try{await loadAll();render()}catch(e){if(e.message!=='auth'){$('#view').innerHTML='<div class="empty">خطا در اتصال: '+esc(e.message.slice(0,200))+'</div>'}}}
+function go(t){tab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+function render(){({today:vToday,leads:vLeads,funnel:vFunnel,more:vMore})[tab]()}
+
+/* ---------- helpers ---------- */
+const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return d};
+function ago(t){if(!t)return'';const m=(Date.now()-new Date(t))/6e4;if(m<60)return fa(Math.round(m))+' دقیقه پیش';if(m<1440)return fa(Math.round(m/60))+' ساعت پیش';return fa(Math.round(m/1440))+' روز پیش'}
+function when(t){if(!t)return'';const d=new Date(t),n=new Date();const tm=d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});const dd=Math.round((new Date(d.toDateString())-new Date(n.toDateString()))/864e5);const day=dd===0?'امروز':dd===1?'فردا':dd===-1?'دیروز':d.toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'});return day+' '+tm}
+const isOpen=l=>!['won','lost'].includes(l.stage);
+function tempChip(l){return l.temperature==='hot'?'<span class="chip g">داغ</span>':l.temperature==='cold'?'<span class="chip b">سرد</span>':''}
+function card(l){const late=l.next_at&&new Date(l.next_at)<new Date()&&l.attempts>0;
+  return `<div class="card ${l.temperature==='hot'?'hot':''}" onclick="openLead('${l.id}')">
+   <div class="row"><div class="grow"><div class="name">${esc(l.name||l.ig_username||l.phone||'بی‌نام')}</div>
+   <div class="meta">${SEGS[l.segment]||''}${l.city?' · '+esc(l.city):''}${l.business_size?' · '+esc(l.business_size):''}</div></div>
+   <div style="text-align:left">${tempChip(l)} <span class="chip">${STAGES[l.stage]||l.stage}</span></div></div>
+   <div class="meta" style="margin-top:3px">${esc(l.source||'')}${l.number_at?' · شماره '+ago(l.number_at):''}${l.attempts?' · '+fa(l.attempts)+' تماس':''}</div>
+   ${l.next_action?`<div class="next ${late?'late':''}">◂ ${esc(l.next_action)}${l.next_at&&l.attempts?' — '+when(l.next_at):''}</div>`:''}
+   <div class="acts" onclick="event.stopPropagation()">
+    ${l.phone?`<a class="btn gold" href="tel:${l.phone}" onclick="dialed('${l.id}')">📞 تماس</a>
+    <button class="btn" onclick="msg('${l.id}','whatsapp')">واتس‌اپ</button><button class="btn" onclick="msg('${l.id}','sms')">پیامک</button>`:
+    (l.ig_username?`<a class="btn gold" href="https://ig.me/m/${esc(l.ig_username)}" target="_blank">دایرکت اینستاگرام</a>`:'')}
+   </div></div>`}
+
+/* ---------- views ---------- */
+function vToday(){$('#ttl').textContent='امروز';
+  const now=new Date(),E=eod(),open=L.filter(isOpen);
+  const todayEv=EV7.filter(e=>e.kind==='call'&&new Date(e.at).toDateString()===now.toDateString());
+  const talked=todayEv.filter(e=>!['no_answer','busy','wrong_number'].includes(e.outcome)).length;
+  const goal=40;
+  const due=open.filter(l=>l.attempts>0&&l.next_at&&new Date(l.next_at)<=E).sort((a,b)=>new Date(a.next_at)-new Date(b.next_at));
+  const fresh=open.filter(l=>l.attempts===0&&l.phone&&['number','replied'].includes(l.stage));
+  const hot=fresh.filter(l=>l.temperature==='hot'),warm=fresh.filter(l=>l.temperature!=='hot');
+  const dms=open.filter(l=>!l.phone&&['replied','dm','comment'].includes(l.stage)&&(!l.next_at||new Date(l.next_at)<=E));
+  const meetings=L.filter(l=>l.stage==='meeting'&&l.next_at&&new Date(l.next_at)<=new Date(E.getTime()+864e5));
+  $('#view').innerHTML=`
+   <div class="card" style="margin-top:4px"><div class="row"><div class="grow"><b style="font-family:var(--disp)">${fa(todayEv.length)} تماس امروز</b> <span class="meta">از هدف ${fa(goal)} · ${fa(talked)} صحبت</span></div></div>
+   <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,todayEv.length/goal*100)}%"></i></div>
+   <div class="meta" style="margin-top:6px">بهترین ساعت تماس تا الان: ${bestHours()||'هنوز داده‌ی کافی نیست'}</div></div>
+   ${meetings.length?`<div class="sec">جلسه‌ها <span class="n">${fa(meetings.length)}</span></div>`+meetings.map(card).join(''):''}
+   <div class="sec">🔥 تازه شماره دادن — اول اینا <span class="n">${fa(hot.length)}</span></div>
+   ${hot.slice(0,30).map(card).join('')||'<div class="empty">لید داغ جدیدی نیست</div>'}
+   <div class="sec">پیگیری‌های امروز <span class="n">${fa(due.length)}</span></div>
+   ${due.slice(0,60).map(card).join('')||'<div class="empty">پیگیری سررسیدی نیست</div>'}
+   <div class="sec">دایرکت‌های نیمه‌کاره (بدون شماره) <span class="n">${fa(dms.length)}</span></div>
+   ${dms.slice(0,20).map(card).join('')||'<div class="empty">—</div>'}
+   <div class="sec">تماس اول (به ترتیب اولویت) <span class="n">${fa(warm.length)}</span></div>
+   ${warm.slice(0,40).map(card).join('')}
+   ${warm.length>40?`<button class="btn" style="width:100%" onclick="go('leads')">بقیه در «لیدها» (${fa(warm.length-40)})</button>`:''}`}
+
+function bestHours(){const b=hourStats();const best=b.map((x,h)=>({h,r:x.t>=3?x.a/x.t:0})).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,2);return best.map(x=>fa(x.h)+' تا '+fa(x.h+1)+' ('+fa(Math.round(x.r*100))+'٪ جواب)').join('، ')}
+function hourStats(){const b=Array.from({length:24},()=>({t:0,a:0}));EV7.filter(e=>e.kind==='call').forEach(e=>{const h=new Date(e.at).getHours();b[h].t++;if(!['no_answer','busy'].includes(e.outcome))b[h].a++});return b}
+
+function vLeads(){$('#ttl').textContent='لیدها';
+  const st=['all','number','contacted','talked','meeting','proposal','replied','nurture','won','lost'];
+  const q=filt.q.trim();let xs=L.filter(l=>(filt.stage==='all'||l.stage===filt.stage)&&(filt.seg==='all'||l.segment===filt.seg)&&(!q||[l.name,l.phone,l.city,l.ig_username,l.business_name,l.notes].join(' ').includes(q)));
+  $('#view').innerHTML=`<input class="f" placeholder="جستجو: اسم، شماره، شهر…" value="${esc(filt.q)}" oninput="filt.q=this.value;clearTimeout(window._q);window._q=setTimeout(vLeads,250)">
+   <div class="seg">${st.map(s=>`<button class="${filt.stage===s?'on':''}" onclick="filt.stage='${s}';vLeads()">${s==='all'?'همه':STAGES[s]} ${fa(s==='all'?L.length:L.filter(l=>l.stage===s).length)}</button>`).join('')}</div>
+   <div class="seg">${['all','barber','restaurant','cafe','other'].map(s=>`<button class="${filt.seg===s?'on':''}" onclick="filt.seg='${s}';vLeads()">${s==='all'?'همه‌ی صنف‌ها':SEGS[s]}</button>`).join('')}</div>
+   <div class="meta" style="margin:4px 2px 8px">${fa(xs.length)} لید</div>${xs.slice(0,150).map(card).join('')}${xs.length>150?'<div class="empty">۱۵۰ تای اول نشون داده شد؛ جستجو کنید.</div>':''}`;
+  const i=$('#view input');if(q){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+
+function vFunnel(){$('#ttl').textContent='قیف فروش';
+  const has=(l,arr)=>arr.includes(l.stage);
+  const TALK=['talked','meeting','proposal','won'],MEET=['meeting','proposal','won'];
+  const rows=R.map(r=>{const ls=L.filter(l=>l.reel_code===r.code);const num=ls.filter(l=>l.phone).length;const con=ls.filter(l=>l.attempts>0).length;const tk=ls.filter(l=>has(l,TALK)).length;const mt=ls.filter(l=>has(l,MEET)).length;const w=ls.filter(l=>l.stage==='won').length;return{r,num,con,tk,mt,w}});
+  const p=(a,b)=>b?`<span class="pct">${fa(Math.round(a/b*1000)/10)}٪</span>`:'';
+  const all=L.length,num=L.filter(l=>l.phone).length,con=L.filter(l=>l.attempts>0).length,tk=L.filter(l=>has(l,TALK)).length,mt=L.filter(l=>has(l,MEET)).length,w=L.filter(l=>l.stage==='won').length;
+  const hs=hourStats(),mx=Math.max(1,...hs.map(x=>x.t));
+  const lostR={};L.filter(l=>l.stage==='lost'&&l.lost_reason).forEach(l=>lostR[l.lost_reason]=(lostR[l.lost_reason]||0)+1);
+  $('#view').innerHTML=`
+   <div class="kpis"><div class="kpi"><b>${fa(num)}</b><span>شماره</span></div><div class="kpi"><b>${fa(con)}</b><span>تماس گرفته‌شده ${p(con,num)}</span></div><div class="kpi"><b>${fa(tk)}</b><span>صحبت کردیم ${p(tk,con)}</span></div>
+   <div class="kpi"><b>${fa(mt)}</b><span>جلسه ${p(mt,tk)}</span></div><div class="kpi"><b>${fa(L.filter(l=>l.stage==='proposal').length)}</b><span>پروپوزال</span></div><div class="kpi"><b>${fa(w)}</b><span>قرارداد ${p(w,mt)}</span></div></div>
+   <div class="sec">هر ریل چقدر فروش ساخت</div>
+   <div class="card" style="overflow:auto"><table class="fn"><tr><th>ریل</th><th>ویو</th><th>کامنت</th><th>شماره</th><th>تماس</th><th>صحبت</th><th>جلسه</th><th>قرارداد</th></tr>
+   ${rows.map(x=>`<tr><td><a href="https://www.instagram.com/reel/${x.r.code}/" target="_blank">${esc(x.r.title)}</a>${x.r.keyword?`<span class="pct">«${esc(x.r.keyword)}»</span>`:''}</td><td>${fa(x.r.views)}</td><td>${fa(x.r.comments)}${p(x.r.comments,x.r.views)}</td><td>${fa(x.num)}${p(x.num,x.r.comments)}</td><td>${fa(x.con)}${p(x.con,x.num)}</td><td>${fa(x.tk)}${p(x.tk,x.con)}</td><td>${fa(x.mt)}${p(x.mt,x.tk)}</td><td>${fa(x.w)}</td></tr>`).join('')}</table>
+   <div class="small" style="margin-top:6px">درصد زیر هر عدد = نرخ تبدیل از ستون قبلی. آمار ویو و کامنت هر روز صبح به‌روز می‌شه.</div></div>
+   <div class="sec">کِی جواب می‌دن؟ (۱۴ روز اخیر)</div>
+   <div class="card"><div class="hours">${hs.slice(8,24).map(x=>`<div style="height:${x.t/mx*100}%"><i style="height:${x.t?x.a/x.t*100:0}%"></i></div>`).join('')}</div>
+   <div class="hl">${Array.from({length:16},(_,i)=>`<span>${fa(i+8)}</span>`).join('')}</div>
+   <div class="small" style="margin-top:6px">ستون کم‌رنگ = تعداد تماس، طلایی = سهم جواب‌داده‌ها</div></div>
+   ${Object.keys(lostR).length?`<div class="sec">چرا از دست رفتن</div><div class="card">${Object.entries(lostR).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span class="grow">${esc(k)}</span><b>${fa(v)}</b></div>`).join('')}</div>`:''}`}
+
+function vMore(){$('#ttl').textContent='گزارش و متن‌ها';
+  $('#view').innerHTML=`<div class="sec">گزارش‌ها</div>
+   ${REP.map(r=>`<div class="card"><div class="row"><b class="grow">${esc(r.title||r.kind)}</b><span class="meta">${new Date(r.created_at).toLocaleDateString('fa-IR')}</span></div><details><summary class="meta">نمایش</summary><div class="pre" style="margin-top:8px">${esc(r.body)}</div></details></div>`).join('')||'<div class="empty">اولین گزارش صبح فردا اینجا میاد.</div>'}
+   <div class="sec">متن‌های آماده‌ی واتس‌اپ و پیامک</div>
+   <div class="small" style="margin:0 2px 8px">متن تأییدنشده هم قابل استفاده‌ست ولی با علامت «پیش‌نویس». {name} = اسم، {biz} = صنف، {when} = زمان.</div>
+   ${T.map(t=>`<div class="card"><div class="row"><b class="grow">${esc(t.title)}</b>${t.approved?'<span class="chip gr">تأییدشده</span>':'<span class="chip r">پیش‌نویس</span>'}</div>
+   <div class="meta">${t.channel==='sms'?'پیامک':'واتس‌اپ'} · استفاده ${fa(t.uses)} بار</div>
+   <textarea class="f" id="tb${t.id}" style="margin-top:6px;min-height:110px">${esc(t.body)}</textarea>
+   <div class="acts"><button class="btn sm" onclick="saveT(${t.id},false)">ذخیره</button><button class="btn sm gold" onclick="saveT(${t.id},true)">ذخیره و تأیید</button></div></div>`).join('')}
+   <div class="sec">حساب</div><button class="btn" onclick="logout()">خروج</button> <button class="btn" onclick="loadAll().then(render)">بارگذاری دوباره</button>`}
+async function saveT(id,ok){const body=$('#tb'+id).value;await api('crm_templates?id=eq.'+id,{method:'PATCH',body:{body,...(ok?{approved:true}:{})}});const t=T.find(x=>x.id===id);t.body=body;if(ok)t.approved=true;toast('ذخیره شد');vMore()}
+
+/* ---------- lead sheet ---------- */
+function sheet(html){$('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in"><div class="grab"></div>${html}</div></div>`;document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheet').innerHTML='';document.body.style.overflow=''}
+async function openLead(id){const l=L.find(x=>x.id===id);if(!l)return;
+  sheet(`<div class="empty">…</div>`);
+  const [ev,calls]=await Promise.all([api('crm_events?lead_id=eq.'+id+'&order=at.desc&limit=100'),api('crm_calls?lead_id=eq.'+id+'&select=id,at,kind,status,transcript,analysis,error&order=at.desc')]);
+  const b=l.brief||null;
+  sheet(`<div class="row"><div class="grow"><h2>${esc(l.name||l.ig_username||l.phone)}</h2><div class="meta">${SEGS[l.segment]||''} · ${esc(l.source||'')} ${l.phone?'· <span dir="ltr">'+l.phone+'</span>':''}</div></div>${tempChip(l)}</div>
+   <div class="acts">${l.phone?`<a class="btn gold" href="tel:${l.phone}" onclick="dialed('${l.id}')">📞 تماس</a><button class="btn" onclick="msg('${l.id}','whatsapp')">واتس‌اپ</button><button class="btn" onclick="msg('${l.id}','sms')">پیامک</button>`:''}${l.ig_username?`<a class="btn" href="https://ig.me/m/${esc(l.ig_username)}" target="_blank">دایرکت</a>`:''}</div>
+   <button class="btn" style="width:100%;margin-top:7px" onclick="outcome('${l.id}')">ثبت نتیجه‌ی تماس</button>
+   ${b?`<div class="brief"><h3>برگه‌ی قبل از تماس</h3>${b.summary?`<div>${esc(b.summary)}</div>`:''}
+     ${b.opener?`<div style="margin-top:6px"><b>جمله‌ی اول:</b> «${esc(b.opener)}»</div>`:''}
+     ${b.questions?.length?`<div style="margin-top:6px"><b>بپرسید:</b><ul>${b.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`:''}
+     ${b.objections?.length?`<div><b>اگه گفت…</b><ul>${b.objections.map(o=>`<li><b>${esc(o.q)}</b> ← ${esc(o.a)}</li>`).join('')}</ul></div>`:''}
+     ${b.goal?`<div><b>هدف این تماس:</b> ${esc(b.goal)}</div>`:''}</div>`:`<div class="brief"><h3>برگه‌ی قبل از تماس</h3><div class="meta">هنوز آماده نشده؛ Claude هر روز صبح برای تماس‌های امروز می‌نویسه. اصول: اسمش + یادآوری ریل («شماره‌تون رو زیر ریل ${esc(l.keyword?('«'+l.keyword+'»'):'میتیک')} گذاشتید») ← ۲ سؤال دربارهٔ تعداد مشتری و برگشت مشتری ← دمو ← جلسه.</div></div>`}
+   ${l.followup_text?`<div class="brief"><h3>پیام پیشنهادی بعدی</h3><div class="pre">${esc(l.followup_text)}</div><div class="acts"><button class="btn sm" onclick="sendText('${l.id}','whatsapp',${JSON.stringify(l.followup_text).replace(/"/g,'&quot;')})">واتس‌اپ</button><button class="btn sm" onclick="sendText('${l.id}','sms',${JSON.stringify(l.followup_text).replace(/"/g,'&quot;')})">پیامک</button></div></div>`:''}
+   <div class="sec">ضبط یا خلاصه‌ی تماس</div>
+   <div class="grid2"><button class="btn" onclick="recStart('${l.id}')">🎙 ضبط ویس خلاصه</button><label class="btn">📎 فایل ضبط تماس<input type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf" class="hide" onchange="upFile('${l.id}',this.files[0])"></label></div>
+   <div id="recbox"></div>
+   ${calls.map(c=>callBox(c)).join('')}
+   <div class="sec">اطلاعات</div>
+   <div class="grid2"><div><label class="l">مرحله</label><select class="f" id="x_stage">${Object.entries(STAGES).map(([k,v])=>`<option value="${k}" ${l.stage===k?'selected':''}>${v}</option>`).join('')}</select></div>
+   <div><label class="l">دما</label><select class="f" id="x_temperature">${[['hot','داغ'],['warm','گرم'],['cold','سرد']].map(([k,v])=>`<option value="${k}" ${l.temperature===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
+   <div class="grid2"><div><label class="l">اسم</label><input class="f" id="x_name" value="${esc(l.name)}"></div><div><label class="l">شماره</label><input class="f" id="x_phone" dir="ltr" value="${esc(l.phone)}"></div></div>
+   <div class="grid2"><div><label class="l">صنف</label><select class="f" id="x_segment">${Object.entries(SEGS).map(([k,v])=>`<option value="${k}" ${l.segment===k?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="l">شهر</label><input class="f" id="x_city" value="${esc(l.city)}"></div></div>
+   <div class="grid2"><div><label class="l">اسم کسب‌وکار</label><input class="f" id="x_business_name" value="${esc(l.business_name)}"></div><div><label class="l">اندازه (مشتری در روز/هفته)</label><input class="f" id="x_business_size" value="${esc(l.business_size)}"></div></div>
+   <label class="l">دغدغه‌ها و دردها (به زبان خودش)</label><textarea class="f" id="x_pains">${esc(l.pains)}</textarea>
+   <label class="l">اعتراض‌ها</label><input class="f" id="x_objections" value="${esc(l.objections)}">
+   <label class="l">یادداشت</label><textarea class="f" id="x_notes">${esc(l.notes)}</textarea>
+   <div class="grid2"><div><label class="l">قدم بعدی</label><input class="f" id="x_next_action" value="${esc(l.next_action)}"></div><div><label class="l">کِی</label><input class="f" type="datetime-local" id="x_next_at" value="${dtl(l.next_at)}"></div></div>
+   <label class="l">بهترین ساعت تماس</label><input class="f" id="x_best_time" value="${esc(l.best_time)}" placeholder="مثلاً عصرها بعد از ۵">
+   <button class="btn gold" style="width:100%;margin-top:12px" onclick="saveLead('${l.id}')">ذخیره</button>
+   <div class="sec">تاریخچه</div><div class="tl">${ev.map(e=>`<div class="ev"><div>${esc(evText(e))}</div><div class="t">${when(e.at)}</div></div>`).join('')||'<div class="meta">هنوز چیزی ثبت نشده</div>'}</div>
+   <button class="btn red" style="width:100%;margin-top:14px" onclick="closeSheet()">بستن</button>`)}
+function evText(e){const k={call:'تماس',whatsapp:'واتس‌اپ',sms:'پیامک',dm:'دایرکت',note:'یادداشت',stage:'تغییر مرحله',meeting:'جلسه',system:''}[e.kind]??e.kind;return [k,OUT[e.outcome]||e.outcome,e.body].filter(Boolean).join(' — ')}
+function dtl(t){if(!t)return'';const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function callBox(c){const a=c.analysis||{};const st={uploaded:'در صف تبدیل به متن',transcribing:'در حال تبدیل به متن…',transcribed:'متن آماده؛ در صف تحلیل',analyzed:'تحلیل شد',failed:'خطا'}[c.status];
+  return `<div class="brief"><h3>${c.kind==='voice_note'?'ویس خلاصه':'ضبط تماس'} · ${when(c.at)} · ${st}</h3>
+  ${a.summary?`<div>${esc(a.summary)}</div>`:''}
+  ${a.pains?.length?`<div style="margin-top:6px"><b>دغدغه‌ها:</b><ul>${a.pains.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${a.objections?.length?`<div><b>اعتراض‌ها:</b><ul>${a.objections.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${a.went_well?.length?`<div><b>خوب بود:</b><ul>${a.went_well.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${a.improve?.length?`<div><b>دفعه‌ی بعد بهتر:</b><ul>${a.improve.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${a.next_step?`<div><b>قدم بعدی:</b> ${esc(a.next_step)}</div>`:''}
+  ${a.buy_signal!=null?`<div><b>احتمال خرید:</b> ${fa(a.buy_signal)}٪</div>`:''}
+  ${c.transcript?`<details style="margin-top:6px"><summary class="meta">متن کامل</summary><div class="pre small" style="color:var(--deep)">${esc(c.transcript)}</div></details>`:''}
+  ${c.error?`<div class="meta">${esc(c.error)}</div>`:''}</div>`}
+async function saveLead(id,silent){const l=L.find(x=>x.id===id);const f=['stage','temperature','name','phone','segment','city','business_name','business_size','pains','objections','notes','next_action','best_time'];const p={};f.forEach(k=>{const v=$('#x_'+k)?.value;if(v!==undefined)p[k]=v===''?null:v});const na=$('#x_next_at')?.value;p.next_at=na?new Date(na).toISOString():null;
+  if(p.stage!==l.stage)await api('crm_events',{method:'POST',body:{lead_id:id,kind:'stage',body:STAGES[l.stage]+' ← '+STAGES[p.stage]}});
+  const [u]=await api('crm_leads?id=eq.'+id,{method:'PATCH',body:p,prefer:'return=representation'});Object.assign(l,u);if(!silent){toast('ذخیره شد');closeSheet();render()}}
+
+/* ---------- calls & outcomes ---------- */
+function dialed(id){try{sessionStorage.setItem('dialed',JSON.stringify({id,at:Date.now()}))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;let d=null;try{d=JSON.parse(sessionStorage.getItem('dialed')||'null')}catch(e){}if(d&&Date.now()-d.at>8000&&Date.now()-d.at<3*3600e3){sessionStorage.removeItem('dialed');outcome(d.id,Math.round((Date.now()-d.at)/1000))}});
+function outcome(id,secs){const l=L.find(x=>x.id===id);
+  sheet(`<h2>نتیجه‌ی تماس با ${esc(l.name||l.phone)}</h2><div class="meta">${secs?'حدود '+fa(Math.round(secs/60))+' دقیقه بیرون از برنامه بودید':''}</div>
+  <div class="grid3" style="margin-top:12px">
+   <button class="out" onclick="logOut('${id}','no_answer')"><b>📵</b>جواب نداد</button>
+   <button class="out" onclick="logOut('${id}','busy')"><b>⛔</b>اشغال/رد</button>
+   <button class="out" onclick="pickTime('${id}','callback')"><b>⏰</b>بعداً زنگ بزن</button>
+   <button class="out" onclick="talkForm('${id}')"><b>💬</b>صحبت کردیم</button>
+   <button class="out" onclick="pickTime('${id}','meeting')"><b>🤝</b>جلسه گذاشتیم</button>
+   <button class="out" onclick="logOut('${id}','proposal')"><b>📄</b>پروپوزال رفت</button>
+   <button class="out" onclick="logOut('${id}','not_now')"><b>🕓</b>فعلاً نه</button>
+   <button class="out" onclick="lostForm('${id}')"><b>✖︎</b>رد کرد</button>
+   <button class="out" onclick="logOut('${id}','wrong_number')"><b>❓</b>شماره اشتباه</button>
+  </div><button class="btn" style="width:100%;margin-top:10px" onclick="logOut('${id}','won')">🏆 قرارداد بستیم</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeSheet()">بستن بدون ثبت</button>`)}
+function slot(base,n){const d=new Date(base);// rotate call times: morning 11:30, afternoon 16:30, evening 19:30
+  const slots=[[11,30],[16,30],[19,30]];const s=slots[n%3];d.setHours(s[0],s[1],0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d}
+async function logOut(id,o,extra={}){const l=L.find(x=>x.id===id);const now=new Date();let p={attempts:(l.attempts||0)+(['proposal','won'].includes(o)?0:1),last_contact_at:now.toISOString()};let next=null,act=l.next_action,stage=l.stage;
+  if(o==='no_answer'){p.no_answer=(l.no_answer||0)+1;const n=p.no_answer;if(n===1){next=new Date(now.getTime()+3*3600e3);if(next.getHours()>=21||next.getHours()<9)next=slot(now,0);act='تماس دوباره (بار ۲) + پیام واتس‌اپ «جواب نداد»'}else if(n<=3){next=slot(new Date(now.getTime()+864e5),n);act='تماس دوباره (بار '+fa(n+1)+')'}else if(n<=5){next=slot(new Date(now.getTime()+2*864e5),n);act='پیام واتس‌اپ + تماس'}else{stage='nurture';next=new Date(now.getTime()+21*864e5);act='برگرداندن با پیام «revive»'}if(stage==='number')stage='contacted'}
+  if(o==='busy'){next=new Date(now.getTime()+40*6e4);act='تماس دوباره (اشغال بود)';if(stage==='number')stage='contacted'}
+  if(o==='callback'){next=new Date(extra.at);act='تماس طبق قرار';stage=stage==='number'?'contacted':stage}
+  if(o==='talked'){stage='talked';next=new Date(now.getTime()+864e5);next.setHours(12,0,0,0);act='فرستادن دمو و پیگیری';Object.assign(p,extra)}
+  if(o==='meeting'){stage='meeting';next=new Date(extra.at);act='جلسه';}
+  if(o==='proposal'){stage='proposal';next=new Date(now.getTime()+2*864e5);act='پیگیری پروپوزال'}
+  if(o==='not_now'){stage='nurture';next=new Date(now.getTime()+21*864e5);act='پیگیری دوباره بعد از ۳ هفته'}
+  if(o==='rejected'){stage='lost';next=null;act=null;p.lost_reason=extra.reason}
+  if(o==='wrong_number'){stage='lost';next=null;act=null;p.lost_reason='شماره اشتباه'}
+  if(o==='won'){stage='won';next=null;act='شروع پروژه';p.deal_value=extra.value||null}
+  Object.assign(p,{stage,next_at:next?next.toISOString():null,next_action:act});
+  if(p.temperature===undefined&&o==='talked')p.temperature='hot';
+  await api('crm_events',{method:'POST',body:{lead_id:id,kind:['proposal','won'].includes(o)?'stage':'call',outcome:o,body:extra.note||null}});
+  const [u]=await api('crm_leads?id=eq.'+id,{method:'PATCH',body:p,prefer:'return=representation'});Object.assign(l,u);EV7.unshift({lead_id:id,at:now.toISOString(),kind:'call',outcome:o});
+  closeSheet();toast(OUT[o]+' ثبت شد'+(next?' · بعدی: '+when(next):''));
+  if(o==='no_answer'&&p.no_answer<=2&&l.phone){setTimeout(()=>msg(id,'whatsapp','noanswer'),400)}else if(o==='talked'){setTimeout(()=>openLead(id),300)}else render()}
+function pickTime(id,o){const d=new Date(Date.now()+2*3600e3);sheet(`<h2>${o==='meeting'?'زمان جلسه':'کِی دوباره زنگ بزنم؟'}</h2><input class="f" type="datetime-local" id="pt" value="${dtl(d)}" style="margin-top:10px"><label class="l">یادداشت</label><input class="f" id="pn"><button class="btn gold" style="width:100%;margin-top:12px" onclick="logOut('${id}','${o}',{at:new Date($('#pt').value).toISOString(),note:$('#pn').value||null})">ثبت</button>${o==='meeting'?`<div class="small" style="margin-top:8px">بعد از ثبت، پیام «تأیید جلسه» رو بفرستید.</div>`:''}`)}
+function talkForm(id){const l=L.find(x=>x.id===id);sheet(`<h2>چی گفت؟</h2><div class="meta">کوتاه بنویسید؛ بقیه‌اش رو از ضبط/ویس درمیارم.</div>
+  <label class="l">اندازه‌ی کسب‌وکار</label><input class="f" id="tf_size" value="${esc(l.business_size)}" placeholder="مثلاً ۳۰ مشتری در هفته">
+  <label class="l">دغدغه‌ها (به زبان خودش)</label><textarea class="f" id="tf_pains">${esc(l.pains)}</textarea>
+  <label class="l">اعتراض</label><input class="f" id="tf_obj" value="${esc(l.objections)}" placeholder="قیمت؟ وقت ندارم؟ باید فکر کنم؟">
+  <label class="l">دمای لید</label><select class="f" id="tf_t"><option value="hot">داغ — آماده‌ی جلسه</option><option value="warm" selected>گرم</option><option value="cold">سرد</option></select>
+  <button class="btn gold" style="width:100%;margin-top:12px" onclick="logOut('${id}','talked',{business_size:$('#tf_size').value||null,pains:$('#tf_pains').value||null,objections:$('#tf_obj').value||null,temperature:$('#tf_t').value})">ثبت</button>`)}
+function lostForm(id){const rs=['قیمت','الان وقتش نیست','خودش سیستم داره','مشتری کم داره','اعتماد نکرد','فقط کنجکاو بود','صاحب کسب‌وکار نیست'];sheet(`<h2>چرا رد کرد؟</h2><div class="grid2" style="margin-top:10px">${rs.map(r=>`<button class="out" onclick="logOut('${id}','rejected',{reason:'${r}'})">${r}</button>`).join('')}</div>`)}
+
+/* ---------- messages ---------- */
+function intl(p){p=(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='98'+p.slice(1);return p}
+function fill(t,l,w){const first=(l.name||'').trim().split(/\s+/)[0];t=first?t.replace(/\{name\}/g,first):t.replace(/\{name\} عزیز،?\s*/g,'').replace(/سلام\s*،/,'سلام،').replace(/^\{name\}\s*/,'');return t.replace(/\{biz\}/g,BIZ[l.segment]||'کسب‌وکار').replace(/\{when\}/g,w||'امروز')}
+function msg(id,ch,kind){const l=L.find(x=>x.id===id);const ts=T.filter(t=>(t.segment==='all'||t.segment===l.segment||(l.segment==='cafe'&&t.segment==='restaurant'))&&(!kind||t.kind===kind));
+  const w=new Date(Date.now()+3600e3);const wd=when(w).replace(/:\d\d$/,'');
+  sheet(`<h2>${ch==='sms'?'پیامک':'واتس‌اپ'} به ${esc(l.name||l.phone)}</h2><div class="meta">از گوشی خودتون می‌ره؛ هزینه‌ی پنل نداره.</div>
+   <label class="l">زمان تماس (در متن‌هایی که {when} دارن)</label><input class="f" id="mw" value="امروز حدود ساعت ${w.getHours().toLocaleString('fa-IR')}">
+   ${ts.map(t=>`<div class="card" style="margin-top:8px"><div class="row"><b class="grow">${esc(t.title)}</b>${t.approved?'':'<span class="chip r">پیش‌نویس</span>'}</div><div class="pre small" style="color:var(--deep)">${esc(fill(t.body,l,'{when}'))}</div><div class="acts"><button class="btn gold" onclick="sendT('${id}','${ch}',${t.id})">فرستادن</button></div></div>`).join('')}
+   <label class="l">یا متن دلخواه</label><textarea class="f" id="mc"></textarea><button class="btn" style="width:100%;margin-top:8px" onclick="sendText('${id}','${ch}',$('#mc').value)">فرستادن متن دلخواه</button>`)}
+function sendT(id,ch,tid){const l=L.find(x=>x.id===id),t=T.find(x=>x.id===tid);const body=fill(t.body,l,$('#mw').value);api('crm_templates?id=eq.'+tid,{method:'PATCH',body:{uses:(t.uses||0)+1}}).catch(()=>{});t.uses++;sendText(id,ch,body,t.kind)}
+function sendText(id,ch,body,kind){if(!body)return;const l=L.find(x=>x.id===id);const url=ch==='sms'?`sms:${l.phone}&body=${encodeURIComponent(body)}`:`https://wa.me/${intl(l.phone)}?text=${encodeURIComponent(body)}`;
+  api('crm_events',{method:'POST',body:{lead_id:id,kind:ch,outcome:'sent',body:(kind?'['+kind+'] ':'')+body.slice(0,500)}}).catch(()=>{});
+  if(l.followup_text&&body===l.followup_text)api('crm_leads?id=eq.'+id,{method:'PATCH',body:{followup_text:null}}).then(()=>l.followup_text=null);
+  closeSheet();location.href=url}
+
+/* ---------- audio ---------- */
+let MR=null,CH=[],RT=0;
+async function recStart(id){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mime=MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'audio/webm';MR=new MediaRecorder(st,{mimeType:mime});CH=[];MR.ondataavailable=e=>CH.push(e.data);MR.onstop=()=>{st.getTracks().forEach(t=>t.stop());upBlob(id,new Blob(CH,{type:mime}),'voice_note')};MR.start();RT=Date.now();
+  $('#recbox').innerHTML=`<div class="card rec"><span class="dot"></span><span class="grow" id="rt">در حال ضبط… بگید چی گفت، دغدغه‌اش چی بود، قدم بعدی چیه</span><button class="btn sm gold" onclick="MR.stop()">تمام</button></div>`}catch(e){toast('میکروفون در دسترس نیست')}}
+function upFile(id,f){if(!f)return;if(f.size>24e6){toast('فایل بزرگ‌تر از ۲۴ مگه');return}upBlob(id,f,'recording')}
+async function upBlob(id,blob,kind){$('#recbox').innerHTML='<div class="card meta">در حال آپلود…</div>';const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
+  try{await api('rpc/crm_upload_call',{method:'POST',body:{p_lead:id,p_kind:kind,p_mime:blob.type||'audio/mp4',p_b64:b64}});toast('آپلود شد؛ تحلیلش تو همین صفحه میاد');openLead(id)}catch(e){$('#recbox').innerHTML='<div class="card meta">آپلود نشد: '+esc(e.message.slice(0,120))+'</div>'}}
+
+/* ---------- new lead ---------- */
+function newLead(){sheet(`<h2>لید جدید</h2><label class="l">اسم</label><input class="f" id="n_name"><label class="l">شماره</label><input class="f" id="n_phone" dir="ltr" inputmode="tel"><label class="l">صنف</label><select class="f" id="n_seg">${Object.entries(SEGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><label class="l">منبع</label><input class="f" id="n_src" placeholder="مثلاً معرفی، تماس ورودی، ریل ..."><button class="btn gold" style="width:100%;margin-top:12px" onclick="addLead()">ثبت</button>`)}
+async function addLead(){let ph=$('#n_phone').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');if(ph.startsWith('98'))ph='0'+ph.slice(2);try{const [u]=await api('crm_leads',{method:'POST',prefer:'return=representation',body:{name:$('#n_name').value||null,phone:ph||null,segment:$('#n_seg').value,source:$('#n_src').value||'دستی',stage:ph?'number':'dm',temperature:'hot',number_at:new Date().toISOString(),next_action:'تماس اول',next_at:new Date().toISOString(),score:85}});L.unshift(u);closeSheet();toast('ثبت شد');render()}catch(e){toast(e.message.includes('duplicate')?'این شماره قبلاً هست':'خطا')}}
+
+/* ---------- boot ---------- */
+S=loadS();if(S)start();else showLogin();
+setInterval(()=>{if(S&&document.visibilityState==='visible'&&!$('#sheet').innerHTML)loadAll().then(render).catch(()=>{})},5*6e4);
+</script>
+</body>
+</html>

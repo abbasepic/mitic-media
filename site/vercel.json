@@ -1,6 +1,34 @@
 {
   "routes": [
-    { "src": "/", "has": [{ "type": "host", "value": "narenj.mitic.ir" }], "dest": "/demo/restaurant/index.html" },
-    { "src": "/", "has": [{ "type": "host", "value": "kaj.mitic.ir" }], "dest": "/demo/barber/index.html" }
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "crm.mitic.ir"
+        }
+      ],
+      "dest": "/crm/index.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "narenj.mitic.ir"
+        }
+      ],
+      "dest": "/demo/restaurant/index.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kaj.mitic.ir"
+        }
+      ],
+      "dest": "/demo/barber/index.html"
+    }
   ]
 }
