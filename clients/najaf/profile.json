@@ -1,0 +1,16 @@
+{
+  "id": "najaf",
+  "brand": "شیرینی‌سرای نجف اشرف — Najaf Ashraf Confectionary",
+  "instagram": "baklava_najafashraf",
+  "since": 1932,
+  "city": "Najaf, Iraq",
+  "audience_language": "ar",
+  "niche": ["baklava", "kunafa", "arabic sweets", "pistachio desserts"],
+  "adjacent_niches": ["arabic sweets", "turkish baklava", "pastry asmr", "dessert miniature", "food ai video"],
+  "logo": "clients/najaf/logo.jpg",
+  "logo_note": "AI-made logo: only «شیرینی سرای نجف اشرف» and the English lines are clean; ask the client for a vector logo",
+  "palette": {"gold": "#C9A24A", "cream": "#F3E9D2", "copper": "#B87333"},
+  "visual_swaps": {"skyline": "Najaf at sunset with a golden dome in soft bokeh", "people": "Iraqi traditional dress (white dishdasha, keffiyeh and agal); hard hats in construction scenes", "props": "copper dallah, turquoise ceramic plates, tea glasses"},
+  "never": ["religious figures or text on food", "fake prices or claims", "other brands' names or logos"],
+  "approvals": {"pick_source": "owner", "final": "owner"}
+}
